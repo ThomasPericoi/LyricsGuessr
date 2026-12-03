@@ -1,5 +1,16 @@
 import { normalize, words } from "./game.js";
 
+/*____________________________________ SHARED CATALOGUE FIELDS ____________________________________*/
+
+export const PLATFORMS = ["Spotify", "Apple Music", "Deezer"];
+export const SONG_TEXT_FIELDS = [
+  "title", "artist", "artistType", "countries", "album", "genre", "emoji", "lyrics",
+];
+export const validSongId = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]+$/.test(id);
+export const validYear = (year) => Number.isInteger(year) && year >= 1 && year <= 9999;
+export const compareTitles = (a, b) =>
+  a.title.localeCompare(b.title, "en", { sensitivity: "base" });
+
 /*____________________________________ SONG VALIDATION ____________________________________*/
 
 // Fail clearly on malformed manually edited data instead of starting a broken game.
@@ -11,14 +22,13 @@ export function validateSongs(songs) {
   for (const song of songs) {
     if (
       !song ||
-      typeof song.id !== "string" ||
-      !/^[a-zA-Z0-9_-]+$/.test(song.id) ||
+      !validSongId(song.id) ||
       ids.has(song.id)
     ) {
       throw Error("Song IDs must be unique and URL-safe.");
     }
     ids.add(song.id);
-    for (const field of ["title", "artist", "artistType", "countries", "album", "genre", "emoji", "lyrics"]) {
+    for (const field of SONG_TEXT_FIELDS) {
       if (typeof song[field] !== "string") {
         throw Error(`Invalid song ${field}.`);
       }
@@ -26,14 +36,8 @@ export function validateSongs(songs) {
     if (
       !words(song.title).length ||
       !words(song.artist).length ||
-      !song.artistType.trim() ||
-      !song.countries.trim() ||
-      !song.album.trim() ||
-      !song.genre.trim() ||
-      !song.emoji.trim() ||
-      !Number.isInteger(song.year) ||
-      song.year < 1 ||
-      song.year > 9999
+      SONG_TEXT_FIELDS.some((field) => field !== "lyrics" && !song[field].trim()) ||
+      !validYear(song.year)
     ) {
       throw Error("A song has incomplete metadata.");
     }
@@ -41,11 +45,11 @@ export function validateSongs(songs) {
       throw Error("Invalid platform links.");
     }
     for (const link of Object.values(song.links || {})) {
-      if (!link) {
+      if (link === "" || link == null) {
         continue;
       }
       try {
-        if (new URL(link).protocol !== "https:") {
+        if (typeof link !== "string" || new URL(link).protocol !== "https:") {
           throw Error();
         }
       } catch {
@@ -104,6 +108,8 @@ export function validateDaily(daily, songs) {
   if (
     !daily ||
     !validDate(daily.startDate) ||
+    typeof daily.timezone !== "string" ||
+    !daily.timezone.trim() ||
     !Array.isArray(daily.rotation) ||
     !daily.rotation.length ||
     (daily.schedule != null &&

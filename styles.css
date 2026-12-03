@@ -315,8 +315,6 @@ label {
   }
 
   .topline>.eyebrow {
-    max-width: 140px;
-
     text-align: right;
     line-height: 1.6;
     font-size: 10px;
@@ -1287,28 +1285,36 @@ footer .footer-credit {
   box-shadow: 5px 5px 0 #d5d5d5;
 }
 
-.editor-heading>.eyebrow {
-  padding: 6px 10px;
-
-  display: inline-block;
-
-  color: white;
-  font-size: 11px;
-
-  border-radius: 4px;
-  background: var(--ink);
-}
-
 .editor-toolbar {
   display: flex;
   align-items: flex-end;
   gap: 20px;
 }
 
+#song-editor-title {
+  margin: 0 0 24px;
+
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
 .editor-picker {
   min-width: 0;
 
   flex: 1;
+}
+
+.editor-or {
+  min-height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 .editor .fields {
@@ -1319,9 +1325,10 @@ footer .footer-credit {
   gap: 22px 24px;
 }
 
-.editor input {
+.editor input,
+.editor select,
+.editor textarea {
   width: 100%;
-  min-height: 48px;
   padding: 12px;
 
   display: block;
@@ -1335,21 +1342,14 @@ footer .footer-credit {
   background: var(--paper);
 }
 
-.editor select {
-  width: 100%;
+.editor input {
   min-height: 48px;
-  padding: 12px;
+}
+
+.editor select {
+  min-height: 48px;
   padding-right: 40px;
 
-  display: block;
-
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-
-  border: 1px solid var(--ink);
-  border-radius: 7px;
-  background: var(--paper);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23151515' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
@@ -1358,23 +1358,12 @@ footer .footer-credit {
 }
 
 .editor textarea {
-  width: 100%;
-  padding: 12px;
   min-height: 320px;
 
   resize: vertical;
 
-  display: block;
-
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
   font-family: var(--font-mono);
   line-height: 1.7;
-
-  border: 1px solid var(--ink);
-  border-radius: 7px;
-  background: var(--paper);
 }
 
 .editor input:focus-visible,

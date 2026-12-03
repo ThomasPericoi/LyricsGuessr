@@ -1,10 +1,10 @@
-import { validateSongs } from "./catalogue.js";
+import { validateSongs, PLATFORMS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles } from "./catalogue.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
 const byId = (id) => document.getElementById(id);
 let catalogue;
-let current = 0;
+let current = null;
 let dirty = false;
 byId("add").disabled = byId("export").disabled = true;
 window.addEventListener("beforeunload", (event) => {
@@ -16,6 +16,38 @@ window.addEventListener("beforeunload", (event) => {
 
 /*____________________________________ FORM FIELDS ____________________________________*/
 
+const artistTypes = [
+  "Female singer",
+  "Male singer",
+  "Band",
+  "Duo",
+  "Group",
+  "DJ",
+  "Singer",
+  "Rapper",
+  "Singer-songwriter",
+  "Producer",
+  "Electronic duo",
+  "Electronic group",
+  "Hip hop group",
+  "Vocal group",
+  "Boy band",
+  "Girl group",
+  "Trio",
+  "Quartet",
+  "Collective",
+  "Choir",
+  "Orchestra",
+  "Ensemble",
+  "Instrumentalist",
+  "Composer",
+  "Musical cast",
+  "Virtual artist",
+  "Virtual band",
+  "Collaboration",
+  "Other",
+];
+
 const fields = [
   "id",
   "title",
@@ -26,9 +58,7 @@ const fields = [
   "emoji",
   "year",
   "album",
-  "Spotify",
-  "Apple Music",
-  "Deezer",
+  ...PLATFORMS,
 ];
 for (const name of fields) {
   const wrap = document.createElement("div");
@@ -39,33 +69,58 @@ for (const name of fields) {
       id: "Song ID",
       title: "Title",
       artist: "Artist",
-      artistType: "Artist type (e.g. Female singer, Male singer, Band, Duo, DJ)",
-      countries: "Artist origin (countries, separated by commas)",
+      artistType: "Artist type",
+      countries: "Artist country of origin",
       genre: "Genre",
-      emoji: "Emoji clue (revealed at 50 guesses)",
+      emoji: "Emoji clue",
       year: "Release year",
       album: "Album",
+      Spotify: "Spotify link",
+      "Apple Music": "Apple Music link",
+      Deezer: "Deezer link",
     }[name] || name;
-  const input = document.createElement("input");
+  const input = document.createElement(name === "artistType" ? "select" : "input");
+  if (name === "artistType") {
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select an artist type…";
+    input.append(placeholder);
+    for (const type of artistTypes) {
+      const option = document.createElement("option");
+      option.value = type;
+      option.textContent = type;
+      input.append(option);
+    }
+  }
   input.id = label.htmlFor;
+  input.disabled = true;
   if (name === "year") {
     input.type = "number";
+    input.min = "1";
+    input.max = "9999";
+    input.step = "1";
+  } else if (PLATFORMS.includes(name)) {
+    input.type = "url";
   }
   wrap.append(label, input);
   byId("fields").append(wrap);
-  input.oninput = saveSong;
+  if (name === "artistType") {
+    input.onchange = saveSong;
+  } else {
+    input.oninput = saveSong;
+  }
 }
 
 /*____________________________________ COMPLETENESS AND DISPLAY ____________________________________*/
 
 function missingInfo(song) {
-  const missing = ["id", "title", "artist", "artistType", "countries", "genre", "emoji", "album", "lyrics"].filter(
+  const missing = ["id", ...SONG_TEXT_FIELDS].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
-  if (!Number.isInteger(song.year) || song.year < 1 || song.year > 9999) {
+  if (!validYear(song.year)) {
     missing.push("year");
   }
-  for (const platform of ["Spotify", "Apple Music", "Deezer"]) {
+  for (const platform of PLATFORMS) {
     if (typeof song.links?.[platform] !== "string" || !song.links[platform].trim()) {
       missing.push(platform);
     }
@@ -85,14 +140,14 @@ function showMissing(song) {
 }
 
 function saveSong() {
-  if (!catalogue) {
+  if (!catalogue || current === null) {
     return;
   }
   dirty = true;
   const song = catalogue.songs[current];
   for (const name of fields) {
     const value = byId(`field-${name}`).value;
-    if (["Spotify", "Apple Music", "Deezer"].includes(name)) {
+    if (PLATFORMS.includes(name)) {
       song.links ||= {};
       song.links[name] = value;
     } else {
@@ -100,30 +155,46 @@ function saveSong() {
     }
   }
   song.lyrics = byId("lyrics-editor").value;
-  byId("song").options[current].textContent = optionLabel(song);
+  byId("song").selectedOptions[0].textContent = optionLabel(song);
   showMissing(song);
   renderTable();
 }
 
 function renderSong() {
-  const song = catalogue.songs[current];
+  const song = current === null ? null : catalogue.songs[current];
   fields.forEach((name) => {
-    const value = song[name] ?? song.links?.[name] ?? "";
+    const value = song?.[name] ?? song?.links?.[name] ?? "";
+    // Preserve types entered directly in JSON, even outside the suggested list.
+    if (name === "artistType" && value && !Array.from(byId("field-artistType").options).some((option) => option.value === value)) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      byId("field-artistType").append(option);
+    }
+    byId(`field-${name}`).disabled = !song;
     byId(`field-${name}`).value = Array.isArray(value) ? value.join(", ") : value;
   });
-  byId("lyrics-editor").value = song.lyrics || "";
-  showMissing(song);
+  byId("lyrics-editor").value = song?.lyrics || "";
+  byId("lyrics-editor").disabled = !song;
+  if (song) {
+    showMissing(song);
+  } else {
+    byId("missing-info").textContent = "";
+  }
 }
 
 function renderList() {
-  byId("song").replaceChildren();
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select a song…";
+  byId("song").replaceChildren(placeholder);
   catalogue.songs.forEach((song, index) => {
     const option = document.createElement("option");
     option.value = index;
     option.textContent = optionLabel(song);
     byId("song").append(option);
   });
-  byId("song").value = current;
+  byId("song").value = current === null ? "" : String(current);
   renderSong();
   renderTable();
 }
@@ -132,7 +203,10 @@ function renderList() {
 
 function renderTable() {
   const count = catalogue.songs.length;
-  byId("catalogue-count").textContent = `${count} song${count === 1 ? "" : "s"}`;
+  const countLabel = `${count} song${count === 1 ? "" : "s"}`;
+  if (byId("catalogue-count").textContent !== countLabel) {
+    byId("catalogue-count").textContent = countLabel;
+  }
   byId("catalogue-rows").replaceChildren();
   const songs = [...catalogue.songs].sort((a, b) =>
     (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
@@ -140,13 +214,13 @@ function renderTable() {
   );
   for (const song of songs) {
     const row = document.createElement("tr");
-    for (const value of [song.title, song.artist]) {
+    for (const value of [song.title, song.artist, song.year]) {
       const cell = document.createElement("td");
       cell.textContent = value || "—";
       row.append(cell);
     }
     const cell = document.createElement("td");
-    if (song.id && /^[a-zA-Z0-9_-]+$/.test(song.id)) {
+    if (validSongId(song.id)) {
       const url = new URL("https://lyrics-guessr.thomaspericoi.com/");
       url.searchParams.set("song", song.id);
       const link = document.createElement("a");
@@ -166,7 +240,7 @@ function renderTable() {
 /*____________________________________ EDITOR ACTIONS ____________________________________*/
 
 byId("song").onchange = () => {
-  current = Number(byId("song").value);
+  current = byId("song").value === "" ? null : Number(byId("song").value);
   renderSong();
 };
 byId("lyrics-editor").oninput = saveSong;
@@ -192,7 +266,7 @@ byId("add").onclick = () => {
 };
 byId("export").onclick = () => {
   try {
-    const data = catalogue.songs;
+    const data = [...catalogue.songs].sort(compareTitles);
     validateSongs(data);
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }),

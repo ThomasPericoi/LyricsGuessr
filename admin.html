@@ -20,24 +20,27 @@
   <a class="skip-link" href="#song">Skip to catalogue editor</a>
   <header class="header">
     <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a><a
-      class="quiet editor-back" href="./">Back to game</a>
+      class="quiet editor-back" href="./">Back to the game</a>
   </header>
   <main class="editor">
     <div class="editor-heading">
-      <span class="eyebrow">Catalogue</span>
-      <h1>Your own music catalogue.</h1>
+      <h1>Catalogue Editor</h1>
       <p>Edit your tracks and export the updated catalogue.</p>
     </div>
-    <section id="song-editor" class="editor-panel" aria-label="Song editor">
+    <section id="song-editor" class="editor-panel" aria-labelledby="song-editor-title">
+      <h2 id="song-editor-title">Select a song or add a new one to start editing.</h2>
       <div class="editor-toolbar">
         <div class="editor-picker">
           <label for="song">Track</label><select id="song"
-            aria-describedby="catalogue-legend missing-info"></select>
+            aria-describedby="catalogue-legend missing-info">
+            <option value="">Select a song…</option>
+          </select>
         </div>
+        <span class="editor-or">OR</span>
         <button id="add" class="primary" disabled>Add song</button>
       </div>
       <p id="catalogue-legend" class="editor-hint">
-        * Missing information (including lyrics or platform links).
+        * Missing information
       </p>
       <p id="missing-info" class="editor-hint" role="status"></p>
       <div class="divider"></div>
@@ -46,7 +49,8 @@
       <p class="editor-hint" id="lyrics-help">
         Keep line breaks and punctuation as they should appear in the game.
       </p>
-      <textarea id="lyrics-editor" aria-describedby="lyrics-help" spellcheck="false"></textarea>
+      <textarea id="lyrics-editor" disabled aria-describedby="lyrics-help"
+        spellcheck="false"></textarea>
       <div class="editor-actions">
         <button id="export" class="primary" disabled>Export JSON</button>
         <p id="status" role="status" aria-live="polite">Loading your catalogue…</p>
@@ -67,6 +71,7 @@
             <tr>
               <th scope="col">Songs</th>
               <th scope="col" aria-sort="ascending">Artists</th>
+              <th scope="col">Year</th>
               <th scope="col">Share link</th>
             </tr>
           </thead>
@@ -99,7 +104,7 @@
       </svg>
       <span class="signature-tagline">Thomas was here</span>
     </a>
-    <span class="footer-credit">(Heavily) inspired by the concept of
+    <span class="footer-credit">(Heavily) inspired by
       <a href="https://pedantle.certitudes.org/" target="_blank"
         rel="noopener noreferrer">Pedantle</a>.</span>
   </footer>

@@ -218,7 +218,7 @@ available when those browser features cannot be used.
 
 When deploying to a different domain, update the canonical and social metadata
 in `index.html`, along with `robots.txt` and `sitemap.xml`. The social preview
-image is [`assets/share.png`](assets/share.png).
+image is [`assets/share-logo.png`](assets/share-logo.png).
 
 ## Project structure
 
@@ -231,7 +231,8 @@ LyricsGuessr/
   robots.txt
   sitemap.xml
   assets/
-    share.png               # Social preview
+    share-logo.png          # Social preview
+    share.png               # Alternate social preview
   data/
     songs.json              # Song catalogue and lyrics
     equivalences.json       # Accepted word variations

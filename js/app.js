@@ -7,6 +7,7 @@ import {
   dateInZone,
 } from "./game.js";
 import {
+  PLATFORMS,
   validateSongs,
   prepareGroups,
   validDate,
@@ -69,6 +70,7 @@ async function start() {
   }
   const groups = prepareGroups(equivalences);
   const lyricLines = song.lyrics.split(/\r?\n/);
+  const lyricWords = words(song.lyrics);
   const firstLineIndex = lyricLines.findIndex((line) => words(line).length > 0);
 
   /*____________________________________ SAVED PROGRESS ____________________________________*/
@@ -260,7 +262,7 @@ async function start() {
       byId("lyrics").append(div);
     }
     byId("lyrics").scrollLeft = lyricsScroll;
-    const total = words(song.lyrics);
+    const total = lyricWords;
     const found = total.filter((word) =>
       covered(word, state.guesses, groups),
     ).length;
@@ -268,24 +270,23 @@ async function start() {
     byId("lyric-progress").max = Math.max(total.length, 1);
     byId("lyric-progress").value = found;
     byId("lyric-progress").hidden = total.length === 0;
-    for (const name of ["genre", "artistType", "emoji", "year", "album"]) {
-      byId(name).classList.toggle(
-        "hint-unlocked",
-        ended || entries.length >= HINT_THRESHOLDS[name],
-      );
-    }
     byId("first-line-hint").hidden = firstLineIndex < 0;
     byId("first-line-text").textContent =
       ended || entries.length >= HINT_THRESHOLDS.firstLine
         ? "First line revealed."
-        : "The first line reveals at 100 guesses.";
-    for (const name of ["genre", "artistType", "emoji", "year", "album"]) {
+        : `The first line reveals at ${HINT_THRESHOLDS.firstLine} guesses.`;
+    for (const [name, threshold] of Object.entries(HINT_THRESHOLDS)) {
+      if (name === "firstLine") {
+        continue;
+      }
+      const unlocked = ended || entries.length >= threshold;
+      byId(name).classList.toggle("hint-unlocked", unlocked);
       byId(name).textContent =
-        ended || entries.length >= HINT_THRESHOLDS[name]
+        unlocked
           ? name === "artistType"
             ? `${song.artistType} (${song.countries})`
             : song[name]
-          : `Reveals at ${HINT_THRESHOLDS[name]} guesses`;
+          : `Reveals at ${threshold} guesses`;
     }
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
@@ -310,7 +311,7 @@ async function start() {
       byId("result").textContent =
         `${song.title} — ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
       byId("platforms").replaceChildren();
-      for (const name of ["Spotify", "Apple Music", "Deezer"]) {
+      for (const name of PLATFORMS) {
         const target = song.links?.[name]?.trim();
         if (!target) {
           continue;
