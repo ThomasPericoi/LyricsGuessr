@@ -45,7 +45,7 @@
     </p>
   </noscript>
   <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">lyricsguessr.</a><button id="help"
+    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a><button id="help"
       class="quiet">
       How to play <span aria-hidden="true">?</span>
     </button>
@@ -54,8 +54,23 @@
     <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
     <div class="topline">
       <nav aria-label="Game mode">
-        <a id="daily-link" class="tab" href="./">Daily</a>
-        <button id="random" class="tab">Random</button>
+        <a id="daily-link" class="tab" href="./">
+          <span>Daily</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </a>
+        <button id="random" class="tab">
+          <span>Random</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path
+              d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+          </svg>
+        </button>
       </nav>
       <span id="edition" class="eyebrow">A daily music guessing game</span>
     </div>
@@ -66,6 +81,11 @@
       <div class="track-identity">
         <h2 id="title" class="song-title"></h2>
         <div id="artist" class="artist"></div>
+        <div class="track-emoji">
+          <span class="eyebrow"><span class="auto-hint-icon" role="img"
+              aria-label="Automatic hint">✦</span> Emoji clue</span><span id="emoji">Reveals at 50
+            guesses</span>
+        </div>
       </div>
       <div class="track-metadata">
         <div class="track-genre">
@@ -172,7 +192,7 @@
       </svg>
       <span class="signature-tagline">Thomas was here</span>
     </a>
-    <span class="footer-credit">Inspired by the concept of
+    <span class="footer-credit">(Heavily) inspired by the concept of
       <a href="https://pedantle.certitudes.org/" target="_blank"
         rel="noopener noreferrer">Pedantle</a>.</span>
   </footer>
@@ -188,7 +208,8 @@
     <p>
       Need a little help? Look for the ✦ symbol: automatic hints reveal the genre at 20 guesses,
       artist type and origin at 40,
-      year at 60, album at 80 and first lyric line at 100. You can also give up to
+      an emoji clue at 50, year at 60, album at 80 and first lyric line at 100. You can also give up
+      to
       reveal the answer.
     </p>
     <p>

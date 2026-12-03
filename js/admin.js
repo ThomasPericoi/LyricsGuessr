@@ -23,6 +23,7 @@ const fields = [
   "artistType",
   "countries",
   "genre",
+  "emoji",
   "year",
   "album",
   "Spotify",
@@ -41,6 +42,7 @@ for (const name of fields) {
       artistType: "Artist type (e.g. Female singer, Male singer, Band, Duo, DJ)",
       countries: "Artist origin (countries, separated by commas)",
       genre: "Genre",
+      emoji: "Emoji clue (revealed at 50 guesses)",
       year: "Release year",
       album: "Album",
     }[name] || name;
@@ -57,7 +59,7 @@ for (const name of fields) {
 /*____________________________________ COMPLETENESS AND DISPLAY ____________________________________*/
 
 function missingInfo(song) {
-  const missing = ["id", "title", "artist", "artistType", "countries", "genre", "album", "lyrics"].filter(
+  const missing = ["id", "title", "artist", "artistType", "countries", "genre", "emoji", "album", "lyrics"].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
   if (!Number.isInteger(song.year) || song.year < 1 || song.year > 9999) {
@@ -179,6 +181,7 @@ byId("add").onclick = () => {
     artistType: "",
     countries: "",
     genre: "",
+    emoji: "",
     year: 2000,
     album: "",
     lyrics: "",

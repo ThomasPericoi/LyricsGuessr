@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#101010" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Catalogue editor — LyricsGuessr</title>
+  <title>LyricsGuessr - Editor</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +19,7 @@
 <body class="admin-page">
   <a class="skip-link" href="#song">Skip to catalogue editor</a>
   <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">lyricsguessr.</a><a
+    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a><a
       class="quiet editor-back" href="./">Back to game</a>
   </header>
   <main class="editor">
@@ -59,10 +59,17 @@
     <section class="editor-panel catalogue-panel" aria-labelledby="catalogue-title">
       <h2 id="catalogue-title">Song links</h2>
       <p id="catalogue-count" class="eyebrow" role="status"></p>
-      <p class="editor-hint">Sorted by artist. Copy a link to share that track. New tracks must be exported and uploaded first.</p>
+      <p class="editor-hint">Sorted by artist. Copy a link to share that track. New tracks must be
+        exported and uploaded first.</p>
       <div class="catalogue-scroll" tabindex="0" role="region" aria-label="Song links table">
         <table class="catalogue-table">
-          <thead><tr><th scope="col">Songs</th><th scope="col" aria-sort="ascending">Artists</th><th scope="col">Share link</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Songs</th>
+              <th scope="col" aria-sort="ascending">Artists</th>
+              <th scope="col">Share link</th>
+            </tr>
+          </thead>
           <tbody id="catalogue-rows"></tbody>
         </table>
       </div>
@@ -92,7 +99,7 @@
       </svg>
       <span class="signature-tagline">Thomas was here</span>
     </a>
-    <span class="footer-credit">Inspired by the concept of
+    <span class="footer-credit">(Heavily) inspired by the concept of
       <a href="https://pedantle.certitudes.org/" target="_blank"
         rel="noopener noreferrer">Pedantle</a>.</span>
   </footer>

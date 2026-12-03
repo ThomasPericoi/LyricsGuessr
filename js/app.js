@@ -15,7 +15,7 @@ import {
 
 /*____________________________________ CONFIG ____________________________________*/
 
-const HINT_THRESHOLDS = { genre: 20, artistType: 40, year: 60, album: 80, firstLine: 100 };
+const HINT_THRESHOLDS = { genre: 20, artistType: 40, emoji: 50, year: 60, album: 80, firstLine: 100 };
 const TIMING = { dailyCheck: 30000, highlight: 5000 };
 
 const byId = (id) => document.getElementById(id);
@@ -268,7 +268,7 @@ async function start() {
     byId("lyric-progress").max = Math.max(total.length, 1);
     byId("lyric-progress").value = found;
     byId("lyric-progress").hidden = total.length === 0;
-    for (const name of ["genre", "artistType", "year", "album"]) {
+    for (const name of ["genre", "artistType", "emoji", "year", "album"]) {
       byId(name).classList.toggle(
         "hint-unlocked",
         ended || entries.length >= HINT_THRESHOLDS[name],
@@ -279,7 +279,7 @@ async function start() {
       ended || entries.length >= HINT_THRESHOLDS.firstLine
         ? "First line revealed."
         : "The first line reveals at 100 guesses.";
-    for (const name of ["genre", "artistType", "year", "album"]) {
+    for (const name of ["genre", "artistType", "emoji", "year", "album"]) {
       byId(name).textContent =
         ended || entries.length >= HINT_THRESHOLDS[name]
           ? name === "artistType"

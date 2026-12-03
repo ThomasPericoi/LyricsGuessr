@@ -249,6 +249,11 @@ label {
 .tab {
   padding: 10px 24px;
 
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-direction: row-reverse;
+
   text-decoration: none;
   font-size: 14px;
 
@@ -258,12 +263,23 @@ label {
   min-height: 42px;
   font-weight: 600;
   transition: background 140ms ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+
+    stroke: var(--ink);
+  }
 }
 
 .tab.active {
   color: white;
 
   background: #151515;
+
+  svg {
+    stroke: white;
+  }
 }
 
 .tab:not(.active):hover {
@@ -528,7 +544,7 @@ main {
   background: var(--paper);
 }
 
-.track-metadata > div {
+.track-metadata>div {
   min-width: 0;
 
   display: flex;
@@ -548,17 +564,45 @@ main {
   line-height: 1.4;
 }
 
-.track-metadata > div > span:last-child {
+.track-metadata>div>span:last-child {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
 }
 
-.track-metadata > div > span.hint-unlocked {
+.track-metadata>div>span.hint-unlocked {
   color: var(--ink);
   font-weight: 700;
 }
+
+.track-emoji {
+  margin-top: 24px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.track-emoji .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--ink);
+  font-size: 10px;
+}
+
+.track-emoji #emoji.hint-unlocked {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
 
 @media (max-width: 760px) {
   .song-title {
@@ -1452,6 +1496,7 @@ footer .footer-credit {
 }
 
 @media (max-width: 760px) {
+
   .game,
   .guess-panel {
     box-shadow: 3px 3px 0 #aaa;
@@ -1518,7 +1563,7 @@ footer .footer-credit {
   background: var(--paper);
 }
 
-.catalogue-table td > a {
+.catalogue-table td>a {
   display: block;
 
   overflow-wrap: anywhere;

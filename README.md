@@ -6,8 +6,6 @@ The lyrics are there. The words are hidden. Find the song, one guess at a time.
 Built with HTML, CSS and vanilla JavaScript, with a monochrome interface and a
 JSON catalogue. No framework, database or build step required.
 
-![LyricsGuessr — Uncover the lyrics. Find the song.](assets/share.png)
-
 ## Play
 
 <https://lyrics-guessr.thomaspericoi.com/>
@@ -17,8 +15,6 @@ JSON catalogue. No framework, database or build step required.
 - A daily song shared by all players.
 - Random tracks with shareable challenge links.
 - Hidden lyrics, song titles and artist names.
-- Word variations, conjugations and contractions.
-- Guess history with free duplicates.
 - Highlighted matches after each guess.
 - Progressive hints and an option to reveal the answer.
 - Progress saved in the browser.
@@ -46,6 +42,7 @@ through guesses, including repeated occurrences.
 | --- | --- |
 | 20 | Genre |
 | 40 | Artist type and country of origin |
+| 50 | Emoji clue |
 | 60 | Release year |
 | 80 | Album |
 | 100 | First non-empty line of lyrics |
@@ -82,6 +79,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "artistType": "Female singer",
   "countries": "United States",
   "genre": "Pop",
+  "emoji": "🎭",
   "year": 2026,
   "album": "Example Album",
   "lyrics": "",
@@ -100,6 +98,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `artist` | The artist name, also hidden during play |
 | `artistType` | Artist type shown as a hint (e.g. Female singer, Male singer, Band, Duo, DJ) |
 | `countries` | Artist’s country of origin; separate multiple countries with commas |
+| `emoji` | A suggestive emoji clue, revealed at 50 guesses |
 | `genre` | Musical genre shown as a hint |
 | `year` | Album release year, stored as a number |
 | `album` | Album name |
