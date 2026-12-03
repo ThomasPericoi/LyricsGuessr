@@ -20,6 +20,7 @@ const fields = [
   "id",
   "title",
   "artist",
+  "artistType",
   "genre",
   "year",
   "album",
@@ -36,6 +37,7 @@ for (const name of fields) {
       id: "Song ID",
       title: "Title",
       artist: "Artist",
+      artistType: "Artist type (e.g. Female singer, Male singer, Band, Duo, DJ)",
       genre: "Genre",
       year: "Release year",
       album: "Album",
@@ -53,7 +55,7 @@ for (const name of fields) {
 /*____________________________________ COMPLETENESS AND DISPLAY ____________________________________*/
 
 function missingInfo(song) {
-  const missing = ["id", "title", "artist", "genre", "album", "lyrics"].filter(
+  const missing = ["id", "title", "artist", "artistType", "genre", "album", "lyrics"].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
   if (!Number.isInteger(song.year) || song.year < 1 || song.year > 9999) {
@@ -96,6 +98,7 @@ function saveSong() {
   song.lyrics = byId("lyrics-editor").value;
   byId("song").options[current].textContent = optionLabel(song);
   showMissing(song);
+  renderTable();
 }
 
 function renderSong() {
@@ -118,6 +121,40 @@ function renderList() {
   });
   byId("song").value = current;
   renderSong();
+  renderTable();
+}
+
+/*____________________________________ SHAREABLE SONG LINKS ____________________________________*/
+
+function renderTable() {
+  byId("catalogue-rows").replaceChildren();
+  const songs = [...catalogue.songs].sort((a, b) =>
+    (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
+    (a.title || "").localeCompare(b.title || "", "en", { sensitivity: "base" }),
+  );
+  for (const song of songs) {
+    const row = document.createElement("tr");
+    for (const value of [song.artist, song.title]) {
+      const cell = document.createElement("td");
+      cell.textContent = value || "—";
+      row.append(cell);
+    }
+    const cell = document.createElement("td");
+    if (song.id && /^[a-zA-Z0-9_-]+$/.test(song.id)) {
+      const url = new URL("https://lyrics-guessr.thomaspericoi.com/");
+      url.searchParams.set("song", song.id);
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.textContent = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      cell.append(link);
+    } else {
+      cell.textContent = "Enter a valid song ID to create a link.";
+    }
+    row.append(cell);
+    byId("catalogue-rows").append(row);
+  }
 }
 
 /*____________________________________ EDITOR ACTIONS ____________________________________*/
@@ -135,6 +172,7 @@ byId("add").onclick = () => {
     ).join(""),
     title: "New song",
     artist: "",
+    artistType: "",
     genre: "",
     year: 2000,
     album: "",

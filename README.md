@@ -44,10 +44,11 @@ through guesses, including repeated occurrences.
 
 | Guesses | Hint |
 | --- | --- |
-| 25 | Genre |
-| 50 | Release year |
-| 75 | First non-empty line of lyrics |
-| 100 | Album |
+| 20 | Genre |
+| 40 | Artist type |
+| 60 | Release year |
+| 80 | Album |
+| 100 | First non-empty line of lyrics |
 
 **Give up** reveals the answer after confirmation. The game is saved as not
 solved, and shared results reflect that outcome.
@@ -78,6 +79,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "id": "example-track-001",
   "title": "Example Track",
   "artist": "Example Artist",
+  "artistType": "Female singer",
   "genre": "Pop",
   "year": 2026,
   "album": "Example Album",
@@ -95,6 +97,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `id` | Unique identifier using letters, numbers, hyphens or underscores |
 | `title` | The title players need to uncover |
 | `artist` | The artist name, also hidden during play |
+| `artistType` | Artist type shown as a hint (e.g. Female singer, Male singer, Band, Duo, DJ) |
 | `genre` | Musical genre shown as a hint |
 | `year` | Album release year, stored as a number |
 | `album` | Album name |

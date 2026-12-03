@@ -15,7 +15,7 @@ import {
 
 /*____________________________________ CONFIG ____________________________________*/
 
-const HINT_THRESHOLDS = { genre: 25, year: 50, firstLine: 75, album: 100 };
+const HINT_THRESHOLDS = { genre: 20, artistType: 40, year: 60, album: 80, firstLine: 100 };
 const TIMING = { dailyCheck: 30000, highlight: 5000 };
 
 const byId = (id) => document.getElementById(id);
@@ -137,8 +137,8 @@ async function start() {
   }
   byId("random").setAttribute("aria-pressed", String(randomMode));
   byId("edition").textContent = randomMode
-    ? "RANDOM TRACK / NO SPECIFIC TIME"
-    : `DAILY TRACK / ${date}`;
+    ? "Random track"
+    : `Daily track / ${date}`;
   byId("random").onclick = () => {
     const choices = songs.filter((item) => item.id !== song.id);
     const next = choices.length
@@ -268,29 +268,23 @@ async function start() {
     byId("lyric-progress").max = Math.max(total.length, 1);
     byId("lyric-progress").value = found;
     byId("lyric-progress").hidden = total.length === 0;
-    for (const name of ["genre", "year", "album"]) {
+    for (const name of ["genre", "artistType", "year", "album"]) {
       byId(name).classList.toggle(
         "hint-unlocked",
         ended || entries.length >= HINT_THRESHOLDS[name],
       );
     }
     byId("first-line-hint").hidden = firstLineIndex < 0;
-    byId("first-line-hint").textContent =
+    byId("first-line-text").textContent =
       ended || entries.length >= HINT_THRESHOLDS.firstLine
         ? "First line revealed."
-        : "The first line reveals at 75 guesses.";
-    byId("genre").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.genre
-        ? song.genre
-        : "Reveals at 25 guesses";
-    byId("year").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.year
-        ? song.year
-        : "Reveals at 50 guesses";
-    byId("album").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.album
-        ? song.album
-        : "Reveals at 100 guesses";
+        : "The first line reveals at 100 guesses.";
+    for (const name of ["genre", "artistType", "year", "album"]) {
+      byId(name).textContent =
+        ended || entries.length >= HINT_THRESHOLDS[name]
+          ? song[name]
+          : `Reveals at ${HINT_THRESHOLDS[name]} guesses`;
+    }
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
     byId("give-up").hidden = ended;
@@ -340,7 +334,7 @@ async function start() {
     : initial.won
       ? "Welcome back. You found this track!"
       : storageAvailable
-        ? "Duplicates are free. Every other guess counts."
+        ? "You still have to find the song title. Good luck!"
         : "Browser storage is unavailable. Progress won't be saved.";
   byId("guess-form").onsubmit = (event) => {
     event.preventDefault();

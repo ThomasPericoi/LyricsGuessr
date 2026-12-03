@@ -24,7 +24,7 @@
   </header>
   <main class="editor">
     <div class="editor-heading">
-      <span class="eyebrow">CATALOGUE</span>
+      <span class="eyebrow">Catalogue</span>
       <h1>Your own music catalogue.</h1>
       <p>Edit your tracks and export the updated catalogue.</p>
     </div>
@@ -56,6 +56,16 @@
       Export your changes, then upload <code>songs.json</code> to the site's
       <code>data/</code> folder. This editor does not save to the server.
     </p>
+    <section class="editor-panel catalogue-panel" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">Song links</h2>
+      <p class="editor-hint">Sorted by artist. Copy a link to share that track. New tracks must be exported and uploaded first.</p>
+      <div class="catalogue-scroll" tabindex="0" role="region" aria-label="Song links table">
+        <table class="catalogue-table">
+          <thead><tr><th scope="col" aria-sort="ascending">Artist</th><th scope="col">Song</th><th scope="col">Share link</th></tr></thead>
+          <tbody id="catalogue-rows"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
   <footer>
     <span class="footer-description">LyricsGuessr — A daily music guessing game.</span><a
