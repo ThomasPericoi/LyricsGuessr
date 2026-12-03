@@ -4,6 +4,19 @@
     "an"
   ],
   [
+    "them",
+    "em",
+    "dem"
+  ],
+  [
+    "got",
+    "get",
+    "getting",
+    "gettin",
+    "gotta",
+    "gonna"
+  ],
+  [
     "be",
     "am",
     "is",
@@ -13,18 +26,24 @@
     "been",
     "being",
     "m",
+    "s",
     "re"
   ],
   [
     "have",
+    "having",
     "has",
     "had",
-    "ve"
+    "ve",
+    "havin"
   ],
   [
     "do",
     "does",
-    "did"
+    "did",
+    "doing",
+    "doin",
+    "done"
   ],
   [
     "will",
@@ -33,7 +52,13 @@
   [
     "don",
     "doesn",
-    "didn"
+    "didn",
+    "don't",
+    "dont",
+    "doesn't",
+    "doesnt",
+    "didn't",
+    "didnt"
   ],
   [
     "not",
@@ -41,36 +66,36 @@
   ],
   [
     "staying",
-    "stayin"
+    "stayin",
+    "stay",
+    "stays",
+    "stayed"
   ],
   [
     "feat",
     "featuring",
-    "ft"
+    "ft",
+    "feature"
   ],
   [
     "rising",
-    "risin"
+    "risin",
+    "rise",
+    "rises",
+    "rose",
+    "risen"
   ],
   [
     "singing",
-    "singin"
+    "singin",
+    "sing",
+    "sings",
+    "sang",
+    "sung"
   ],
   [
     "lightning",
     "lightnin"
-  ],
-  [
-    "don't",
-    "dont"
-  ],
-  [
-    "doesn't",
-    "doesnt"
-  ],
-  [
-    "didn't",
-    "didnt"
   ],
   [
     "can't",
@@ -171,15 +196,25 @@
   ],
   [
     "acting",
-    "actin"
+    "actin",
+    "act",
+    "acts",
+    "acted"
   ],
   [
     "blowing",
-    "blowin"
+    "blowin",
+    "blow",
+    "blows",
+    "blew",
+    "blown"
   ],
   [
     "closing",
-    "closin"
+    "closin",
+    "close",
+    "closes",
+    "closed"
   ],
   [
     "coming",
@@ -190,30 +225,38 @@
   ],
   [
     "concentrating",
-    "concentratin"
+    "concentratin",
+    "concentrate"
   ],
   [
     "creeping",
-    "creepin"
-  ],
-  [
-    "doing",
-    "doin"
+    "creepin",
+    "creep",
+    "creeps",
+    "crept"
   ],
   [
     "dreaming",
-    "dreamin"
+    "dreamin",
+    "dream",
+    "dreams",
+    "dreamed",
+    "dreamt"
   ],
   [
     "feeling",
     "feelin",
     "feel",
     "feels",
-    "felt"
+    "felt",
+    "feelings"
   ],
   [
     "flowing",
-    "flowin"
+    "flowin",
+    "flow",
+    "flows",
+    "flowed"
   ],
   [
     "getting",
@@ -240,23 +283,35 @@
   ],
   [
     "joking",
-    "jokin"
+    "jokin",
+    "joke"
   ],
   [
     "lazing",
-    "lazin"
+    "lazin",
+    "laze"
   ],
   [
     "learning",
-    "learnin"
+    "learnin",
+    "learn",
+    "learns",
+    "learned",
+    "learnt"
   ],
   [
     "living",
-    "livin"
+    "livin",
+    "live",
+    "lives",
+    "lived"
   ],
   [
     "losing",
-    "losin"
+    "losin",
+    "lose",
+    "loses",
+    "lost"
   ],
   [
     "loving",
@@ -270,11 +325,15 @@
     "makin",
     "make",
     "makes",
-    "made"
+    "made",
+    "mek"
   ],
   [
     "moving",
-    "movin"
+    "movin",
+    "move",
+    "moves",
+    "moved"
   ],
   [
     "nothing",
@@ -282,58 +341,81 @@
   ],
   [
     "popping",
-    "poppin"
+    "poppin",
+    "pop"
   ],
   [
     "pumping",
-    "pumpin"
+    "pumpin",
+    "pump"
   ],
   [
     "rapping",
-    "rappin"
+    "rappin",
+    "rap",
+    "raps",
+    "rapped"
   ],
   [
     "rocking",
-    "rockin"
+    "rockin",
+    "rock",
+    "rocks",
+    "rocked"
   ],
   [
     "rotting",
-    "rottin"
+    "rottin",
+    "rot"
   ],
   [
     "saying",
     "sayin",
     "say",
     "says",
-    "said"
+    "said",
+    "seh"
   ],
   [
     "shying",
-    "shyin"
+    "shyin",
+    "shy"
   ],
   [
     "sinking",
-    "sinkin"
+    "sinkin",
+    "sink"
   ],
   [
     "sipping",
-    "sippin"
+    "sippin",
+    "sip"
   ],
   [
     "sitting",
-    "sittin"
+    "sittin",
+    "sit",
+    "sits",
+    "sat"
   ],
   [
     "sleeping",
-    "sleepin"
+    "sleepin",
+    "sleep",
+    "sleeps",
+    "slept"
   ],
   [
     "slipping",
-    "slippin"
+    "slippin",
+    "slip",
+    "slips",
+    "slipped"
   ],
   [
     "smacking",
-    "smackin"
+    "smackin",
+    "smack"
   ],
   [
     "something",
@@ -341,31 +423,47 @@
   ],
   [
     "spinning",
-    "spinnin"
+    "spinnin",
+    "spin",
+    "spins",
+    "spun"
   ],
   [
     "spitting",
-    "spittin"
+    "spittin",
+    "spit",
+    "spits",
+    "spat"
   ],
   [
     "steaming",
-    "steamin"
+    "steamin",
+    "steam"
   ],
   [
     "stepping",
-    "steppin"
+    "steppin",
+    "step",
+    "steps",
+    "stepped"
   ],
   [
     "stomping",
-    "stompin"
+    "stompin",
+    "stomp"
   ],
   [
     "stumbling",
-    "stumblin"
+    "stumblin",
+    "stumble"
   ],
   [
     "swimming",
-    "swimmin"
+    "swimmin",
+    "swim",
+    "swims",
+    "swam",
+    "swum"
   ],
   [
     "talking",
@@ -376,23 +474,37 @@
   ],
   [
     "telling",
-    "tellin"
+    "tellin",
+    "tell",
+    "tells",
+    "told"
   ],
   [
     "thinking",
-    "thinkin"
+    "thinkin",
+    "think",
+    "thinks",
+    "thought"
   ],
   [
     "trucking",
-    "truckin"
+    "truckin",
+    "truck"
   ],
   [
     "trying",
-    "tryin"
+    "tryin",
+    "try",
+    "tries",
+    "tried",
+    "tryna"
   ],
   [
     "waiting",
-    "waitin"
+    "waitin",
+    "wait",
+    "waits",
+    "waited"
   ],
   [
     "walking",
@@ -423,16 +535,15 @@
   ],
   [
     "mom",
-    "mum"
+    "mum",
+    "mama",
+    "mamma",
+    "momma",
+    "mother"
   ],
   [
     "mommy",
     "mummy"
-  ],
-  [
-    "mama",
-    "mamma",
-    "momma"
   ],
   [
     "okay",
@@ -446,7 +557,8 @@
   [
     "because",
     "cause",
-    "cuz"
+    "cuz",
+    "becah"
   ],
   [
     "about",
@@ -462,7 +574,9 @@
   ],
   [
     "girl",
-    "girls"
+    "girls",
+    "gal",
+    "gyal"
   ],
   [
     "boy",
@@ -511,10 +625,6 @@
   [
     "thing",
     "things"
-  ],
-  [
-    "dream",
-    "dreams"
   ],
   [
     "voice",
@@ -568,7 +678,9 @@
     "want",
     "wants",
     "wanted",
-    "wanting"
+    "wanting",
+    "wantin",
+    "wanna"
   ],
   [
     "need",
@@ -580,13 +692,15 @@
     "look",
     "looks",
     "looked",
-    "looking"
+    "looking",
+    "lookin"
   ],
   [
     "call",
     "calls",
     "called",
-    "calling"
+    "calling",
+    "callin"
   ],
   [
     "stop",
@@ -604,7 +718,8 @@
     "play",
     "plays",
     "played",
-    "playing"
+    "playing",
+    "playin"
   ],
   [
     "know",
@@ -625,14 +740,16 @@
     "takes",
     "took",
     "taken",
-    "taking"
+    "taking",
+    "takin"
   ],
   [
     "give",
     "gives",
     "gave",
     "given",
-    "giving"
+    "giving",
+    "givin"
   ],
   [
     "hear",
@@ -650,12 +767,881 @@
     "run",
     "runs",
     "ran",
-    "running"
+    "running",
+    "runnin"
   ],
   [
     "stand",
     "stands",
     "stood",
-    "standing"
+    "standing",
+    "standin"
+  ],
+  [
+    "break",
+    "breaks",
+    "broke",
+    "broken",
+    "breaking",
+    "breakin"
+  ],
+  [
+    "bring",
+    "brings",
+    "brought",
+    "bringing",
+    "bringin"
+  ],
+  [
+    "buy",
+    "buys",
+    "bought",
+    "buying",
+    "buyin"
+  ],
+  [
+    "catch",
+    "catches",
+    "caught",
+    "catching",
+    "catchin"
+  ],
+  [
+    "cry",
+    "cries",
+    "cried",
+    "crying",
+    "cryin"
+  ],
+  [
+    "dance",
+    "dances",
+    "danced",
+    "dancing",
+    "dancin"
+  ],
+  [
+    "die",
+    "dies",
+    "died",
+    "dying",
+    "dyin"
+  ],
+  [
+    "draw",
+    "draws",
+    "drew",
+    "drawn",
+    "drawing",
+    "drawin"
+  ],
+  [
+    "drive",
+    "drives",
+    "drove",
+    "driven",
+    "driving",
+    "drivin"
+  ],
+  [
+    "eat",
+    "eats",
+    "ate",
+    "eaten",
+    "eating",
+    "eatin"
+  ],
+  [
+    "fall",
+    "falls",
+    "fell",
+    "fallen",
+    "falling",
+    "fallin"
+  ],
+  [
+    "fight",
+    "fights",
+    "fought",
+    "fighting",
+    "fightin"
+  ],
+  [
+    "fly",
+    "flies",
+    "flew",
+    "flown",
+    "flying",
+    "flyin"
+  ],
+  [
+    "forget",
+    "forgets",
+    "forgot",
+    "forgotten",
+    "forgetting",
+    "forgettin"
+  ],
+  [
+    "grow",
+    "grows",
+    "grew",
+    "grown",
+    "growing",
+    "growin"
+  ],
+  [
+    "hide",
+    "hides",
+    "hid",
+    "hidden",
+    "hiding",
+    "hidin"
+  ],
+  [
+    "keep",
+    "keeps",
+    "kept",
+    "keeping",
+    "keepin"
+  ],
+  [
+    "leave",
+    "leaves",
+    "left",
+    "leaving",
+    "leavin"
+  ],
+  [
+    "ride",
+    "rides",
+    "rode",
+    "ridden",
+    "riding",
+    "ridin"
+  ],
+  [
+    "shake",
+    "shakes",
+    "shook",
+    "shaken",
+    "shaking",
+    "shakin"
+  ],
+  [
+    "shoot",
+    "shoots",
+    "shot",
+    "shooting",
+    "shootin"
+  ],
+  [
+    "show",
+    "shows",
+    "showed",
+    "shown",
+    "showing",
+    "showin"
+  ],
+  [
+    "speak",
+    "speaks",
+    "spoke",
+    "spoken",
+    "speaking",
+    "speakin"
+  ],
+  [
+    "steal",
+    "steals",
+    "stole",
+    "stolen",
+    "stealing",
+    "stealin"
+  ],
+  [
+    "throw",
+    "throws",
+    "threw",
+    "thrown",
+    "throwing",
+    "throwin"
+  ],
+  [
+    "understand",
+    "understands",
+    "understood",
+    "understanding",
+    "understandin"
+  ],
+  [
+    "wake",
+    "wakes",
+    "woke",
+    "woken",
+    "waking",
+    "wakin"
+  ],
+  [
+    "wear",
+    "wears",
+    "wore",
+    "worn",
+    "wearing",
+    "wearin"
+  ],
+  [
+    "win",
+    "wins",
+    "won",
+    "winning",
+    "winnin"
+  ],
+  [
+    "work",
+    "works",
+    "worked",
+    "working",
+    "workin"
+  ],
+  [
+    "use",
+    "uses",
+    "used",
+    "using",
+    "usin"
+  ],
+  [
+    "turn",
+    "turns",
+    "turned",
+    "turning",
+    "turnin"
+  ],
+  [
+    "jump",
+    "jumps",
+    "jumped",
+    "jumping",
+    "jumpin"
+  ],
+  [
+    "help",
+    "helps",
+    "helped",
+    "helping",
+    "helpin"
+  ],
+  [
+    "hope",
+    "hopes",
+    "hoped",
+    "hoping",
+    "hopin"
+  ],
+  [
+    "laugh",
+    "laughs",
+    "laughed",
+    "laughing",
+    "laughin"
+  ],
+  [
+    "listen",
+    "listens",
+    "listened",
+    "listening",
+    "listenin"
+  ],
+  [
+    "smile",
+    "smiles",
+    "smiled",
+    "smiling",
+    "smilin"
+  ],
+  [
+    "watch",
+    "watches",
+    "watched",
+    "watching",
+    "watchin"
+  ],
+  [
+    "child",
+    "children"
+  ],
+  [
+    "man",
+    "men"
+  ],
+  [
+    "woman",
+    "women"
+  ],
+  [
+    "foot",
+    "feet"
+  ],
+  [
+    "tooth",
+    "teeth"
+  ],
+  [
+    "person",
+    "people"
+  ],
+  [
+    "baby",
+    "babies",
+    "babe"
+  ],
+  [
+    "lady",
+    "ladies"
+  ],
+  [
+    "body",
+    "bodies"
+  ],
+  [
+    "city",
+    "cities"
+  ],
+  [
+    "story",
+    "stories"
+  ],
+  [
+    "knife",
+    "knives"
+  ],
+  [
+    "time",
+    "times"
+  ],
+  [
+    "song",
+    "songs"
+  ],
+  [
+    "name",
+    "names"
+  ],
+  [
+    "face",
+    "faces"
+  ],
+  [
+    "head",
+    "heads"
+  ],
+  [
+    "finger",
+    "fingers"
+  ],
+  [
+    "toe",
+    "toes"
+  ],
+  [
+    "knee",
+    "knees"
+  ],
+  [
+    "lip",
+    "lips"
+  ],
+  [
+    "brother",
+    "brothers",
+    "brudda"
+  ],
+  [
+    "sister",
+    "sisters"
+  ],
+  [
+    "kid",
+    "kids"
+  ],
+  [
+    "lover",
+    "lovers"
+  ],
+  [
+    "fool",
+    "fools",
+    "fooled",
+    "fooling",
+    "foolin"
+  ],
+  [
+    "star",
+    "stars"
+  ],
+  [
+    "cloud",
+    "clouds"
+  ],
+  [
+    "sky",
+    "skies"
+  ],
+  [
+    "tree",
+    "trees"
+  ],
+  [
+    "river",
+    "rivers"
+  ],
+  [
+    "road",
+    "roads"
+  ],
+  [
+    "door",
+    "doors"
+  ],
+  [
+    "window",
+    "windows"
+  ],
+  [
+    "room",
+    "rooms"
+  ],
+  [
+    "house",
+    "houses"
+  ],
+  [
+    "place",
+    "places"
+  ],
+  [
+    "hour",
+    "hours"
+  ],
+  [
+    "week",
+    "weeks"
+  ],
+  [
+    "minute",
+    "minutes"
+  ],
+  [
+    "moment",
+    "moments"
+  ],
+  [
+    "holiday",
+    "holidays"
+  ],
+  [
+    "birthday",
+    "birthdays"
+  ],
+  [
+    "bottle",
+    "bottles"
+  ],
+  [
+    "bell",
+    "bells"
+  ],
+  [
+    "brick",
+    "bricks"
+  ],
+  [
+    "shark",
+    "sharks"
+  ],
+  [
+    "angel",
+    "angels"
+  ],
+  [
+    "demon",
+    "demons"
+  ],
+  [
+    "memory",
+    "memories"
+  ],
+  [
+    "reason",
+    "reasons"
+  ],
+  [
+    "lie",
+    "lies"
+  ],
+  [
+    "tear",
+    "tears"
+  ],
+  [
+    "alright",
+    "allright"
+  ],
+  [
+    "through",
+    "thru"
+  ],
+  [
+    "around",
+    "round"
+  ],
+  [
+    "out",
+    "outta"
+  ],
+  [
+    "you",
+    "ya",
+    "yuh"
+  ],
+  [
+    "father",
+    "dad",
+    "daddy"
+  ],
+  [
+    "thank",
+    "thanks"
+  ],
+  [
+    "yeah",
+    "yea",
+    "yep"
+  ],
+  [
+    "believe",
+    "believes",
+    "believed",
+    "believing",
+    "believin"
+  ],
+  [
+    "like",
+    "likes",
+    "liked",
+    "liking",
+    "likin"
+  ],
+  [
+    "kiss",
+    "kisses",
+    "kissed",
+    "kissing",
+    "kissin"
+  ],
+  [
+    "carve",
+    "carves",
+    "carved",
+    "carving",
+    "carvin"
+  ],
+  [
+    "happen",
+    "happens",
+    "happened",
+    "happening",
+    "happenin"
+  ],
+  [
+    "starve",
+    "starves",
+    "starved",
+    "starving",
+    "starvin"
+  ],
+  [
+    "worry",
+    "worries",
+    "worried",
+    "worrying",
+    "worryin"
+  ],
+  [
+    "evening",
+    "evenin"
+  ],
+  [
+    "morning",
+    "mornin"
+  ],
+  [
+    "save",
+    "saves",
+    "saved",
+    "saving",
+    "savin"
+  ],
+  [
+    "drown",
+    "drowns",
+    "drowned",
+    "drowning",
+    "drownin"
+  ],
+  [
+    "nod",
+    "nods",
+    "nodded",
+    "nodding",
+    "noddin"
+  ],
+  [
+    "zoom",
+    "zooms",
+    "zoomed",
+    "zooming",
+    "zoomin"
+  ],
+  [
+    "puzzle",
+    "puzzles",
+    "puzzled",
+    "puzzling",
+    "puzzlin"
+  ],
+  [
+    "ring",
+    "rings",
+    "rang",
+    "rung",
+    "ringing",
+    "ringin"
+  ],
+  [
+    "crawl",
+    "crawls",
+    "crawled",
+    "crawling",
+    "crawlin"
+  ],
+  [
+    "send",
+    "sends",
+    "sent",
+    "sending",
+    "sendin"
+  ],
+  [
+    "float",
+    "floats",
+    "floated",
+    "floating",
+    "floatin"
+  ],
+  [
+    "strum",
+    "strums",
+    "strummed",
+    "strumming",
+    "strummin"
+  ],
+  [
+    "stare",
+    "stares",
+    "stared",
+    "staring",
+    "starin"
+  ],
+  [
+    "scream",
+    "screams",
+    "screamed",
+    "screaming",
+    "screamin"
+  ],
+  [
+    "shout",
+    "shouts",
+    "shouted",
+    "shouting",
+    "shoutin"
+  ],
+  [
+    "seal",
+    "seals",
+    "sealed",
+    "sealing",
+    "sealin"
+  ],
+  [
+    "wash",
+    "washes",
+    "washed",
+    "washing",
+    "washin"
+  ],
+  [
+    "write",
+    "writes",
+    "wrote",
+    "written",
+    "writing",
+    "writin"
+  ],
+  [
+    "drink",
+    "drinks",
+    "drank",
+    "drunk",
+    "drinking",
+    "drinkin"
+  ],
+  [
+    "pay",
+    "pays",
+    "paid",
+    "paying",
+    "payin"
+  ],
+  [
+    "spend",
+    "spends",
+    "spent",
+    "spending",
+    "spendin"
+  ],
+  [
+    "lay",
+    "lays",
+    "laid",
+    "laying",
+    "layin"
+  ],
+  [
+    "meet",
+    "meets",
+    "met",
+    "meeting",
+    "meetin"
+  ],
+  [
+    "bite",
+    "bites",
+    "bit",
+    "bitten",
+    "biting",
+    "bitin"
+  ],
+  [
+    "except",
+    "cept"
+  ],
+  [
+    "flavor",
+    "flavour",
+    "flavors",
+    "flavours"
+  ],
+  [
+    "wood",
+    "woods"
+  ],
+  [
+    "guitar",
+    "guitars"
+  ],
+  [
+    "engine",
+    "engines"
+  ],
+  [
+    "message",
+    "messages"
+  ],
+  [
+    "shoulder",
+    "shoulders"
+  ],
+  [
+    "mirror",
+    "mirrors"
+  ],
+  [
+    "secret",
+    "secrets"
+  ],
+  [
+    "devil",
+    "devils"
+  ],
+  [
+    "king",
+    "kings"
+  ],
+  [
+    "queen",
+    "queens"
+  ],
+  [
+    "god",
+    "gods"
+  ],
+  [
+    "sinner",
+    "sinners"
+  ],
+  [
+    "saint",
+    "saints"
+  ],
+  [
+    "shirt",
+    "shirts"
+  ],
+  [
+    "mile",
+    "miles"
+  ],
+  [
+    "town",
+    "towns"
+  ],
+  [
+    "paper",
+    "papers"
+  ],
+  [
+    "plant",
+    "plants"
+  ],
+  [
+    "insect",
+    "insects"
+  ],
+  [
+    "decision",
+    "decisions"
+  ],
+  [
+    "chord",
+    "chords"
+  ],
+  [
+    "horn",
+    "horns"
+  ],
+  [
+    "sultan",
+    "sultans"
+  ],
+  [
+    "me",
+    "mi"
+  ],
+  [
+    "everything",
+    "everyting"
   ]
 ]

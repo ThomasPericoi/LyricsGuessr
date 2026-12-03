@@ -282,7 +282,9 @@ async function start() {
     for (const name of ["genre", "artistType", "year", "album"]) {
       byId(name).textContent =
         ended || entries.length >= HINT_THRESHOLDS[name]
-          ? song[name]
+          ? name === "artistType"
+            ? `${song.artistType} (${song.countries})`
+            : song[name]
           : `Reveals at ${HINT_THRESHOLDS[name]} guesses`;
     }
     byId("guess").disabled = byId("submit").disabled = ended;

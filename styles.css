@@ -517,8 +517,8 @@ main {
   max-width: 40%;
   padding: 18px 20px;
 
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 
   text-align: right;
@@ -587,8 +587,6 @@ main {
     max-width: 100%;
     padding: 16px;
 
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 18px;
 
     text-align: left;
@@ -596,12 +594,6 @@ main {
 
   .track-metadata .eyebrow {
     justify-content: flex-start;
-  }
-
-  .track-metadata > div {
-    min-width: 140px;
-
-    flex: 1;
   }
 
   .track-header .word {
@@ -646,18 +638,23 @@ main {
 
 button.masked {
   padding: 0;
+  height: 1.4em;
   min-width: 24px;
   min-height: 24px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 
   font: inherit;
-  line-height: 1.05;
+  line-height: 1.2;
   font-family: var(--font-mono);
+  letter-spacing: normal;
 
   border: 0;
+  -webkit-appearance: none;
+  appearance: none;
 
   cursor: pointer;
 }

@@ -18,7 +18,7 @@ export function validateSongs(songs) {
       throw Error("Song IDs must be unique and URL-safe.");
     }
     ids.add(song.id);
-    for (const field of ["title", "artist", "artistType", "album", "genre", "lyrics"]) {
+    for (const field of ["title", "artist", "artistType", "countries", "album", "genre", "lyrics"]) {
       if (typeof song[field] !== "string") {
         throw Error(`Invalid song ${field}.`);
       }
@@ -27,6 +27,7 @@ export function validateSongs(songs) {
       !words(song.title).length ||
       !words(song.artist).length ||
       !song.artistType.trim() ||
+      !song.countries.trim() ||
       !song.album.trim() ||
       !song.genre.trim() ||
       !Number.isInteger(song.year) ||

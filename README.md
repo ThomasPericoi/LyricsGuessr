@@ -45,7 +45,7 @@ through guesses, including repeated occurrences.
 | Guesses | Hint |
 | --- | --- |
 | 20 | Genre |
-| 40 | Artist type |
+| 40 | Artist type and country of origin |
 | 60 | Release year |
 | 80 | Album |
 | 100 | First non-empty line of lyrics |
@@ -80,6 +80,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "title": "Example Track",
   "artist": "Example Artist",
   "artistType": "Female singer",
+  "countries": "United States",
   "genre": "Pop",
   "year": 2026,
   "album": "Example Album",
@@ -98,6 +99,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `title` | The title players need to uncover |
 | `artist` | The artist name, also hidden during play |
 | `artistType` | Artist type shown as a hint (e.g. Female singer, Male singer, Band, Duo, DJ) |
+| `countries` | Artist’s country of origin; separate multiple countries with commas |
 | `genre` | Musical genre shown as a hint |
 | `year` | Album release year, stored as a number |
 | `album` | Album name |

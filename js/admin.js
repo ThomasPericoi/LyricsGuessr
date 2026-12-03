@@ -21,6 +21,7 @@ const fields = [
   "title",
   "artist",
   "artistType",
+  "countries",
   "genre",
   "year",
   "album",
@@ -38,6 +39,7 @@ for (const name of fields) {
       title: "Title",
       artist: "Artist",
       artistType: "Artist type (e.g. Female singer, Male singer, Band, Duo, DJ)",
+      countries: "Artist origin (countries, separated by commas)",
       genre: "Genre",
       year: "Release year",
       album: "Album",
@@ -55,7 +57,7 @@ for (const name of fields) {
 /*____________________________________ COMPLETENESS AND DISPLAY ____________________________________*/
 
 function missingInfo(song) {
-  const missing = ["id", "title", "artist", "artistType", "genre", "album", "lyrics"].filter(
+  const missing = ["id", "title", "artist", "artistType", "countries", "genre", "album", "lyrics"].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
   if (!Number.isInteger(song.year) || song.year < 1 || song.year > 9999) {
@@ -127,6 +129,8 @@ function renderList() {
 /*____________________________________ SHAREABLE SONG LINKS ____________________________________*/
 
 function renderTable() {
+  const count = catalogue.songs.length;
+  byId("catalogue-count").textContent = `${count} song${count === 1 ? "" : "s"}`;
   byId("catalogue-rows").replaceChildren();
   const songs = [...catalogue.songs].sort((a, b) =>
     (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
@@ -134,7 +138,7 @@ function renderTable() {
   );
   for (const song of songs) {
     const row = document.createElement("tr");
-    for (const value of [song.artist, song.title]) {
+    for (const value of [song.title, song.artist]) {
       const cell = document.createElement("td");
       cell.textContent = value || "—";
       row.append(cell);
@@ -173,6 +177,7 @@ byId("add").onclick = () => {
     title: "New song",
     artist: "",
     artistType: "",
+    countries: "",
     genre: "",
     year: 2000,
     album: "",
