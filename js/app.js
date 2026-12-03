@@ -1,5 +1,17 @@
-import { words, covered, evaluate, submit, dailySong, dateInZone } from "./game.js";
-import { validateSongs, prepareGroups, validDate, validateDaily } from "./catalogue.js";
+import {
+  words,
+  covered,
+  evaluate,
+  submit,
+  dailySong,
+  dateInZone,
+} from "./game.js";
+import {
+  validateSongs,
+  prepareGroups,
+  validDate,
+  validateDaily,
+} from "./catalogue.js";
 
 /*____________________________________ CONFIG ____________________________________*/
 
@@ -78,7 +90,11 @@ async function start() {
     gaveUp = !Array.isArray(saved) && saved?.gaveUp === true;
     if (Array.isArray(savedEntries)) {
       for (const entry of savedEntries) {
-        if (!entry || typeof entry.text !== "string" || evaluate(song, entries, groups).won) {
+        if (
+          !entry ||
+          typeof entry.text !== "string" ||
+          evaluate(song, entries, groups).won
+        ) {
           continue;
         }
         const result = submit(song, entries, entry.text, groups);
@@ -125,7 +141,9 @@ async function start() {
     : `DAILY TRACK / ${date}`;
   byId("random").onclick = () => {
     const choices = songs.filter((item) => item.id !== song.id);
-    const next = choices.length ? choices[Math.floor(Math.random() * choices.length)] : song;
+    const next = choices.length
+      ? choices[Math.floor(Math.random() * choices.length)]
+      : song;
     location.href = `?song=${encodeURIComponent(next.id)}`;
   };
 
@@ -194,8 +212,16 @@ async function start() {
   function render() {
     const state = evaluate(song, entries, groups);
     const ended = state.won || gaveUp;
-    byId("count").textContent = byId("history-count").textContent = entries.length;
-    byId("title").replaceChildren(mask(song.title, ended, state.guesses, "Title"));
+    document.body.dataset.gameState = state.won
+      ? "won"
+      : gaveUp
+        ? "revealed"
+        : "playing";
+    byId("count").textContent = byId("history-count").textContent =
+      entries.length;
+    byId("title").replaceChildren(
+      mask(song.title, ended, state.guesses, "Title"),
+    );
     byId("artist").replaceChildren(
       document.createTextNode("By "),
       mask(song.artist, ended || state.artistFound, state.guesses, "Artist"),
@@ -206,12 +232,20 @@ async function start() {
       lyricLines.forEach((line, index) => {
         const div = document.createElement("div");
         const firstLineHint =
-          entries.length >= HINT_THRESHOLDS.firstLine && index === firstLineIndex;
+          entries.length >= HINT_THRESHOLDS.firstLine &&
+          index === firstLineIndex;
         div.className = "lyric-line";
         if (firstLineHint) {
           div.classList.add("hint-revealed");
         }
-        div.append(mask(line, ended || firstLineHint, state.guesses, `Lyrics, line ${index + 1}`));
+        div.append(
+          mask(
+            line,
+            ended || firstLineHint,
+            state.guesses,
+            `Lyrics, line ${index + 1}`,
+          ),
+        );
         byId("lyrics").append(div);
       });
     } else {
@@ -227,19 +261,36 @@ async function start() {
     }
     byId("lyrics").scrollLeft = lyricsScroll;
     const total = words(song.lyrics);
-    const found = total.filter((word) => covered(word, state.guesses, groups)).length;
+    const found = total.filter((word) =>
+      covered(word, state.guesses, groups),
+    ).length;
     byId("progress").textContent = `${found} / ${total.length} words found`;
+    byId("lyric-progress").max = Math.max(total.length, 1);
+    byId("lyric-progress").value = found;
+    byId("lyric-progress").hidden = total.length === 0;
+    for (const name of ["genre", "year", "album"]) {
+      byId(name).classList.toggle(
+        "hint-unlocked",
+        ended || entries.length >= HINT_THRESHOLDS[name],
+      );
+    }
     byId("first-line-hint").hidden = firstLineIndex < 0;
     byId("first-line-hint").textContent =
       ended || entries.length >= HINT_THRESHOLDS.firstLine
         ? "First line revealed."
         : "The first line reveals at 75 guesses.";
     byId("genre").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.genre ? song.genre : "Reveals at 25 guesses";
+      ended || entries.length >= HINT_THRESHOLDS.genre
+        ? song.genre
+        : "Reveals at 25 guesses";
     byId("year").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.year ? song.year : "Reveals at 50 guesses";
+      ended || entries.length >= HINT_THRESHOLDS.year
+        ? song.year
+        : "Reveals at 50 guesses";
     byId("album").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.album ? song.album : "Reveals at 100 guesses";
+      ended || entries.length >= HINT_THRESHOLDS.album
+        ? song.album
+        : "Reveals at 100 guesses";
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
     byId("give-up").hidden = ended;
@@ -315,9 +366,15 @@ async function start() {
       highlightBefore = null;
     }, TIMING.highlight);
     byId("feedback").textContent =
-      (state.won ? "That's the one. Nicely played!" : result.entry.label + ".") +
+      (state.won
+        ? "That's the one. Nicely played!"
+        : result.entry.label + ".") +
       (!storageAvailable ? " Progress could not be saved." : "");
-    if (entries.length === HINT_THRESHOLDS.firstLine && !state.won && firstLineIndex >= 0) {
+    if (
+      entries.length === HINT_THRESHOLDS.firstLine &&
+      !state.won &&
+      firstLineIndex >= 0
+    ) {
       byId("feedback").textContent += " The first line has been revealed.";
     }
     if (state.won) {
@@ -352,7 +409,9 @@ async function start() {
     document.querySelector('link[rel="canonical"]')?.href || "./",
     location.href,
   );
-  shareURL.search = new URLSearchParams(randomMode ? { song: song.id } : { daily: date });
+  shareURL.search = new URLSearchParams(
+    randomMode ? { song: song.id } : { daily: date },
+  );
   const shareSummary = () =>
     `LyricsGuessr — ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved — gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
@@ -388,7 +447,8 @@ async function start() {
       shareArea.focus();
       shareArea.select();
       shareArea.setSelectionRange(0, shareArea.value.length);
-      shareStatus.textContent = "Copy the selected text using your device's Copy command.";
+      shareStatus.textContent =
+        "Copy the selected text using your device's Copy command.";
     } finally {
       copy.disabled = false;
     }
@@ -402,7 +462,11 @@ async function start() {
     nativeShare.onclick = async () => {
       nativeShare.disabled = true;
       try {
-        await navigator.share({ title: "LyricsGuessr", text: shareSummary(), url: shareURL.href });
+        await navigator.share({
+          title: "LyricsGuessr",
+          text: shareSummary(),
+          url: shareURL.href,
+        });
         shareStatus.textContent = "Result sent to your sharing app.";
       } catch (error) {
         shareStatus.textContent =
@@ -433,7 +497,8 @@ async function start() {
 }
 start().catch((error) => {
   console.error("LyricsGuessr could not load:", error);
-  byId("feedback").textContent = `This challenge could not be loaded. ${error.message}`;
+  byId("feedback").textContent =
+    `This challenge could not be loaded. ${error.message}`;
   byId("load-error").hidden = false;
   byId("lyrics").textContent = "The track is unavailable.";
 });

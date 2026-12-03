@@ -1,197 +1,311 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <meta
+      name="description"
+      content="Guess the song one word at a time. Uncover hidden lyrics, find the title, and share your score. Play the daily challenge or a random track."
+    />
+    <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LyricsGuessr" />
+    <meta
+      property="og:title"
+      content="LyricsGuessr - A daily music guessing game"
+    />
+    <meta
+      property="og:description"
+      content="Uncover the lyrics, find the song, and share your score. One word at a time."
+    />
+    <meta
+      property="og:url"
+      content="https://lyrics-guessr.thomaspericoi.com/"
+    />
+    <meta
+      property="og:image"
+      content="https://lyrics-guessr.thomaspericoi.com/assets/share.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LyricsGuessr. Uncover the lyrics. Find the song."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://lyrics-guessr.thomaspericoi.com/assets/share.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="LyricsGuessr. Uncover the lyrics. Find the song."
+    />
+    <meta
+      name="twitter:title"
+      content="LyricsGuessr - A daily music guessing game"
+    />
+    <meta
+      name="twitter:description"
+      content="Uncover the lyrics, find the song, and share your score. One word at a time."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <title>LyricsGuessr - A daily music guessing game</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap"
+    />
+    <script type="module" src="js/app.js"></script>
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101010" />
-  <meta name="description"
-    content="Guess the song one word at a time. Uncover hidden lyrics, find the title, and share your score. Play the daily challenge or a random track." />
-  <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="LyricsGuessr" />
-  <meta property="og:title" content="LyricsGuessr - A daily music guessing game" />
-  <meta property="og:description"
-    content="Uncover the lyrics, find the song, and share your score. One word at a time." />
-  <meta property="og:url" content="https://lyrics-guessr.thomaspericoi.com/" />
-  <meta property="og:image" content="https://lyrics-guessr.thomaspericoi.com/assets/share.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="LyricsGuessr. Uncover the lyrics. Find the song." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://lyrics-guessr.thomaspericoi.com/assets/share.png" />
-  <meta name="twitter:image:alt" content="LyricsGuessr. Uncover the lyrics. Find the song." />
-  <meta name="twitter:title" content="LyricsGuessr - A daily music guessing game" />
-  <meta name="twitter:description"
-    content="Uncover the lyrics, find the song, and share your score. One word at a time." />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <title>LyricsGuessr - A daily music guessing game</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/app.js"></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#guess">Skip to guess input</a>
-  <noscript>
-    <p class="notice">
-      LyricsGuessr needs JavaScript to reveal words and save your progress. Please enable it to
-      play.
-    </p>
-  </noscript>
-  <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">lyricsguessr.</a><button id="help"
-      class="quiet">How to play <span aria-hidden="true">?</span></button>
-  </header>
-  <main id="main">
-    <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
-    <div class="topline">
-      <nav aria-label="Game mode">
-        <a id="daily-link" class="tab" href="./">Daily</a>
-        <button id="random" class="tab">Random</button>
-      </nav>
-      <span id="edition" class="eyebrow">A daily music guessing game</span>
-    </div>
-    <p id="new-daily" class="notice" hidden>
-      A new daily track is available. <a href="./">Play today's game</a>.
-    </p>
-    <section class="track-header" aria-label="Mystery track">
-      <div class="track-identity">
-        <h2 id="title" class="song-title"></h2>
-        <div id="artist" class="artist"></div>
+  <body class="game-page">
+    <a class="skip-link" href="#guess">Skip to guess input</a>
+    <noscript>
+      <p class="notice">
+        LyricsGuessr needs JavaScript to reveal words and save your progress.
+        Please enable it to play.
+      </p>
+    </noscript>
+    <header class="header">
+      <a class="brand" href="./" aria-label="LyricsGuessr home">lyricsguessr.</a
+      ><button id="help" class="quiet">
+        How to play <span aria-hidden="true">?</span>
+      </button>
+    </header>
+    <main id="main">
+      <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
+      <div class="topline">
+        <nav aria-label="Game mode">
+          <a id="daily-link" class="tab" href="./">Daily</a>
+          <button id="random" class="tab">Random</button>
+        </nav>
+        <span id="edition" class="eyebrow">A daily music guessing game</span>
       </div>
-      <div class="track-metadata">
-        <div class="track-genre">
-          <span class="eyebrow">GENRE</span><span id="genre">Reveals at 25 guesses</span>
+      <p id="new-daily" class="notice" hidden>
+        A new daily track is available. <a href="./">Play today's game</a>.
+      </p>
+      <section class="track-header" aria-label="Mystery track">
+        <div class="track-identity">
+          <h2 id="title" class="song-title"></h2>
+          <div id="artist" class="artist"></div>
         </div>
-        <div class="track-year">
-          <span class="eyebrow">RELEASE YEAR</span><span id="year">Reveals at 50 guesses</span>
-        </div>
-        <div class="track-album">
-          <span class="eyebrow">ALBUM</span><span id="album">Reveals at 100 guesses</span>
-        </div>
-      </div>
-    </section>
-    <div class="layout">
-      <aside>
-        <section class="guess-panel">
-          <div class="counter">
-            <strong id="count">0</strong><span>GUESSES</span><button id="give-up"
-              class="quiet give-up" type="button" disabled>Give up</button>
+        <div class="track-metadata">
+          <div class="track-genre">
+            <span class="eyebrow">GENRE</span
+            ><span id="genre">Reveals at 25 guesses</span>
           </div>
-          <form id="guess-form">
-            <label for="guess">What's your next word?</label>
-            <div class="input-row">
-              <input id="guess" placeholder="One word at a time…" autocomplete="off"
-                autocapitalize="none" spellcheck="false" enterkeyhint="go"
-                aria-describedby="feedback" maxlength="160" required disabled /><button id="submit"
-                type="submit" aria-label="Submit guess" disabled>
-                Guess
+          <div class="track-year">
+            <span class="eyebrow">RELEASE YEAR</span
+            ><span id="year">Reveals at 50 guesses</span>
+          </div>
+          <div class="track-album">
+            <span class="eyebrow">ALBUM</span
+            ><span id="album">Reveals at 100 guesses</span>
+          </div>
+        </div>
+      </section>
+      <div class="layout">
+        <aside>
+          <section class="guess-panel">
+            <div class="counter">
+              <strong id="count">0</strong><span>GUESSES</span
+              ><button
+                id="give-up"
+                class="quiet give-up"
+                type="button"
+                disabled
+              >
+                Give up
               </button>
             </div>
-          </form>
-          <p id="feedback" class="feedback" role="status" aria-live="polite">
-            Loading your track…
-          </p>
-          <p id="load-error" hidden>
-            <a href="./">Open today's game</a> ·
-            <button id="retry" class="quiet" type="button">Try again</button>
-          </p>
-          <div id="victory" hidden>
-            <h2 id="victory-heading" tabindex="-1">You found the song.</h2>
-            <p id="result"></p>
-            <button id="share" class="primary">Share result</button>
-            <div id="platforms" class="platforms"></div>
+            <form id="guess-form">
+              <label for="guess">What's your next word?</label>
+              <div class="input-row">
+                <input
+                  id="guess"
+                  placeholder="One word at a time…"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="go"
+                  aria-describedby="feedback"
+                  maxlength="160"
+                  required
+                  disabled
+                /><button
+                  id="submit"
+                  type="submit"
+                  aria-label="Submit guess"
+                  disabled
+                >
+                  Guess
+                </button>
+              </div>
+            </form>
+            <p id="feedback" class="feedback" role="status" aria-live="polite">
+              Loading your track…
+            </p>
+            <p id="load-error" hidden>
+              <a href="./">Open today's game</a> ·
+              <button id="retry" class="quiet" type="button">Try again</button>
+            </p>
+            <div id="victory" hidden>
+              <h2 id="victory-heading" tabindex="-1">You found the song.</h2>
+              <p id="result"></p>
+              <button id="share" class="primary">Share result</button>
+              <div id="platforms" class="platforms"></div>
+            </div>
+            <div class="history-heading">
+              <h2>Your guesses</h2>
+              <span id="history-count">0</span>
+            </div>
+            <ol id="history" class="history">
+              <li class="empty">Every song starts with a word.</li>
+            </ol>
+          </section>
+          <p class="side-note">No timer.</p>
+        </aside>
+        <section class="game" aria-label="Song puzzle">
+          <div class="panel-heading">
+            <span class="eyebrow">LYRICS</span
+            ><span id="progress">0 words found</span>
           </div>
-          <div class="history-heading">
-            <h2>Your guesses</h2>
-            <span id="history-count">0</span>
-          </div>
-          <ol id="history" class="history">
-            <li class="empty">Every song starts with a word.</li>
-          </ol>
+          <progress
+            id="lyric-progress"
+            class="lyric-progress"
+            value="0"
+            max="1"
+            aria-label="Lyric words found"
+            aria-describedby="progress"
+          ></progress>
+          <p id="first-line-hint" class="lyrics-hint">
+            The first line reveals at 75 guesses.
+          </p>
+          <div
+            id="lyrics"
+            class="lyrics"
+            tabindex="0"
+            role="region"
+            aria-label="Song lyrics. Scroll horizontally for long lines."
+          ></div>
         </section>
-        <p class="side-note">No timer.</p>
-      </aside>
-      <section class="game" aria-label="Song puzzle">
-        <div class="panel-heading">
-          <span class="eyebrow">LYRICS</span><span id="progress">0 words found</span>
-        </div>
-        <div class="divider"></div>
-        <p id="first-line-hint" class="lyrics-hint">The first line reveals at 75 guesses.</p>
-        <div id="lyrics" class="lyrics" tabindex="0" role="region"
-          aria-label="Song lyrics. Scroll horizontally for long lines."></div>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <span class="footer-description">LyricsGuessr - A daily music guessing game.</span><a
-      class="signature" href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
-      aria-label="Thomas was here - Visit thomaspericoi.com">
-      <svg class="signature-logo" width="32" height="32" viewBox="0 0 1080 1080" aria-hidden="true"
-        focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <mask id="signature-fox-eye-mask">
-            <rect width="1080" height="1080" fill="#fff" />
-            <path fill="#000"
-              d="M499.73,580.81c-1.27,10.56-26.5,67.23-96.85,70.76-70.34,3.52-97.29-80.1-97.29-80.1,0,0,9.96-49.53,39.72-78.45.01-.01.03-.03.04-.04,13.28-12.89,30.5-21.67,52.53-20.11,19.9,1.41,36.72,9.58,50.6,20.88.01.01.03.02.04.03,35.91,29.27,52.12,79.42,51.21,87.03Z" />
-            <path fill="#000"
-              d="M784.07,571.47s-26.95,83.62-97.29,80.1c-70.34-3.53-95.58-60.2-96.85-70.76-.91-7.61,15.31-57.75,51.21-87.02,0-.01.03-.02.04-.03,13.88-11.31,30.7-19.48,50.6-20.89,22.03-1.56,39.26,7.23,52.53,20.12l.04.04c29.76,28.91,39.72,78.44,39.72,78.44Z" />
-          </mask>
-        </defs>
-        <path class="signature-logo-fill" mask="url(#signature-fox-eye-mask)" fill="currentColor"
-          d="M626.42,772.45c5.12-4.74,17.28-5.27,24.25-4.94,67.7,3.16,157.51-12.55,247.59-28.49,8.59-21.46,31.29-81.55,8.39-137.35-22.89-55.8-34.27-71.15-33.59-97.81,0,0,60.61-249.05-45.07-379.46,0,0-79.41,10.7-160.35,79.2-80.95,68.5-118.07,127.05-118.07,127.05,0,0-40.66-9.4-60.69,2.04,0,0-82.99-201.73-218.91-224.63,0,0-113.03,107.31-104.44,263.26,7.15,108.74,48.64,147.37,48.64,147.37,0,0-21.46,18.6-28.61,45.78-7.16,27.19-28.12,120.19-20.5,140.22,7.62,20.03,136.39,65.81,252.28,50.07,0,0,3.48,25.66,11.35,59.43l-73.91-9.02c-4.39-.53-8.38,2.59-8.91,6.97-.54,4.39,2.58,8.38,6.97,8.91l79.93,9.75c.75,2.89,1.52,5.82,2.34,8.78l-81.79,15.71c-4.34.84-7.18,5.03-6.35,9.37.74,3.83,4.09,6.49,7.85,6.49.5,0,1.01-.05,1.52-.14l83.21-15.99c.84,2.8,1.72,5.6,2.62,8.41l-60.34,47.22c-3.48,2.72-4.09,7.75-1.37,11.23,1.58,2.02,3.93,3.07,6.31,3.07,1.72,0,3.46-.55,4.92-1.7l55.94-43.78c4.57,12.67,9.72,25.07,15.48,36.5-5.11,5.93-8.2,13.65-8.2,22.1,0,18.7,15.16,33.87,33.87,33.87s33.87-15.17,33.87-33.87c0-3.55-.55-6.98-1.56-10.2,15.31-13.73,33.55-32.36,49.08-54.6l63.86,49.98c1.46,1.15,3.2,1.7,4.92,1.7,2.38,0,4.73-1.05,6.31-3.07,2.72-3.48,2.11-8.51-1.37-11.23l-64.96-50.83c1.11-1.83,2.2-3.69,3.25-5.56l87.2,16.75c.51.09,1.02.14,1.52.14,3.76,0,7.11-2.66,7.84-6.49.84-4.34-2-8.53-6.34-9.37l-82.6-15.86c1.32-2.86,2.57-5.76,3.74-8.7l79.34-9.68c4.38-.53,7.51-4.52,6.97-8.91-.53-4.38-4.53-7.5-8.91-6.97l-71.09,8.67c12.71-33.07,17.71-33.18,26.57-41.39ZM402.88,651.57c-70.34,3.52-97.29-80.1-97.29-80.1,0,0,9.96-49.53,39.72-78.45.01-.01.03-.03.04-.04-.02-.24-.03-.48-.04-.72,13.29-12.9,30.52-21.7,52.57-20.14,19.92,1.4,36.75,9.6,50.64,20.91,0,.24-.03.48-.04.72.01.01.03.02.04.03,35.91,29.27,52.12,79.42,51.21,87.03-1.27,10.56-26.5,67.23-96.85,70.76ZM589.93,580.81c-.91-7.61,15.31-57.75,51.21-87.02,0-.01.03-.02.04-.03-.01-.24-.03-.48-.04-.72,13.89-11.32,30.72-19.52,50.64-20.92,22.05-1.56,39.29,7.24,52.57,20.15-.01.24-.02.48-.04.72l.04.04c29.76,28.91,39.72,78.44,39.72,78.44,0,0-26.95,83.62-97.29,80.1-70.34-3.53-95.58-60.2-96.85-70.76Z" />
-        <path class="signature-logo-pupil signature-logo-pupil-right" fill="currentColor"
-          d="M770.16,474.71c-.01,.36-.03,.72-.06,1.08-3.82,75.51-37.01,134.49-77.37,134.49s-73.2-58.38-77.32-133.34c-.01-.36-.04-.72-.06-1.08,20.84-16.98,46.08-29.28,75.96-31.38,33.08-2.34,58.94,10.86,78.86,30.22Z" />
-        <path class="signature-logo-pupil signature-logo-pupil-left" fill="currentColor"
-          d="M474.31,475.85c0,.36-.04,.72-.06,1.08-4.13,74.95-37.17,133.35-77.32,133.35s-73.53-58.98-77.37-134.5c-.03-.36-.04-.72-.06-1.08,19.93-19.35,45.78-32.55,78.86-30.21,29.88,2.1,55.13,14.4,75.96,31.37Z" />
-      </svg>
-      <span class="signature-tagline">Thomas was here</span>
-    </a>
-    <span class="footer-credit">Inspired by the concept of
-      <a href="https://pedantle.certitudes.org/" target="_blank"
-        rel="noopener noreferrer">Pedantle</a>.</span>
-  </footer>
-  <dialog id="help-dialog" aria-labelledby="help-heading">
-    <button class="close quiet" id="close-help" aria-label="Close instructions">×</button><span
-      class="eyebrow">LET'S PLAY</span>
-    <h2 id="help-heading">Find the song,<br />one word at a time.</h2>
-    <p>
-      Guess one word at a time to uncover the lyrics, artist and title. Find every word in the
-      title to win.
-    </p>
-    <p>
-      Common word variations and contractions are accepted. Repeated guesses are free. Tap a
-      hidden word to see how many characters it has.
-    </p>
-    <p>
-      Need a little help? The genre appears at 25 guesses, the year at 50, the first lyric line at
-      75 and the album at 100. You can also give up to reveal the answer.
-    </p>
-    <p>
-      Play the daily song with everyone else, or pick a random track. Your progress is saved in
-      this browser, and you can share your result without spoiling the answer.
-    </p>
-    <button id="play" class="primary">Let's play</button>
-  </dialog>
-  <dialog id="give-up-dialog" aria-labelledby="give-up-heading"
-    aria-describedby="give-up-description">
-    <h2 id="give-up-heading">Reveal the song?</h2>
-    <p id="give-up-description">
-      This ends your game and reveals the title, artist and all lyrics. Your result will be marked
-      as not solved.
-    </p>
-    <div class="share-actions">
-      <button id="cancel-give-up" class="primary" autofocus>Keep playing</button><button
-        id="confirm-give-up" class="quiet">Give up and reveal</button>
-    </div>
-  </dialog>
+      </div>
+    </main>
+    <footer>
+      <span class="footer-description"
+        >LyricsGuessr - A daily music guessing game.</span
+      ><a
+        class="signature"
+        href="https://thomaspericoi.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Thomas was here - Visit thomaspericoi.com"
+      >
+        <svg
+          class="signature-logo"
+          width="32"
+          height="32"
+          viewBox="0 0 1080 1080"
+          aria-hidden="true"
+          focusable="false"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <mask id="signature-fox-eye-mask">
+              <rect width="1080" height="1080" fill="#fff" />
+              <path
+                fill="#000"
+                d="M499.73,580.81c-1.27,10.56-26.5,67.23-96.85,70.76-70.34,3.52-97.29-80.1-97.29-80.1,0,0,9.96-49.53,39.72-78.45.01-.01.03-.03.04-.04,13.28-12.89,30.5-21.67,52.53-20.11,19.9,1.41,36.72,9.58,50.6,20.88.01.01.03.02.04.03,35.91,29.27,52.12,79.42,51.21,87.03Z"
+              />
+              <path
+                fill="#000"
+                d="M784.07,571.47s-26.95,83.62-97.29,80.1c-70.34-3.53-95.58-60.2-96.85-70.76-.91-7.61,15.31-57.75,51.21-87.02,0-.01.03-.02.04-.03,13.88-11.31,30.7-19.48,50.6-20.89,22.03-1.56,39.26,7.23,52.53,20.12l.04.04c29.76,28.91,39.72,78.44,39.72,78.44Z"
+              />
+            </mask>
+          </defs>
+          <path
+            class="signature-logo-fill"
+            mask="url(#signature-fox-eye-mask)"
+            fill="currentColor"
+            d="M626.42,772.45c5.12-4.74,17.28-5.27,24.25-4.94,67.7,3.16,157.51-12.55,247.59-28.49,8.59-21.46,31.29-81.55,8.39-137.35-22.89-55.8-34.27-71.15-33.59-97.81,0,0,60.61-249.05-45.07-379.46,0,0-79.41,10.7-160.35,79.2-80.95,68.5-118.07,127.05-118.07,127.05,0,0-40.66-9.4-60.69,2.04,0,0-82.99-201.73-218.91-224.63,0,0-113.03,107.31-104.44,263.26,7.15,108.74,48.64,147.37,48.64,147.37,0,0-21.46,18.6-28.61,45.78-7.16,27.19-28.12,120.19-20.5,140.22,7.62,20.03,136.39,65.81,252.28,50.07,0,0,3.48,25.66,11.35,59.43l-73.91-9.02c-4.39-.53-8.38,2.59-8.91,6.97-.54,4.39,2.58,8.38,6.97,8.91l79.93,9.75c.75,2.89,1.52,5.82,2.34,8.78l-81.79,15.71c-4.34.84-7.18,5.03-6.35,9.37.74,3.83,4.09,6.49,7.85,6.49.5,0,1.01-.05,1.52-.14l83.21-15.99c.84,2.8,1.72,5.6,2.62,8.41l-60.34,47.22c-3.48,2.72-4.09,7.75-1.37,11.23,1.58,2.02,3.93,3.07,6.31,3.07,1.72,0,3.46-.55,4.92-1.7l55.94-43.78c4.57,12.67,9.72,25.07,15.48,36.5-5.11,5.93-8.2,13.65-8.2,22.1,0,18.7,15.16,33.87,33.87,33.87s33.87-15.17,33.87-33.87c0-3.55-.55-6.98-1.56-10.2,15.31-13.73,33.55-32.36,49.08-54.6l63.86,49.98c1.46,1.15,3.2,1.7,4.92,1.7,2.38,0,4.73-1.05,6.31-3.07,2.72-3.48,2.11-8.51-1.37-11.23l-64.96-50.83c1.11-1.83,2.2-3.69,3.25-5.56l87.2,16.75c.51.09,1.02.14,1.52.14,3.76,0,7.11-2.66,7.84-6.49.84-4.34-2-8.53-6.34-9.37l-82.6-15.86c1.32-2.86,2.57-5.76,3.74-8.7l79.34-9.68c4.38-.53,7.51-4.52,6.97-8.91-.53-4.38-4.53-7.5-8.91-6.97l-71.09,8.67c12.71-33.07,17.71-33.18,26.57-41.39ZM402.88,651.57c-70.34,3.52-97.29-80.1-97.29-80.1,0,0,9.96-49.53,39.72-78.45.01-.01.03-.03.04-.04-.02-.24-.03-.48-.04-.72,13.29-12.9,30.52-21.7,52.57-20.14,19.92,1.4,36.75,9.6,50.64,20.91,0,.24-.03.48-.04.72.01.01.03.02.04.03,35.91,29.27,52.12,79.42,51.21,87.03-1.27,10.56-26.5,67.23-96.85,70.76ZM589.93,580.81c-.91-7.61,15.31-57.75,51.21-87.02,0-.01.03-.02.04-.03-.01-.24-.03-.48-.04-.72,13.89-11.32,30.72-19.52,50.64-20.92,22.05-1.56,39.29,7.24,52.57,20.15-.01.24-.02.48-.04.72l.04.04c29.76,28.91,39.72,78.44,39.72,78.44,0,0-26.95,83.62-97.29,80.1-70.34-3.53-95.58-60.2-96.85-70.76Z"
+          />
+          <path
+            class="signature-logo-pupil signature-logo-pupil-right"
+            fill="currentColor"
+            d="M770.16,474.71c-.01,.36-.03,.72-.06,1.08-3.82,75.51-37.01,134.49-77.37,134.49s-73.2-58.38-77.32-133.34c-.01-.36-.04-.72-.06-1.08,20.84-16.98,46.08-29.28,75.96-31.38,33.08-2.34,58.94,10.86,78.86,30.22Z"
+          />
+          <path
+            class="signature-logo-pupil signature-logo-pupil-left"
+            fill="currentColor"
+            d="M474.31,475.85c0,.36-.04,.72-.06,1.08-4.13,74.95-37.17,133.35-77.32,133.35s-73.53-58.98-77.37-134.5c-.03-.36-.04-.72-.06-1.08,19.93-19.35,45.78-32.55,78.86-30.21,29.88,2.1,55.13,14.4,75.96,31.37Z"
+          />
+        </svg>
+        <span class="signature-tagline">Thomas was here</span>
+      </a>
+      <span class="footer-credit"
+        >Inspired by the concept of
+        <a
+          href="https://pedantle.certitudes.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Pedantle</a
+        >.</span
+      >
+    </footer>
+    <dialog id="help-dialog" aria-labelledby="help-heading">
+      <button
+        class="close quiet"
+        id="close-help"
+        aria-label="Close instructions"
+      >
+        ×</button
+      ><span class="eyebrow">LET'S PLAY</span>
+      <h2 id="help-heading">Find the song,<br />one word at a time.</h2>
+      <p>
+        Guess one word at a time to uncover the lyrics, artist and title. Find
+        every word in the title to win.
+      </p>
+      <p>
+        Common word variations and contractions are accepted. Repeated guesses
+        are free. Tap a hidden word to see how many characters it has.
+      </p>
+      <p>
+        Need a little help? The genre appears at 25 guesses, the year at 50, the
+        first lyric line at 75 and the album at 100. You can also give up to
+        reveal the answer.
+      </p>
+      <p>
+        Play the daily song with everyone else, or pick a random track. Your
+        progress is saved in this browser, and you can share your result without
+        spoiling the answer.
+      </p>
+      <button id="play" class="primary">Let's play</button>
+    </dialog>
+    <dialog
+      id="give-up-dialog"
+      aria-labelledby="give-up-heading"
+      aria-describedby="give-up-description"
+    >
+      <h2 id="give-up-heading">Reveal the song?</h2>
+      <p id="give-up-description">
+        This ends your game and reveals the title, artist and all lyrics. Your
+        result will be marked as not solved.
+      </p>
+      <div class="share-actions">
+        <button id="cancel-give-up" class="primary" autofocus>
+          Keep playing</button
+        ><button id="confirm-give-up" class="quiet">Give up and reveal</button>
+      </div>
+    </dialog>
 
-  <script data-goatcounter="https://lyrics-guessr.goatcounter.com/count" async
-    src="//gc.zgo.at/count.js"></script>
-</body>
-
+    <script
+      data-goatcounter="https://lyrics-guessr.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
+  </body>
 </html>
