@@ -1,90 +1,77 @@
 # LyricsGuessr
 
-Un jeu de devinettes musicales inspiré de [Pedantle](https://pedantle.certitudes.org/).
-Les paroles sont là, mais les mots sont cachés. À toi de retrouver la chanson,
-une proposition à la fois.
+A music guessing game inspired by [Pedantle](https://pedantle.certitudes.org/).
+The lyrics are there. The words are hidden. Find the song, one guess at a time.
 
-Une interface en anglais, une direction artistique en noir et blanc et un site
-entièrement statique : HTML, CSS, JavaScript et quelques fichiers JSON.
-Sans framework, sans base de données, sans compilation.
+Built with HTML, CSS and vanilla JavaScript, with a monochrome interface and a
+JSON catalogue. No framework, database or build step required.
 
 ![LyricsGuessr — Uncover the lyrics. Find the song.](assets/share.png)
 
-## Démo
+## Play
 
 <https://lyrics-guessr.thomaspericoi.com/>
 
-## Fonctionnalités
+## Features
 
-- Défi quotidien commun à tous les joueurs.
-- Mode aléatoire avec une URL partageable par chanson.
-- Paroles, titre et artiste à découvrir mot par mot.
-- Équivalences pour les conjugaisons, pluriels et variantes courantes.
-- Contractions acceptées avec ou sans apostrophe selon les équivalences.
-- Historique des propositions et doublons gratuits.
-- Mise en évidence des nouveaux mots pendant cinq secondes.
-- Indices progressifs et possibilité d'abandonner avec confirmation.
-- Sauvegarde automatique dans le navigateur.
-- Partage du résultat sans révéler la réponse.
-- Liens vers les plateformes musicales après la partie.
-- Éditeur de chansons avec export JSON.
-- Interface responsive, navigation clavier et préférences de mouvement respectées.
+- A daily song shared by all players.
+- Random tracks with shareable challenge links.
+- Hidden lyrics, song titles and artist names.
+- Word variations, conjugations and contractions.
+- Guess history with free duplicates.
+- Highlighted matches after each guess.
+- Progressive hints and an option to reveal the answer.
+- Progress saved in the browser.
+- Spoiler-free results with copy and native sharing options.
+- Music platform links at the end of a game.
+- A catalogue editor with JSON export.
+- Responsive layouts, keyboard navigation and reduced-motion support.
 
-## Comment jouer
+## How to play
 
-Saisis un mot pour révéler ses occurrences dans les paroles, le titre et le nom
-de l'artiste. La partie est gagnée lorsque tous les mots du titre sont trouvés.
-Trouver l'artiste est une aide, pas une condition de victoire.
+Enter a word to uncover matching words in the lyrics, title and artist name.
+Find every word in the title to win.
 
-Chaque nouvelle proposition valide compte comme un essai, même si elle ne
-révèle rien. Les répétitions et les variantes équivalentes déjà découvertes
-ne coûtent aucun essai supplémentaire.
+Each new valid submission counts as one guess, even when it misses. Repeated
+words and equivalent forms already discovered are free. Common contractions
+such as `don't` are accepted in one guess, while punctuation stays visible.
 
-La ponctuation reste visible. Un clic sur un mot masqué affiche son nombre de
-caractères ; un seul compteur peut être affiché à la fois. Les contractions
-comme `don't` sont acceptées en un essai et révèlent leurs fragments `don` et `t`.
-Les propositions contenant plusieurs mots séparés par des espaces sont refusées.
+Click a hidden word to see its character count. Newly discovered words are
+highlighted briefly, and the **words found** counter tracks lyric words found
+through guesses, including repeated occurrences.
 
-Le compteur **words found** concerne uniquement les mots des paroles trouvés
-par le joueur, en comptant chaque occurrence. Il exclut le titre, l'artiste et
-les mots révélés uniquement par un indice ou par la fin de partie.
+### Hints
 
-### Indices
-
-| Nombre d'essais | Indice révélé |
+| Guesses | Hint |
 | --- | --- |
-| 25 | Genre musical |
-| 50 | Année |
-| 75 | Première ligne non vide des paroles |
+| 25 | Genre |
+| 50 | Release year |
+| 75 | First non-empty line of lyrics |
 | 100 | Album |
 
-Le bouton **Give up** demande confirmation avant de révéler la chanson.
-L'abandon est sauvegardé et le résultat partagé indique **Not solved**.
+**Give up** reveals the answer after confirmation. The game is saved as not
+solved, and shared results reflect that outcome.
 
-## Utilisation locale
+## Getting started
 
-Depuis le dossier du projet, lancer un serveur HTTP :
+Serve the project directory with any static HTTP server. For example:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Puis ouvrir :
+Then open:
 
-- Jeu : <http://localhost:8080/>
-- Éditeur : <http://localhost:8080/admin.html>
+- Game: <http://localhost:8080/>
+- Catalogue editor: <http://localhost:8080/admin.html>
 
-Un autre serveur statique, comme MAMP ou Live Server, convient également.
-L'ouverture directe de `index.html` en `file://` ne suffit pas : le jeu charge
-ses modules JavaScript et ses fichiers JSON via HTTP.
-
-Aucune installation npm n'est nécessaire pour lancer le site.
+The site uses JavaScript modules and fetches JSON files, so it needs HTTP rather
+than opening `index.html` directly through `file://`.
 
 ## Catalogue
 
-Les chansons sont stockées dans [`data/songs.json`](data/songs.json), classées
-par titre. Chaque entrée possède un identifiant stable, utilisé dans les liens
-partageables et la rotation quotidienne.
+Songs live in [`data/songs.json`](data/songs.json), sorted alphabetically by
+title. Each song has a stable ID used by challenge links and the daily rotation.
 
 ```json
 {
@@ -103,43 +90,38 @@ partageables et la rotation quotidienne.
 }
 ```
 
-| Champ | Utilisation |
+| Field | Description |
 | --- | --- |
-| `id` | Identifiant unique : lettres, chiffres, tirets ou underscores |
-| `title` | Titre à découvrir pour gagner |
-| `artist` | Nom de l'artiste, masqué lui aussi |
-| `genre` | Indice révélé à 25 essais |
-| `year` | Année de sortie de l'album, sous forme de nombre |
-| `album` | Nom de l'album |
-| `lyrics` | Paroles, avec `\n` pour les retours à la ligne |
-| `links` | URL HTTPS des plateformes, facultatives |
+| `id` | Unique identifier using letters, numbers, hyphens or underscores |
+| `title` | The title players need to uncover |
+| `artist` | The artist name, also hidden during play |
+| `genre` | Musical genre shown as a hint |
+| `year` | Album release year, stored as a number |
+| `album` | Album name |
+| `lyrics` | Lyrics with `\n` line breaks |
+| `links` | Optional HTTPS links to music platforms |
 
-Un bouton de plateforme n'apparaît que si son URL est renseignée. Les paroles
-vides permettent de préparer une fiche et de jouer en mode titre ; seules les
-chansons avec paroles doivent être ajoutées à la rotation quotidienne.
+Platform buttons appear only when their URLs are supplied. Songs with empty
+lyrics remain playable as title-only puzzles. The random mode draws from the
+full catalogue; the daily rotation is maintained separately.
 
-Conserver les identifiants lors des corrections pour préserver les liens
-existants. Le mode aléatoire utilise toutes les entrées du catalogue.
+Keep IDs unchanged when editing metadata to preserve existing challenge links.
 
-### Éditeur
+### Catalogue editor
 
-Ouvrir [`admin.html`](admin.html) pour ajouter ou modifier une chanson.
+Open [`admin.html`](admin.html) to add or edit songs. An asterisk marks entries
+with missing information, including lyrics or platform links. Missing fields
+are listed below the track selector.
 
-Un **astérisque** dans le sélecteur signale une information manquante, y compris
-les paroles ou un lien de plateforme. Le détail apparaît sous le sélecteur et
-se met à jour pendant l'édition. Les liens restent facultatifs à l'export.
+**Export JSON** downloads the updated `songs.json`. Replace the file in `data/`
+to apply the changes. The editor works locally in the browser; it does not write
+to the server or update the daily rotation. Platform links are optional when
+exporting.
 
-Le bouton **Export JSON** télécharge `songs.json`. Il faut ensuite remplacer
-le fichier dans `data/`, localement ou sur l'hébergement.
+## Word equivalences
 
-L'éditeur ne peut pas écrire sur le serveur et ne modifie pas automatiquement
-le daily. La page est exclue de l'indexation via une balise `noindex`.
-
-## Équivalences
-
-[`data/equivalences.json`](data/equivalences.json) contient une liste de groupes
-communs aux paroles, aux titres et aux artistes. Il n'y a pas de gestion de
-langues ni d'alias propres à une chanson.
+[`data/equivalences.json`](data/equivalences.json) defines groups of accepted
+variations shared by lyrics, titles and artist names.
 
 ```json
 [
@@ -150,18 +132,19 @@ langues ni d'alias propres à une chanson.
 ]
 ```
 
-Les groupes qui partagent une variante sont fusionnés au chargement.
-Majuscules, accents et apostrophes typographiques sont normalisés.
+Overlapping groups are merged on load. Matching normalizes case, accents and
+curly apostrophes.
 
-Les contractions sont reconnues comme des propositions complètes, tout en
-conservant les apostrophes visibles dans le puzzle. Les fragments restent
-jouables séparément. Éviter les groupes trop larges : chaque équivalence
-s'applique partout dans la chanson.
+Apostrophes remain visible separators in the puzzle. A full contraction reveals
+its fragments in one guess: `don't` or `dont` reveals `don` and `t`. Fragments
+can also be guessed individually. Space-separated phrases are not accepted.
 
-## Défi quotidien
+Equivalences apply throughout the song, so keep groups focused on predictable
+variations rather than broad synonyms.
 
-[`data/daily.json`](data/daily.json) définit la rotation et les éventuelles
-exceptions par date.
+## Daily challenges
+
+[`data/daily.json`](data/daily.json) contains the rotation and optional overrides.
 
 ```json
 {
@@ -172,13 +155,13 @@ exceptions par date.
 }
 ```
 
-Les identifiants de cet exemple sont à remplacer par ceux du catalogue.
+Replace the example IDs with songs from the catalogue.
 
-La rotation est **mélangée une fois puis enregistrée**. Elle n'est pas tirée au
-sort à chaque visite : tous les joueurs reçoivent ainsi la même chanson pour
-une date donnée. Le cycle recommence après la dernière entrée.
+The rotation is shuffled once and saved, giving everyone the same track on a
+given date. It advances at midnight in the configured time zone and repeats
+after the final entry.
 
-Une entrée de `schedule` permet de choisir une chanson pour une date précise :
+Use `schedule` to assign a specific song to a date:
 
 ```json
 {
@@ -186,51 +169,31 @@ Une entrée de `schedule` permet de choisir une chanson pour une date précise :
 }
 ```
 
-Si la date n'est pas renseignée, ou si sa valeur est vide ou `null`, le jeu
-utilise la rotation. Une exception ne décale pas le reste du cycle.
+Missing dates, empty values and `null` values fall back to the rotation.
+Overrides do not shift the rest of the cycle.
 
-Pour renouveler la rotation, mélanger les identifiants des chansons avec
-paroles et enregistrer le nouvel ordre dans `rotation`. Les identifiants
-référencés doivent tous exister dans `songs.json`.
+To refresh the rotation, shuffle the IDs of songs with lyrics and save the new
+order. All referenced IDs must exist in the catalogue. Changing the rotation or
+start date can change past challenges; explicit schedule entries keep those
+assignments fixed.
 
-**Modifier la rotation ou sa date de départ peut changer les anciens défis.**
-Pour figer une date, renseigner explicitement sa chanson dans `schedule`.
+## Sharing and saved progress
 
-## Partage et sauvegarde
-
-| Mode | Format du lien |
+| Mode | URL format |
 | --- | --- |
 | Daily | `?daily=2026-12-03` |
 | Random | `?song=example-track-001` |
 
-Le partage affiche le résultat à copier et propose les options natives du
-navigateur lorsqu'elles sont disponibles. Le texte indique le nombre d'essais
-et distingue victoire et abandon, sans dévoiler la chanson.
+Shared results include the guess count and outcome without revealing the song.
+Players can copy the text or use native sharing where supported. Links use the
+public URL configured in the page's canonical tag.
 
-Les liens partagés utilisent le domaine public défini par la balise canonique,
-même pendant une prévisualisation locale.
+Progress is stored in `localStorage`, separately for each challenge. Saves are
+specific to the browser and site origin, with no account or cross-device sync.
 
-La progression est conservée dans `localStorage`, séparément pour chaque défi.
-Elle reste propre au navigateur et à l'origine du site : les parties locales
-ne sont pas synchronisées avec celles du site public.
+## Deployment
 
-### Réinitialiser les parties
-
-Dans la console du navigateur :
-
-```js
-Object.keys(localStorage)
-  .filter((key) => key.startsWith("lyricsguessr:"))
-  .forEach((key) => localStorage.removeItem(key));
-
-location.reload();
-```
-
-Cette commande supprime uniquement les sauvegardes de LyricsGuessr.
-
-## Mise en ligne
-
-Copier ces fichiers et dossiers sur l'hébergement :
+Upload the following files and directories to a static web host:
 
 ```text
 index.html
@@ -243,66 +206,52 @@ js/
 data/
 ```
 
-Ajouter `admin.html` si l'éditeur doit également être accessible en ligne.
+Include `admin.html` if the catalogue editor should be available on the hosted
+site. It is marked `noindex` and provides no server-side write access.
 
-Sur un mutualisé OVH, le site peut être placé directement dans le dossier du
-sous-domaine ou dans un sous-dossier de `www/`. Aucun serveur Node.js, PHP,
-service permanent ou règle de réécriture n'est nécessaire.
+Use HTTPS for clipboard and native sharing support. Manual copying remains
+available when those browser features cannot be used.
 
-HTTPS permet l'utilisation du presse-papiers et du partage natif. Une copie
-manuelle du texte reste possible lorsque ces fonctions ne sont pas disponibles.
+When deploying to a different domain, update the canonical and social metadata
+in `index.html`, along with `robots.txt` and `sitemap.xml`. The social preview
+image is [`assets/share.png`](assets/share.png).
 
-En cas de changement de domaine, mettre à jour les URL de `index.html`
-(canonique et aperçu social), `robots.txt` et `sitemap.xml`. Le visuel de partage
-se trouve dans [`assets/share.png`](assets/share.png).
-
-## Structure
+## Project structure
 
 ```text
 LyricsGuessr/
-  index.html                # Interface du jeu
-  admin.html                # Éditeur de chansons
-  styles.css                # Styles du jeu et de l'éditeur
+  index.html                # Game interface
+  admin.html                # Catalogue editor
+  styles.css                # Shared styles
   favicon.svg
   robots.txt
   sitemap.xml
   assets/
-    share.png               # Aperçu social sans spoiler
+    share.png               # Social preview
   data/
-    songs.json              # Catalogue et paroles
-    equivalences.json       # Variantes acceptées
-    daily.json              # Rotation et dates programmées
+    songs.json              # Song catalogue and lyrics
+    equivalences.json       # Accepted word variations
+    daily.json              # Daily rotation and overrides
   js/
-    app.js                  # Affichage, interactions, sauvegarde et partage
-    game.js                 # Mots, équivalences et règles du jeu
-    catalogue.js            # Validation des données
-    admin.js                # Édition et export du catalogue
+    app.js                  # Rendering, interactions, storage and sharing
+    game.js                 # Word matching and game rules
+    catalogue.js            # Data validation
+    admin.js                # Catalogue editing and export
   .editorconfig
   .prettierrc.json
   README.md
 ```
 
-## Stack et conventions
+## Development
 
-- HTML sémantique et CSS natif.
-- JavaScript vanilla avec modules ES.
-- JSON pour les données, `localStorage` pour la progression.
-- Google Fonts pour DM Sans, Space Grotesk et DynaPuff, avec polices de secours.
-- EditorConfig et Prettier pour conserver un formatage cohérent.
+The project uses semantic HTML, native CSS and JavaScript ES modules. Google
+Fonts supplies DM Sans, Space Grotesk and DynaPuff, with local fallback fonts.
 
-Le code suit les conventions des projets LorraineIpsum, PhilippeMarmotte et
-ReelTime : indentation de deux espaces, guillemets doubles, points-virgules,
-blocs explicites et sections nommées.
+The catalogue is public by design. Scores and progress are handled entirely in
+the browser, without server-side validation.
 
-Le CSS est organisé par composant, avec les règles responsive à proximité.
-Les déclarations suivent cet ordre : dimensions et espacements, positionnement,
-disposition, typographie, apparence, puis interactions.
+## Credits
 
-Le catalogue est public par conception. Le jeu ne possède ni compte utilisateur,
-ni serveur de validation des scores, ni dispositif anti-triche.
+Inspired by [Pedantle](https://pedantle.certitudes.org/).
 
-## Crédits
-
-Concept inspiré de [Pedantle](https://pedantle.certitudes.org/).
-
-Conception et développement : [Thomas Pericoi](https://thomaspericoi.com/).
+I don't own the rights of anything in this game.
