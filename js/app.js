@@ -1,0 +1,439 @@
+import { words, covered, evaluate, submit, dailySong, dateInZone } from "./game.js";
+import { validateSongs, prepareGroups, validDate, validateDaily } from "./catalogue.js";
+
+/*____________________________________ CONFIG ____________________________________*/
+
+const HINT_THRESHOLDS = { genre: 25, year: 50, firstLine: 75, album: 100 };
+const TIMING = { dailyCheck: 30000, highlight: 5000 };
+
+const byId = (id) => document.getElementById(id);
+
+/*____________________________________ HELP DIALOG ____________________________________*/
+
+const dialog = byId("help-dialog");
+byId("retry").onclick = () => location.reload();
+byId("help").onclick = () => dialog.showModal();
+byId("close-help").onclick = byId("play").onclick = () => dialog.close();
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) {
+    const r = dialog.getBoundingClientRect();
+    if (
+      event.clientX < r.left ||
+      event.clientX > r.right ||
+      event.clientY < r.top ||
+      event.clientY > r.bottom
+    ) {
+      dialog.close();
+    }
+  }
+});
+
+/*____________________________________ GAME BOOT ____________________________________*/
+
+let storageAvailable = true;
+async function start() {
+  const [songs, equivalences, daily] = await Promise.all(
+    ["songs", "equivalences", "daily"].map(async (name) => {
+      const response = await fetch(`data/${name}.json`, { cache: "no-cache" });
+      if (!response.ok) {
+        throw new Error(name);
+      }
+      return response.json();
+    }),
+  );
+  validateSongs(songs);
+  validateDaily(daily, songs);
+  const params = new URLSearchParams(location.search);
+  const randomMode = params.has("song");
+  const today = dateInZone(daily.timezone);
+  const date = params.get("daily") || today;
+  if (!randomMode && !validDate(date)) {
+    throw new Error("Invalid challenge date.");
+  }
+  const id = randomMode ? params.get("song") : dailySong(daily, date);
+  const song = songs.find((item) => item.id === id);
+  if (!song) {
+    throw new Error("This song could not be found.");
+  }
+  const groups = prepareGroups(equivalences);
+  const lyricLines = song.lyrics.split(/\r?\n/);
+  const firstLineIndex = lyricLines.findIndex((line) => words(line).length > 0);
+
+  /*____________________________________ SAVED PROGRESS ____________________________________*/
+
+  const key = `lyricsguessr:v2:${randomMode ? "random" : date}:${id}`;
+  let entries = [];
+  let gaveUp = false;
+  let highlightBefore = null;
+  let highlightTimer;
+  try {
+    const raw = localStorage.getItem(key);
+    let saved = [];
+    try {
+      saved = JSON.parse(raw || "[]");
+    } catch {
+      localStorage.removeItem(key);
+    }
+    const savedEntries = Array.isArray(saved) ? saved : saved?.entries;
+    gaveUp = !Array.isArray(saved) && saved?.gaveUp === true;
+    if (Array.isArray(savedEntries)) {
+      for (const entry of savedEntries) {
+        if (!entry || typeof entry.text !== "string" || evaluate(song, entries, groups).won) {
+          continue;
+        }
+        const result = submit(song, entries, entry.text, groups);
+        if (result.entry) {
+          entries.push(result.entry);
+        }
+      }
+    }
+  } catch {
+    storageAvailable = false;
+  }
+  if (evaluate(song, entries, groups).won) {
+    gaveUp = false;
+  }
+  function saveProgress() {
+    try {
+      localStorage.setItem(key, JSON.stringify({ entries, gaveUp }));
+    } catch {
+      storageAvailable = false;
+    }
+  }
+
+  /*____________________________________ DAILY AND RANDOM MODES ____________________________________*/
+
+  if (!randomMode) {
+    const currentURL = new URL(location.href);
+    currentURL.search = new URLSearchParams({ daily: date });
+    history.replaceState(null, "", currentURL);
+    const checkDay = () => {
+      byId("new-daily").hidden = dateInZone(daily.timezone) === date;
+    };
+    checkDay();
+    setInterval(checkDay, TIMING.dailyCheck);
+    document.addEventListener("visibilitychange", checkDay);
+  }
+  byId("daily-link").classList.toggle("active", !randomMode);
+  byId("random").classList.toggle("active", randomMode);
+  if (!randomMode) {
+    byId("daily-link").setAttribute("aria-current", "page");
+  }
+  byId("random").setAttribute("aria-pressed", String(randomMode));
+  byId("edition").textContent = randomMode
+    ? "RANDOM TRACK / NO SPECIFIC TIME"
+    : `DAILY TRACK / ${date}`;
+  byId("random").onclick = () => {
+    const choices = songs.filter((item) => item.id !== song.id);
+    const next = choices.length ? choices[Math.floor(Math.random() * choices.length)] : song;
+    location.href = `?song=${encodeURIComponent(next.id)}`;
+  };
+
+  /*____________________________________ PUZZLE RENDERING ____________________________________*/
+
+  function mask(text, won, guesses, context) {
+    const fragment = document.createDocumentFragment();
+    const tokens = text.split(/([\p{L}\p{N}]+)/gu);
+    tokens.forEach((token, index) => {
+      if (!token) {
+        return;
+      }
+      if (index % 2 === 0) {
+        if (/\S/u.test(token)) {
+          const punctuation = document.createElement("span");
+          punctuation.className = "punctuation";
+          punctuation.textContent = token;
+          fragment.append(punctuation);
+        } else {
+          fragment.append(document.createTextNode(token));
+        }
+        return;
+      }
+      const visible = won || covered(token, guesses, groups);
+      const span = document.createElement(visible ? "span" : "button");
+      span.className = `word ${visible ? "revealed" : "masked"}`;
+      if (
+        highlightBefore &&
+        covered(token, guesses, groups) &&
+        !covered(token, highlightBefore, groups)
+      ) {
+        span.classList.add("newly-revealed");
+      }
+      const length = Array.from(token.normalize("NFC")).length;
+      span.style.width = `calc(${length}ch + 6px)`;
+      if (visible) {
+        span.textContent = token;
+      } else {
+        span.type = "button";
+        span.dataset.label = `${context}, word ${(index + 1) / 2}. Show character count.`;
+        span.setAttribute("aria-label", span.dataset.label);
+        span.setAttribute("aria-pressed", "false");
+        span.onclick = () => {
+          const showing = span.getAttribute("aria-pressed") !== "true";
+          document.querySelectorAll(".masked.show-count").forEach((word) => {
+            word.classList.remove("show-count");
+            word.textContent = "";
+            word.setAttribute("aria-pressed", "false");
+            word.setAttribute("aria-label", word.dataset.label);
+          });
+          span.setAttribute("aria-pressed", String(showing));
+          span.classList.toggle("show-count", showing);
+          span.textContent = showing ? length : "";
+          span.setAttribute(
+            "aria-label",
+            showing
+              ? `${context}, ${length} characters. Hide character count.`
+              : span.dataset.label,
+          );
+        };
+      }
+      fragment.append(span);
+    });
+    return fragment;
+  }
+  function render() {
+    const state = evaluate(song, entries, groups);
+    const ended = state.won || gaveUp;
+    byId("count").textContent = byId("history-count").textContent = entries.length;
+    byId("title").replaceChildren(mask(song.title, ended, state.guesses, "Title"));
+    byId("artist").replaceChildren(
+      document.createTextNode("By "),
+      mask(song.artist, ended || state.artistFound, state.guesses, "Artist"),
+    );
+    const lyricsScroll = byId("lyrics").scrollLeft;
+    byId("lyrics").replaceChildren();
+    if (song.lyrics.trim()) {
+      lyricLines.forEach((line, index) => {
+        const div = document.createElement("div");
+        const firstLineHint =
+          entries.length >= HINT_THRESHOLDS.firstLine && index === firstLineIndex;
+        div.className = "lyric-line";
+        if (firstLineHint) {
+          div.classList.add("hint-revealed");
+        }
+        div.append(mask(line, ended || firstLineHint, state.guesses, `Lyrics, line ${index + 1}`));
+        byId("lyrics").append(div);
+      });
+    } else {
+      const div = document.createElement("div");
+      div.className = "empty-lyrics";
+      const strong = document.createElement("strong");
+      strong.textContent = "The title is your track.";
+      const p = document.createElement("p");
+      p.textContent =
+        "Title-only edition. Lyrics haven't been added to this track yet. Guess the hidden title above.";
+      div.append(strong, p);
+      byId("lyrics").append(div);
+    }
+    byId("lyrics").scrollLeft = lyricsScroll;
+    const total = words(song.lyrics);
+    const found = total.filter((word) => covered(word, state.guesses, groups)).length;
+    byId("progress").textContent = `${found} / ${total.length} words found`;
+    byId("first-line-hint").hidden = firstLineIndex < 0;
+    byId("first-line-hint").textContent =
+      ended || entries.length >= HINT_THRESHOLDS.firstLine
+        ? "First line revealed."
+        : "The first line reveals at 75 guesses.";
+    byId("genre").textContent =
+      ended || entries.length >= HINT_THRESHOLDS.genre ? song.genre : "Reveals at 25 guesses";
+    byId("year").textContent =
+      ended || entries.length >= HINT_THRESHOLDS.year ? song.year : "Reveals at 50 guesses";
+    byId("album").textContent =
+      ended || entries.length >= HINT_THRESHOLDS.album ? song.album : "Reveals at 100 guesses";
+    byId("guess").disabled = byId("submit").disabled = ended;
+    byId("give-up").disabled = ended;
+    byId("give-up").hidden = ended;
+    byId("victory").hidden = !ended;
+    if (entries.length) {
+      byId("history").replaceChildren();
+      [...entries].reverse().forEach((entry, index) => {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = entry.text;
+        const label = document.createElement("small");
+        label.textContent = `${entry.label} · #${entries.length - index}`;
+        li.append(name, label);
+        byId("history").append(li);
+      });
+    }
+    if (ended) {
+      byId("victory-heading").textContent = gaveUp
+        ? "The song is revealed."
+        : "You found the song.";
+      byId("result").textContent =
+        `${song.title} — ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+      byId("platforms").replaceChildren();
+      for (const name of ["Spotify", "Apple Music", "Deezer"]) {
+        const target = song.links?.[name]?.trim();
+        if (!target) {
+          continue;
+        }
+        const link = document.createElement("a");
+        link.href = target;
+        link.textContent = name;
+        link.title = `Listen on ${name}`;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        byId("platforms").append(link);
+      }
+      byId("platforms").hidden = !byId("platforms").childElementCount;
+    }
+    return state;
+  }
+
+  /*____________________________________ GUESSES AND GIVE UP ____________________________________*/
+
+  const initial = render();
+  byId("feedback").textContent = gaveUp
+    ? "You gave up on this track. Your result is saved as not solved."
+    : initial.won
+      ? "Welcome back. You found this track!"
+      : storageAvailable
+        ? "Duplicates are free. Every other guess counts."
+        : "Browser storage is unavailable. Progress won't be saved.";
+  byId("guess-form").onsubmit = (event) => {
+    event.preventDefault();
+    if (gaveUp || evaluate(song, entries, groups).won) {
+      return;
+    }
+    const result = submit(song, entries, byId("guess").value, groups);
+    if (result.error) {
+      byId("feedback").textContent = result.error;
+      byId("guess").select();
+      return;
+    }
+    highlightBefore = entries.map((entry) => entry.text);
+    entries.push(result.entry);
+    saveProgress();
+    byId("guess").value = "";
+    const state = render();
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => {
+      document
+        .querySelectorAll(".newly-revealed")
+        .forEach((word) => word.classList.remove("newly-revealed"));
+      highlightBefore = null;
+    }, TIMING.highlight);
+    byId("feedback").textContent =
+      (state.won ? "That's the one. Nicely played!" : result.entry.label + ".") +
+      (!storageAvailable ? " Progress could not be saved." : "");
+    if (entries.length === HINT_THRESHOLDS.firstLine && !state.won && firstLineIndex >= 0) {
+      byId("feedback").textContent += " The first line has been revealed.";
+    }
+    if (state.won) {
+      byId("victory-heading").focus();
+    } else {
+      byId("guess").focus({ preventScroll: true });
+    }
+  };
+  const giveUpDialog = byId("give-up-dialog");
+  byId("give-up").onclick = () => giveUpDialog.showModal();
+  byId("cancel-give-up").onclick = () => giveUpDialog.close();
+  byId("confirm-give-up").onclick = () => {
+    if (gaveUp || evaluate(song, entries, groups).won) {
+      giveUpDialog.close();
+      return;
+    }
+    gaveUp = true;
+    highlightBefore = null;
+    clearTimeout(highlightTimer);
+    saveProgress();
+    giveUpDialog.close();
+    render();
+    byId("feedback").textContent =
+      "Song revealed. Your result is marked as not solved." +
+      (!storageAvailable ? " Progress could not be saved." : "");
+    byId("victory-heading").focus();
+  };
+
+  /*____________________________________ RESULT SHARING ____________________________________*/
+
+  const shareURL = new URL(
+    document.querySelector('link[rel="canonical"]')?.href || "./",
+    location.href,
+  );
+  shareURL.search = new URLSearchParams(randomMode ? { song: song.id } : { daily: date });
+  const shareSummary = () =>
+    `LyricsGuessr — ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved — gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+  const shareText = () => `${shareSummary()}\n${shareURL.href}`;
+  const sharePanel = document.createElement("div");
+  sharePanel.className = "share-panel";
+  sharePanel.id = "share-panel";
+  sharePanel.hidden = true;
+  const shareArea = document.createElement("textarea");
+  shareArea.className = "share-output";
+  shareArea.readOnly = true;
+  shareArea.rows = 5;
+  shareArea.spellcheck = false;
+  shareArea.setAttribute("aria-label", "Your result, ready to copy");
+  const shareActions = document.createElement("div");
+  shareActions.className = "share-actions";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "primary";
+  copy.textContent = "Copy result";
+  const shareStatus = document.createElement("p");
+  shareStatus.className = "share-status";
+  shareStatus.setAttribute("role", "status");
+  copy.onclick = async () => {
+    copy.disabled = true;
+    shareArea.value = shareText();
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(shareText());
+      shareStatus.textContent = "Copied! Paste your result wherever you like.";
+    } catch {
+      shareArea.focus();
+      shareArea.select();
+      shareArea.setSelectionRange(0, shareArea.value.length);
+      shareStatus.textContent = "Copy the selected text using your device's Copy command.";
+    } finally {
+      copy.disabled = false;
+    }
+  };
+  shareActions.append(copy);
+  if (typeof navigator.share === "function") {
+    const nativeShare = document.createElement("button");
+    nativeShare.type = "button";
+    nativeShare.className = "primary";
+    nativeShare.textContent = "More sharing options";
+    nativeShare.onclick = async () => {
+      nativeShare.disabled = true;
+      try {
+        await navigator.share({ title: "LyricsGuessr", text: shareSummary(), url: shareURL.href });
+        shareStatus.textContent = "Result sent to your sharing app.";
+      } catch (error) {
+        shareStatus.textContent =
+          error.name === "AbortError"
+            ? "Sharing cancelled. You can still copy your result."
+            : "Sharing is unavailable here. Use Copy result instead.";
+      } finally {
+        nativeShare.disabled = false;
+      }
+    };
+    shareActions.append(nativeShare);
+  }
+  sharePanel.append(shareArea, shareActions, shareStatus);
+  byId("share").after(sharePanel);
+  byId("share").setAttribute("aria-controls", sharePanel.id);
+  byId("share").setAttribute("aria-expanded", "false");
+  byId("share").onclick = () => {
+    if (!gaveUp && !evaluate(song, entries, groups).won) {
+      return;
+    }
+    shareArea.value = shareText();
+    shareStatus.textContent = "";
+    sharePanel.hidden = false;
+    byId("share").setAttribute("aria-expanded", "true");
+    copy.focus({ preventScroll: true });
+    sharePanel.scrollIntoView({ block: "nearest" });
+  };
+}
+start().catch((error) => {
+  console.error("LyricsGuessr could not load:", error);
+  byId("feedback").textContent = `This challenge could not be loaded. ${error.message}`;
+  byId("load-error").hidden = false;
+  byId("lyrics").textContent = "The track is unavailable.";
+});
