@@ -139,15 +139,18 @@ async function start() {
   }
   byId("random").setAttribute("aria-pressed", String(randomMode));
   byId("edition").textContent = randomMode
-    ? "Random track"
+    ? `Random track / ${song.id}`
     : `Daily track / ${date}`;
-  byId("random").onclick = () => {
+  const openRandomSong = () => {
     const choices = songs.filter((item) => item.id !== song.id);
     const next = choices.length
       ? choices[Math.floor(Math.random() * choices.length)]
       : song;
     location.href = `?song=${encodeURIComponent(next.id)}`;
   };
+  byId("random").onclick = openRandomSong;
+  byId("next-random").onclick = openRandomSong;
+  byId("next-random").hidden = songs.length < 2;
 
   /*____________________________________ PUZZLE RENDERING ____________________________________*/
 

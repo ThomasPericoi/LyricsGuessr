@@ -1030,6 +1030,10 @@ button.masked.show-count {
   font-size: 14px;
 }
 
+#next-random {
+  margin-top: 18px;
+}
+
 .platforms {
   margin-top: 18px;
 
