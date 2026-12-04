@@ -84,9 +84,9 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "album": "Example Album",
   "lyrics": "",
   "links": {
-    "Spotify": "",
-    "Apple Music": "",
-    "Deezer": ""
+    "spotify": "",
+    "appleMusic": "",
+    "deezer": ""
   }
 }
 ```

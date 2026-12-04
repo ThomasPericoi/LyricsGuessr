@@ -8,6 +8,7 @@ import {
 } from "./game.js";
 import {
   PLATFORMS,
+  PLATFORM_LABELS,
   validateSongs,
   prepareGroups,
   validDate,
@@ -276,8 +277,8 @@ async function start() {
     byId("first-line-hint").hidden = firstLineIndex < 0;
     byId("first-line-text").textContent =
       ended || entries.length >= HINT_THRESHOLDS.firstLine
-        ? "First line revealed."
-        : `The first line reveals at ${HINT_THRESHOLDS.firstLine} guesses.`;
+        ? "First line revealed"
+        : `The first line reveals at ${HINT_THRESHOLDS.firstLine} guesses`;
     for (const [name, threshold] of Object.entries(HINT_THRESHOLDS)) {
       if (name === "firstLine") {
         continue;
@@ -321,8 +322,8 @@ async function start() {
         }
         const link = document.createElement("a");
         link.href = target;
-        link.textContent = name;
-        link.title = `Listen on ${name}`;
+        link.textContent = PLATFORM_LABELS[name];
+        link.title = `Listen on ${PLATFORM_LABELS[name]}`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         byId("platforms").append(link);

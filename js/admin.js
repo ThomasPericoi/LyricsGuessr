@@ -1,4 +1,4 @@
-import { validateSongs, PLATFORMS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles } from "./catalogue.js";
+import { validateSongs, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles } from "./catalogue.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
@@ -25,27 +25,9 @@ const artistTypes = [
   "DJ",
   "Singer",
   "Rapper",
-  "Singer-songwriter",
   "Producer",
-  "Electronic duo",
-  "Electronic group",
-  "Hip hop group",
-  "Vocal group",
-  "Boy band",
-  "Girl group",
-  "Trio",
-  "Quartet",
-  "Collective",
-  "Choir",
-  "Orchestra",
-  "Ensemble",
-  "Instrumentalist",
-  "Composer",
-  "Musical cast",
   "Virtual artist",
-  "Virtual band",
-  "Collaboration",
-  "Other",
+  "Collective"
 ];
 
 const fields = [
@@ -75,10 +57,7 @@ for (const name of fields) {
       emoji: "Emoji clue",
       year: "Release year",
       album: "Album",
-      Spotify: "Spotify link",
-      "Apple Music": "Apple Music link",
-      Deezer: "Deezer link",
-    }[name] || name;
+    }[name] || `${PLATFORM_LABELS[name]} link`;
   const input = document.createElement(name === "artistType" ? "select" : "input");
   if (name === "artistType") {
     const placeholder = document.createElement("option");
@@ -96,8 +75,8 @@ for (const name of fields) {
   input.disabled = true;
   if (name === "year") {
     input.type = "number";
-    input.min = "1";
-    input.max = "9999";
+    input.min = "1950";
+    input.max = "2050";
     input.step = "1";
   } else if (PLATFORMS.includes(name)) {
     input.type = "url";
@@ -122,7 +101,7 @@ function missingInfo(song) {
   }
   for (const platform of PLATFORMS) {
     if (typeof song.links?.[platform] !== "string" || !song.links[platform].trim()) {
-      missing.push(platform);
+      missing.push(PLATFORM_LABELS[platform]);
     }
   }
   return missing;

@@ -2,7 +2,8 @@ import { normalize, words } from "./game.js";
 
 /*____________________________________ SHARED CATALOGUE FIELDS ____________________________________*/
 
-export const PLATFORMS = ["Spotify", "Apple Music", "Deezer"];
+export const PLATFORM_LABELS = { spotify: "Spotify", appleMusic: "Apple Music", deezer: "Deezer" };
+export const PLATFORMS = Object.keys(PLATFORM_LABELS);
 export const SONG_TEXT_FIELDS = [
   "title", "artist", "artistType", "countries", "album", "genre", "emoji", "lyrics",
 ];
