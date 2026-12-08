@@ -79,6 +79,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "artistType": "Female singer",
   "countries": "United States",
   "genre": "Pop",
+  "difficulty": "Medium",
   "emoji": "🎭",
   "year": 2026,
   "album": "Example Album",
@@ -100,6 +101,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `countries` | Artist’s country of origin; separate multiple countries with commas |
 | `emoji` | A suggestive emoji clue, revealed at 50 guesses |
 | `genre` | Musical genre shown as a hint |
+| `difficulty` | `Easy`, `Medium` or `Hard`, based on familiarity and how hard the title is to guess. Defaults to `Medium` when omitted. |
 | `year` | Album release year, stored as a number |
 | `album` | Album name |
 | `lyrics` | Lyrics with `\n` line breaks |
@@ -114,8 +116,9 @@ Keep IDs unchanged when editing metadata to preserve existing challenge links.
 ### Catalogue editor
 
 Open [`admin.html`](admin.html) to add or edit songs. An asterisk marks entries
-with missing information, including lyrics or platform links. Missing fields
-are listed below the track selector.
+with missing information, including lyrics or platform links. Use **Modifier**
+in the catalogue table to open the form and see which fields are missing.
+Use **Lien** to open the track's challenge.
 
 **Export JSON** downloads the updated `songs.json`. Replace the file in `data/`
 to apply the changes. The editor works locally in the browser; it does not write

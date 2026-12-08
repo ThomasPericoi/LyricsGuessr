@@ -7,6 +7,7 @@ import {
   dateInZone,
 } from "./game.js";
 import {
+  DEFAULT_DIFFICULTY,
   PLATFORMS,
   PLATFORM_LABELS,
   validateSongs,
@@ -139,9 +140,10 @@ async function start() {
     byId("daily-link").setAttribute("aria-current", "page");
   }
   byId("random").setAttribute("aria-pressed", String(randomMode));
-  byId("edition").textContent = randomMode
+  const edition = randomMode
     ? `Random track / ${song.id}`
     : `Daily track / ${date}`;
+  byId("edition").textContent = `${edition} · ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
   const openRandomSong = () => {
     const choices = songs.filter((item) => item.id !== song.id);
     const next = choices.length

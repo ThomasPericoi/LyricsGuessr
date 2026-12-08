@@ -1291,7 +1291,7 @@ footer .footer-credit {
 
 .editor-toolbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 20px;
 }
 
@@ -1301,24 +1301,6 @@ footer .footer-credit {
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 1.4;
-}
-
-.editor-picker {
-  min-width: 0;
-
-  flex: 1;
-}
-
-.editor-or {
-  min-height: 44px;
-
-  display: flex;
-  align-items: center;
-
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
 }
 
 .editor .fields {
@@ -1429,10 +1411,6 @@ footer .footer-credit {
 
   .editor-toolbar {
     flex-wrap: wrap;
-  }
-
-  .editor-picker {
-    flex-basis: 100%;
   }
 
   .editor .fields {
@@ -1556,10 +1534,27 @@ footer .footer-credit {
   background: var(--paper);
 }
 
-.catalogue-table td>a {
-  display: block;
+.catalogue-actions {
+  display: flex;
+  gap: 8px;
+}
 
-  overflow-wrap: anywhere;
+.catalogue-actions > a,
+.catalogue-actions > button {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.catalogue-actions > :hover {
+  background: var(--paper);
 }
 
 .catalogue-scroll:focus-visible {
