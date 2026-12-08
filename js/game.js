@@ -74,7 +74,7 @@ export function submit(song, entries, input, groups) {
   const guesses = entries.map((entry) => entry.text);
   const wasCovered = createCoverage(guesses, groups);
   if (guessFragments(text, groups).every(wasCovered)) {
-    return { error: "Already guessed — no extra guess counted." };
+    return { error: "Already guessed - no extra guess counted." };
   }
   const fullTitle = normalize(song.title) === text;
   const matchesGuess = createCoverage([text], groups);
@@ -110,14 +110,39 @@ export function dailySong(config, date) {
   ];
 }
 
-export function dateInZone(timezone) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
+function dateFormatter(timezone) {
+  return new Intl.DateTimeFormat("en-CA", {
     timeZone: timezone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).formatToParts(new Date());
+  });
+}
+
+function formattedDate(formatter, timestamp) {
+  const parts = formatter.formatToParts(timestamp);
   return ["year", "month", "day"]
     .map((type) => parts.find((part) => part.type === type).value)
     .join("-");
+}
+
+export function dateInZone(timezone) {
+  return formattedDate(dateFormatter(timezone), Date.now());
+}
+
+export function nextDailyTime(timezone, now = Date.now()) {
+  const formatter = dateFormatter(timezone);
+  const today = formattedDate(formatter, now);
+  let low = now;
+  let high = now + 48 * 60 * 60 * 1000;
+  // Find the local date change in UTC, including days shortened or extended by DST.
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (formattedDate(formatter, middle) === today) {
+      low = middle;
+    } else {
+      high = middle;
+    }
+  }
+  return high;
 }

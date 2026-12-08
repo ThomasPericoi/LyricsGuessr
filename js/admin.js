@@ -1,14 +1,18 @@
-import { validateSongs, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js";
+import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js";
+import { dailySong, dateInZone } from "./game.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
 const byId = (id) => document.getElementById(id);
 let catalogue = [];
 let current = null;
+const editButtons = new Map();
+const songEditor = byId("song-editor");
 let dirty = false;
+let dailyDirty = false;
 byId("add").disabled = byId("export").disabled = true;
 window.addEventListener("beforeunload", (event) => {
-  if (dirty) {
+  if (dirty || dailyDirty) {
     event.preventDefault();
     event.returnValue = "";
   }
@@ -181,8 +185,14 @@ function editSong(song) {
   const heading = byId("song-editor-title");
   heading.textContent = song.title || "Untitled";
   renderSong();
+  songEditor.showModal();
   heading.focus();
 }
+
+songEditor.addEventListener("close", () => {
+  editButtons.get(current)?.focus();
+  current = null;
+});
 
 /*____________________________________ SHAREABLE SONG LINKS ____________________________________*/
 
@@ -193,39 +203,30 @@ function renderTable() {
     byId("catalogue-count").textContent = countLabel;
   }
   const rows = document.createDocumentFragment();
+  const template = byId("catalogue-row-template");
   const gameUrl = new URL("./", window.location.href);
+  editButtons.clear();
   const songs = [...catalogue].sort((a, b) =>
     (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
     (a.title || "").localeCompare(b.title || "", "en", { sensitivity: "base" }),
   );
   for (const song of songs) {
-    const row = document.createElement("tr");
-    for (const value of tableValues(song)) {
-      const cell = document.createElement("td");
-      cell.textContent = value || "—";
-      row.append(cell);
-    }
-    const cell = document.createElement("td");
-    const actions = document.createElement("div");
-    actions.className = "catalogue-actions";
+    const row = template.content.firstElementChild.cloneNode(true);
+    tableValues(song).forEach((value, index) => {
+      row.cells[index].textContent = value || "—";
+    });
+    const link = row.querySelector("a");
     if (validSongId(song.id)) {
       gameUrl.searchParams.set("song", song.id);
-      const link = document.createElement("a");
       link.href = gameUrl.href;
-      link.textContent = "Link";
       link.setAttribute("aria-label", `Link · ${song.title || "Untitled"}`);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      actions.append(link);
+    } else {
+      link.remove();
     }
-    const edit = document.createElement("button");
-    edit.type = "button";
-    edit.textContent = "Edit";
+    const edit = row.querySelector("button");
     edit.setAttribute("aria-label", `Edit · ${song.title || "Untitled"}`);
     edit.onclick = () => editSong(song);
-    actions.append(edit);
-    cell.append(actions);
-    row.append(cell);
+    editButtons.set(song, edit);
     rows.append(row);
   }
   byId("catalogue-rows").replaceChildren(rows);
@@ -234,6 +235,19 @@ function renderTable() {
 /*____________________________________ EDITOR ACTIONS ____________________________________*/
 
 byId("lyrics-editor").oninput = saveSong;
+function downloadJson(filename, data) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 byId("add").onclick = () => {
   dirty = true;
   const ids = new Set(catalogue.map((song) => song.id));
@@ -265,17 +279,8 @@ byId("export").onclick = () => {
   try {
     const data = [...catalogue].sort(compareTitles);
     validateSongs(data);
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "songs.json";
-    document.body.append(link);
-    link.click();
-    link.remove();
+    downloadJson("songs.json", data);
     dirty = false;
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
     byId("status").textContent = "Exported songs.json. Upload it to data/ to apply your changes.";
   } catch (error) {
     byId("status").textContent = error.message;
@@ -305,4 +310,102 @@ try {
 } catch (error) {
   byId("status").textContent = error.message;
   byId("export").disabled = byId("add").disabled = true;
+}
+
+/*____________________________________ DAILY CHALLENGE ____________________________________*/
+
+try {
+  // Daily IDs refer to the catalogue currently served by the site.
+  const tracks = catalogue.map(({ id, title, artist, lyrics }) => ({ id, title, artist, lyrics }));
+  if (!tracks.length) {
+    throw Error("Load the song catalogue before editing the daily challenge.");
+  }
+  const response = await fetch("data/daily.json", { cache: "no-cache" });
+  if (!response.ok) {
+    throw Error("Cannot load the daily challenge.");
+  }
+  const daily = await response.json();
+  validateDaily(daily, tracks);
+  const schedule = daily.schedule ??= {};
+  const titles = new Map(tracks.map(({ id, title, artist }) => [id, `${title} - ${artist}`]));
+  const date = byId("daily-date");
+  const track = byId("daily-track");
+  const clear = byId("daily-clear");
+  const status = byId("daily-status");
+  const rotationIds = [...new Set(tracks
+    .filter(({ id, lyrics }) => validSongId(id) && typeof lyrics === "string" && lyrics.trim())
+    .map(({ id }) => id))];
+
+  for (const song of tracks.filter(({ id }) => validSongId(id)).sort(compareTitles)) {
+    const option = document.createElement("option");
+    option.value = song.id;
+    option.textContent = titles.get(song.id);
+    track.append(option);
+  }
+
+  function showDay() {
+    const day = date.value;
+    const valid = validDate(day);
+    const scheduled = valid ? schedule[day] : null;
+    clear.disabled = !scheduled;
+    byId("daily-preview").textContent = valid
+      ? `${scheduled ? "Scheduled" : "From rotation"} · ${titles.get(dailySong(daily, day))}`
+      : "Choose a date to see its track.";
+  }
+
+  date.oninput = () => {
+    track.value = schedule[date.value] || "";
+    showDay();
+  };
+  byId("daily-form").onsubmit = (event) => {
+    event.preventDefault();
+    if (!validDate(date.value) || !titles.has(track.value)) {
+      status.textContent = "Choose a valid date and track.";
+      return;
+    }
+    schedule[date.value] = track.value;
+    dailyDirty = true;
+    showDay();
+    status.textContent = "Track scheduled. Export daily.json to apply the change.";
+  };
+  clear.onclick = () => {
+    if (clear.disabled) return;
+    delete schedule[date.value];
+    track.value = "";
+    dailyDirty = true;
+    showDay();
+    status.textContent = "Scheduled track removed. Export daily.json to apply the change.";
+  };
+  const refresh = byId("daily-refresh");
+  refresh.onclick = () => {
+    const rotation = [...rotationIds];
+    for (let index = rotation.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [rotation[index], rotation[other]] = [rotation[other], rotation[index]];
+    }
+    daily.rotation = rotation;
+    dailyDirty = true;
+    showDay();
+    status.textContent = `Shuffled ${rotation.length} tracks. Export daily.json to apply the change.`;
+  };
+  byId("daily-export").onclick = () => {
+    try {
+      validateDaily(daily, tracks);
+      downloadJson("daily.json", daily);
+      dailyDirty = false;
+      status.textContent = "Exported daily.json. Replace data/daily.json to apply it.";
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  };
+
+  date.value = dateInZone(daily.timezone);
+  date.oninput();
+  byId("daily-timezone").textContent = `Time zone · ${daily.timezone}`;
+  status.textContent = "";
+  refresh.disabled = rotationIds.length === 0;
+  byId("daily-export").disabled = false;
+  byId("daily-controls").disabled = false;
+} catch (error) {
+  byId("daily-status").textContent = error.message;
 }

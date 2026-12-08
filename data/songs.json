@@ -1,5 +1,59 @@
 [
   {
+    "id": "ccece6cc6fd6",
+    "difficulty": "Hard",
+    "title": "A Forest",
+    "artist": "The Cure",
+    "artistType": "Band",
+    "countries": "United Kingdom",
+    "genre": "Post-punk / Gothic rock",
+    "emoji": "🌲",
+    "year": 1980,
+    "album": "Seventeen Seconds",
+    "lyrics": "Come closer and see\nSee into the trees\nFind the girl\nWhile you can\n\nCome closer and see\nSee into the dark\nJust follow your eyes\nJust follow your eyes\n\nI hear her voice\nCalling my name\nThe sound is deep\nIn the dark\n\nI hear her voice\nAnd start to run\nInto the trees\nInto the trees\n\nInto the trees\n\nSuddenly I stop\nBut I know it's too late\nI'm lost in a forest\nAll alone\n\nThe girl was never there\nIt's always the same\nI'm running towards nothing\nAgain and again and again and again...",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3O4TPMOgChXOerSdB5WENH",
+      "appleMusic": "https://music.apple.com/us/song/a-forest/1288102523",
+      "deezer": "https://www.deezer.com/track/14639134"
+    }
+  },
+  {
+    "id": "bb680261d1ac",
+    "difficulty": "Medium",
+    "title": "Africa",
+    "artist": "Toto",
+    "artistType": "Band",
+    "countries": "United States",
+    "genre": "Soft rock / Pop rock / Yacht rock",
+    "emoji": "🌍",
+    "year": 1982,
+    "album": "Toto IV",
+    "lyrics": "I hear the drums echoing tonight\nBut she hears only whispers of some quiet conversation\nShe's coming in, 12:30 flight\nThe moonlit wings reflect the stars that guide me towards salvation\n\nI stopped an old man along the way\nHoping to find some old forgotten words or ancient melodies\nHe turned to me as if to say, \"Hurry boy, it's waiting there for you\"\n\nIt's gonna take a lot to drag me away from you\nThere's nothing that a hundred men or more could ever do\nI bless the rains down in Africa\nGonna take some time to do the things we never had\n\nThe wild dogs cry out in the night\nAs they grow restless, longing for some solitary company\nI know that I must do what's right\nAs sure as Kilimanjaro rises like Olympus above the Serengeti\nI seek to cure what's deep inside\nFrightened of this thing that I've become\n\nIt's gonna take a lot to drag me away from you\nThere's nothing that a hundred men or more could ever do\nI bless the rains down in Africa\nGonna take some time to do the things we never had\n\nHurry boy, she's waiting there for you\n\nIt's gonna take a lot to drag me away from you\nThere's nothing that a hundred men or more could ever do\nI bless the rains down in Africa\nI bless the rains down in Africa (I bless the rain)\nI bless the rains down in Africa (I bless the rain)\n\nI bless the rains down in Africa\nI bless the rains down in Africa (gonna take the time)\nGonna take some time to do the things we never had",
+    "links": {
+      "spotify": "https://open.spotify.com/track/2374M0fQpWi3dLnB54qaLX",
+      "appleMusic": "https://music.apple.com/us/album/africa/1692216002?i=1692216006",
+      "deezer": "https://www.deezer.com/track/1079668"
+    }
+  },
+  {
+    "id": "74e2c667b768",
+    "difficulty": "Easy",
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey",
+    "artistType": "Female singer",
+    "countries": "United States",
+    "genre": "Christmas pop / Pop soul",
+    "emoji": "🎄",
+    "year": 1994,
+    "album": "Merry Christmas",
+    "lyrics": "I don't want a lot for Christmas\nThere is just one thing I need\nI don't care about the presents\nUnderneath the Christmas tree\nI don't need to hang my stocking\nUpon the fireplace\nSanta Claus won't make me happy\nWith a toy on Christmas Day\n\nI just want you for my own\nMore than you could ever know\nMake my wish come true\nAll I want for Christmas is you\n\nI won't ask for much this Christmas\nI won't even wish for snow\nAnd I just wanna keep on waiting\nUnderneath the mistletoe\nI won't make a list and send it\nTo the North Pole for Saint Nick\nI won't even stay awake to hear\nThose magic reindeer click\n\nI just want you here tonight\nHolding on to me so tight\nWhat more can I do?\nOh, all I want for Christmas is you\n\nOh, the lights are shining\nSo brightly everywhere\nAnd the sound of children's\nLaughter fills the air\nEveryone is singing\nI hear those sleigh bells ringing\nSanta, won't you bring me the only one I need?\nWon't you please bring my baby to me?\n\nI don't want a lot for Christmas\nThis is all I'm asking for\nI just want to see my baby\nStanding right outside my door\n\nI just want you for my own\nMore than you could ever know\nMake my wish come true, baby\nAll I want for Christmas is you",
+    "links": {
+      "spotify": "https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn",
+      "appleMusic": "https://music.apple.com/us/album/all-i-want-for-christmas-is-you/1487039528?i=1487039529",
+      "deezer": "https://www.deezer.com/track/62710442"
+    }
+  },
+  {
     "id": "9750548ce894",
     "difficulty": "Medium",
     "title": "Another Brick in the Wall",
@@ -180,6 +234,24 @@
     }
   },
   {
+    "id": "3821d90da3f7",
+    "difficulty": "Easy",
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Post-disco / Funk / Dance-pop",
+    "emoji": "🕺",
+    "year": 1982,
+    "album": "Thriller",
+    "lyrics": "She was more like a beauty queen from a movie scene\nI said, \"Don't mind, but what do you mean, I am the one\nWho will dance on the floor in the round?\"\nShe said I am the one\nWho will dance on the floor in the round\nShe told me her name was Billie Jean as she caused a scene\nThen every head turned with eyes that dreamed of bein' the one\nWho will dance on the floor in the round\n\nPeople always told me, \"Be careful of what you do\nDon't go around breakin' young girls' hearts\" (hee-hee)\nAnd mother always told me, \"Be careful of who you love\nAnd be careful of what you do (oh-oh)\n'Cause the lie becomes the truth\" (oh-oh), hey-ey\n\nBillie Jean is not my lover\nShe's just a girl who claims that I am the one (oh, baby)\nBut the kid is not my son (hoo)\nShe says I am the one (oh, baby)\nBut the kid is not my son (hee-hee-hee, no-no, hee-hee-hee, hoo)\n\nFor forty days and for forty nights, law was on her side\nBut who can stand when she's in demand? Her schemes and plans\n'Cause we danced on the floor in the round (hee)\nSo take my strong advice\nJust remember to always think twice\n(Do think twice) do think twice (ah-hoo)\nShe told my baby we'd danced 'til three, then she looked at me\nThen showed a photo of a baby cryin', his eyes were like mine (oh, no)\nGo and dance on the floor in the round, baby (ooh, hee-hee-hee)\n\nPeople always told me, \"Be careful of what you do\nAnd don't go around breakin' young girls' hearts\" (don't break no hearts, hee-hee)\nBut she came and stood right by me\nJust the smell of sweet perfume\nThis happened much too soon\nShe called me to her room, hey-ey\n\nBillie Jean is not my lover (hoo)\nShe's just a girl who claims that I am the one\nBut the kid is not my son\nNo-no-no, no-no, no-no-no (hoo)\nBillie Jean is not my lover\nShe's just a girl who claims that I am the one\nBut the kid is not my son (no, no)\nShe says I am the one\nBut the kid is not my son (no, hee-hee-ho, hee-hee-hee)\n\nHee, hoo\n\nShe says I am the one\nBut the kid is not my son (no-no-no, hoo, oh)\nBillie Jean is not my lover\nShe's just a girl who claims that I am the one (you know what you did to me, baby)\nBut the kid is not my son\nNo-no-no (no-no-no, ah), no-no-no-no (no-no-no)\nShe says I am the one (no)\nBut the kid is not my son (no-no-no-no)\n\nShe says I am the one (you know what you did)\nShe says he is my son (breakin' my heart, babe)\nShe says I am the one\nBillie Jean is not my lover\nBillie Jean is not my lover\nBillie Jean is not my lover\nBillie Jean is not my lover (don't call me Billie Jean, hoo)\nBillie Jean is not my lover\nBillie Jean is not- (hee)",
+    "links": {
+      "spotify": "https://open.spotify.com/track/7J1uxwnxfQLu4APicE5Rnj",
+      "appleMusic": "https://music.apple.com/us/album/billie-jean/1883769984?i=1883770432",
+      "deezer": "https://www.deezer.com/track/4603408"
+    }
+  },
+  {
     "id": "09a093720303",
     "difficulty": "Easy",
     "title": "Blinding Lights",
@@ -267,6 +339,24 @@
       "spotify": "https://open.spotify.com/track/0QyBdoz2JktWEo111DBEx9",
       "appleMusic": "https://music.apple.com/us/album/buffalo-soldier/1440861469?i=1440861858",
       "deezer": "https://www.deezer.com/track/2237439"
+    }
+  },
+  {
+    "id": "37b72898deb5",
+    "difficulty": "Medium",
+    "title": "California Dreamin'",
+    "artist": "The Mamas & the Papas",
+    "artistType": "Group",
+    "countries": "United States",
+    "genre": "Folk rock / Sunshine pop",
+    "emoji": "🍂",
+    "year": 1966,
+    "album": "If You Can Believe Your Eyes and Ears",
+    "lyrics": "All the leaves are brown (all the leaves are brown)\nAnd the sky is gray (and the sky is gray)\nI've been for a walk (I've been for a walk)\nOn a winter's day (on a winter's day)\nI'd be safe and warm (I'd be safe and warm)\nIf I was in LA (if I was in LA)\n\nCalifornia dreamin' (California dreamin')\nOn such a winter's day\n\nStopped into a church\nI passed along the way\nWell, I got down on my knees (got down on my knees)\nAnd I pretend to pray (I pretend to pray)\nYou know the preacher like the cold (preacher like the cold)\nHe knows I'm gonna stay (knows I'm gonna stay)\n\nCalifornia dreamin' (California dreamin')\nOn such a winter's day\n\nAll the leaves are brown (all the leaves are brown)\nAnd the sky is gray (and the sky is gray)\nI've been for a walk (I've been for a walk)\nOn a winter's day (on a winter's day)\nIf I didn't tell her (if I didn't tell her)\nI could leave today (I could leave today)\n\nCalifornia dreamin' (California dreamin')\nOn such a winter's day (California dreamin')\nOn such a winter's day (California dreamin')\nOn such a winter's day",
+    "links": {
+      "spotify": "https://open.spotify.com/track/1ZEOIhSn6BKErV59bIgn76",
+      "appleMusic": "https://music.apple.com/us/album/california-dreamin/1425259890?i=1425259894",
+      "deezer": "https://www.deezer.com/track/2321278"
     }
   },
   {
@@ -396,6 +486,24 @@
     }
   },
   {
+    "id": "8af3067939b7",
+    "difficulty": "Hard",
+    "title": "Down Under",
+    "artist": "Men at Work",
+    "artistType": "Band",
+    "countries": "Australia",
+    "genre": "New wave / Reggae rock / Pop rock",
+    "emoji": "🦘",
+    "year": 1981,
+    "album": "Business as Usual",
+    "lyrics": "Traveling in a fried-out Kombi\nOn a hippie trail, head full of zombie\nI met a strange lady, she made me nervous\nShe took me in and gave me breakfast\nAnd she said\n\n\"Do you come from a land down under?\nWhere women glow and men plunder?\nCan't you hear, can't you hear the thunder?\nYou better run, you better take cover\"\n\nBuying bread from a man in Brussels\nHe was six foot four and full of muscles\nI said, \"Do you speak-a my language?\"\nHe just smiled and gave me a Vegemite sandwich\nAnd he said\n\n\"I come from a land down under\nWhere beer does flow and men sunder\nCan't you hear, can't you hear the thunder?\nYou better run, you better take cover\" Yeah, ah\n\nLying in a den in Bombay\nWith a slack jaw and not much to say\nI said to the man, \"Are you trying to tempt me\nBecause I come from the land of plenty?\"\nAnd he said\n\n\"Oh! Do you come from a land down under? Oh yeah-yeah\nWhere women glow and men plunder?\nCan't you hear, can't you hear the thunder? Oh\nYou better run, you better take cover\"\n\nLiving in a land down under\nWhere women glow and men plunder\nCan't you hear, can't you hear the thunder?\nYou better run, you better take cover\n\nLiving in a land down under\nWhere women glow and men plunder\nCan't you hear, can't you hear the thunder? Oh yeah\nYou better run, you better take cover\n\nLiving in a land down under, oh yeah\nWhere women glow and men plunder\nCan't you hear, can't you hear the thunder?\nYou better run, you better take cover\n\nLiving in a land down under\n(Living in a land down under)\nWhere women glow and men plunder\nCan't you hear, can't you hear the thunder?",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3ZZq9396zv8pcn5GYVhxUi",
+      "appleMusic": "https://music.apple.com/us/album/down-under/1737552675?i=1737552905",
+      "deezer": "https://www.deezer.com/track/1030221"
+    }
+  },
+  {
     "id": "82139d294f64",
     "difficulty": "Hard",
     "title": "Dreadlock Holiday",
@@ -411,6 +519,24 @@
       "spotify": "https://open.spotify.com/track/1LOZMYF5s8qhW7Rv4w2gun",
       "appleMusic": "https://music.apple.com/us/album/dreadlock-holiday/1682122346?i=1682123465",
       "deezer": "https://www.deezer.com/track/23494861"
+    }
+  },
+  {
+    "id": "41d61f7c1976",
+    "difficulty": "Medium",
+    "title": "Dreams",
+    "artist": "Fleetwood Mac",
+    "artistType": "Band",
+    "countries": "United Kingdom, United States",
+    "genre": "Soft rock / Pop rock",
+    "emoji": "☁️",
+    "year": 1977,
+    "album": "Rumours",
+    "lyrics": "Now here you go again, you say you want your freedom\nWell, who am I to keep you down?\nIt's only right that you should play the way you feel it\nBut listen carefully to the sound\n\nOf your loneliness\nLike a heartbeat, drives you mad (heartbeat)\nIn the stillness of remembering (stillness)\nWhat you had (lonely), and what you lost (ooh-ooh)\nAnd what you had (ooh-ooh), and what you lost (ooh-ooh)\n\nOh, thunder only happens when it's raining\nPlayers only love you when they're playing\nSay, \"Women, they will come and they will go\"\nWhen the rain washes you clean, you'll know\nYou'll know\n\nNow here I go again, I see the crystal visions\nI keep my visions to myself\nIt's only me who wants to wrap around your dreams\nAnd have you any dreams you'd like to sell?\n\nDreams of loneliness\nLike a heartbeat, drives you mad (heartbeat)\nIn the stillness of remembering (stillness)\nWhat you had (lonely), and what you lost (ooh-ooh)\nAnd what you had (ooh-ooh), ooh, what you lost (ah-ah)\n\nThunder only happens when it's raining\nPlayers only love you when they're playing\nWomen, they will come and they will go\nWhen the rain washes you clean, you'll know\n\nOh, thunder only happens when it's raining\nPlayers only love you when they're playing\nSay, \"Women, they will come and they will go\"\nWhen the rain washes you clean, you'll know\n\nYou'll know\nYou will know\nOh, you'll know",
+    "links": {
+      "spotify": "https://open.spotify.com/track/0ofHAoxe9vBkTCp2UQIavz",
+      "appleMusic": "https://music.apple.com/us/album/dreams-2004-remaster/1545408994?i=1545409799",
+      "deezer": "https://www.deezer.com/track/3069589281"
     }
   },
   {
@@ -486,6 +612,24 @@
     }
   },
   {
+    "id": "75be72e39ce2",
+    "difficulty": "Easy",
+    "title": "Get Lucky",
+    "artist": "Daft Punk feat. Pharrell Williams & Nile Rodgers",
+    "artistType": "Duo",
+    "countries": "France, United States",
+    "genre": "Disco / Funk / Dance-pop",
+    "emoji": "🍀",
+    "year": 2013,
+    "album": "Random Access Memories",
+    "lyrics": "Like the legend of the phoenix, uh\nAll ends with beginnings\nWhat keeps the planet spinning, ah\nThe force of love beginning, uh, look\n\nWe've come too far to give up who we are\nSo, let's raise the bar and our cups to the stars\n\nShe's up all night 'til the sun\nI'm up all night to get some\nShe's up all night for good fun\nI'm up all night to get lucky\n\nWe're up all night 'til the sun\nWe're up all night to get some\nWe're up all night for good fun\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nThe present has no ribbon\nYour gift keeps on giving\nWhat is this I'm feeling?\nIf you wanna leave, I'm with it (ah)\n\nWe've come too far to give up who we are\nSo, let's raise the bar and our cups to the stars\n\nShe's up all night 'til the sun\nI'm up all night to get some\nShe's up all night for good fun\nI'm up all night to get lucky\n\nWe're up all night 'til the sun\nWe're up all night to get some\nWe're up all night for good fun\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nShe's up all night 'til the sun\nI'm up all night to get some\nShe's up all night for good fun\nI'm up all night to get lucky\n\nWe're up all night 'til the sun\nWe're up all night to get some\nWe're up all night for good fun\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nShe's up all night 'til the sun\nI'm up all night to get some\nShe's up all night for good fun\nI'm up all night to get lucky\n\nWe're up all night 'til the sun\nWe're up all night to get some\nWe're up all night for good fun\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get -\nWe're up all night to get -\nWe're up all night to get -\nWe're up all night to get -\n\nWe're up all night to get -\nWe're up all night to get -\nWe're up all night to get -\nWe're up all night to get -\n\nWe're up all night to get -\nWe're up all night to get -\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe've come too far (we're up all night to get lucky)\nTo give up (we're up all night to get lucky, we're up all night to get lucky)\nWho we are (we're up all night to get lucky)\nSo, let's (we're up all night to get lucky)\nRaise the bar (we're up all night to get lucky)\nAnd our cups (we're up all night to get lucky)\nTo the stars (we're up all night to get lucky)\n\nShe's up all night 'til the sun\nI'm up all night to get some\nShe's up all night for good fun\nI'm up all night to get lucky\n\nWe're up all night 'til the sun\nWe're up all night to get some\nWe're up all night for good fun\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\n\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky\nWe're up all night to get lucky",
+    "links": {
+      "spotify": "https://open.spotify.com/track/69kOkLUCkxIZYexIgSG8rq",
+      "appleMusic": "https://music.apple.com/us/song/get-lucky/617154366",
+      "deezer": "https://www.deezer.com/track/67238735"
+    }
+  },
+  {
     "id": "8f4348cb94a0",
     "difficulty": "Medium",
     "title": "Girls Just Want to Have Fun",
@@ -558,6 +702,24 @@
     }
   },
   {
+    "id": "0204f5547e1a",
+    "difficulty": "Medium",
+    "title": "Hot Stuff",
+    "artist": "Donna Summer",
+    "artistType": "Female singer",
+    "countries": "United States",
+    "genre": "Disco / Disco rock",
+    "emoji": "🔥",
+    "year": 1979,
+    "album": "Bad Girls",
+    "lyrics": "Sittin' here eatin' my heart out waitin'\nWaitin' for some lover to call\nDialed about a thousand numbers lately\nAlmost rang the phone off the wall\n\nLookin' for some hot stuff, baby, this evenin'\nI need some hot stuff, baby, tonight\nI want some hot stuff, baby, this evenin'\nGotta have some hot stuff\nGotta have some love tonight\n\nI need hot stuff\nI want some hot stuff\nI need hot stuff\n\nLookin' for a lover who needs another\nDon't want another night on my own\nWanna share my love with a warm-blooded lover\nWanna bring a wild man back home\n\nGotta have some hot love, baby, this evenin'\nI need some hot stuff, baby, tonight\nI want some hot stuff, baby, this evenin'\nGotta have some lovin'\nGot to have love tonight\n\nI need hot stuff\nHot love\nLookin' for hot love\n\nHot, hot, hot, hot stuff\nHot, hot, hot\nHot, hot, hot, hot stuff\nHot, hot, hot\n\nHow's about some hot stuff, baby, this evenin'?\nI need some hot stuff, baby, tonight\nGimme little hot stuff, baby, this evenin'\nHot stuff, baby\nGonna need your love tonight\n\nI need hot love\nLookin' for hot stuff\nWanna have hot love\n\nSittin' here eatin' my heart out, no reason\nWon't spend another night on my own\nI dialed about a hundred numbers, baby\nI'm bound to find somebody home\n\nGonna have some hot stuff, baby, this evenin'\nI need some hot stuff, baby, tonight\nLookin for my hot stuff, baby, this evenin'\nNeed some lovin' baby\nGonna need your love tonight\n\nHot stuff, baby, this evening\nI need some hot stuff, baby, tonight, yeah, yeah\nI want some hot stuff, baby, this evenin'\nI want some hot stuff, baby, tonight, yeah, yeah, yeah, yeah\n\nHot stuff, baby\nI need your hot stuff, baby, tonight\nI want your hot stuff, baby, this evenin'\nHot stuff, baby\nGonna need your love tonight",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3ILZwar0PuBmmnvWCDY5DK",
+      "appleMusic": "https://music.apple.com/us/album/hot-stuff/6793735689?i=6793735690",
+      "deezer": "https://www.deezer.com/track/538706952"
+    }
+  },
+  {
     "id": "3abd2f8b15b0",
     "difficulty": "Easy",
     "title": "Hotel California",
@@ -627,6 +789,24 @@
       "spotify": "https://open.spotify.com/track/005lwxGU1tms6HGELIcUv9",
       "appleMusic": "https://music.apple.com/us/album/i-kissed-a-girl/1600133483?i=1600134083",
       "deezer": "https://www.deezer.com/track/3169173"
+    }
+  },
+  {
+    "id": "a74f79d1fb28",
+    "difficulty": "Medium",
+    "title": "I Want It That Way",
+    "artist": "Backstreet Boys",
+    "artistType": "Group",
+    "countries": "United States",
+    "genre": "Teen pop / Pop ballad",
+    "emoji": "💔",
+    "year": 1999,
+    "album": "Millennium",
+    "lyrics": "Yeah\n\nYou are my fire\nThe one desire\nBelieve when I say\nI want it that way\n\nBut we are two worlds apart\nCan't reach to your heart\nWhen you say\nThat I want it that way\n\nTell me why\nAin't nothin' but a heartache\nTell me why\nAin't nothin' but a mistake\nTell me why\nI never wanna hear you say\nI want it that way\n\nAm I your fire?\nYour one desire\nYes, I know it's too late\nBut I want it that way\n\nTell me why\nAin't nothin' but a heartache\nTell me why\nAin't nothin' but a mistake\nTell me why\nI never wanna hear you say\nI want it that way\n\nNow I can see that we've fallen apart\nFrom the way that it used to be, yeah\nNo matter the distance, I want you to know\nThat deep down inside of me\n\nYou are my fire\nThe one desire\nYou are (You are, you are, you are)\nDon't wanna hear you say\n\nAin't nothin' but a heartache (Hey, hey-hey, yeah-ye-ye-yeah)\nAin't nothin' but a mistake (Don't wanna hear you say)\nI never wanna hear you say (Oh, yeah)\nI want it that way\n\nTell me why\nAin't nothin' but a heartache\nTell me why\nAin't nothin' but a mistake\nTell me why\nI never wanna hear you say (Don't wanna hear you say)\nI want it that way\nTell me why\nAin't nothin' but a heartache\nAin't nothin' but a mistake\nTell me why\nI never wanna hear you say (Never wanna hear you say, yeah)\nI want it that way\n\n'Cause I want it that way",
+    "links": {
+      "spotify": "https://open.spotify.com/track/47BBI51FKFwOMlIiX6m8ya",
+      "appleMusic": "https://music.apple.com/us/album/i-want-it-that-way/283567119?i=283567164",
+      "deezer": "https://www.deezer.com/track/13141170"
     }
   },
   {
@@ -756,6 +936,24 @@
     }
   },
   {
+    "id": "4f0590d05d8f",
+    "difficulty": "Easy",
+    "title": "Last Christmas",
+    "artist": "Wham!",
+    "artistType": "Duo",
+    "countries": "United Kingdom",
+    "genre": "Christmas pop / Synth-pop",
+    "emoji": "🎁",
+    "year": 1984,
+    "album": "Last Christmas / Everything She Wants",
+    "lyrics": "Ah-ah-ah\nOoh-woah\nAh-ah\n\nLast Christmas, I gave you my heart\nBut the very next day, you gave it away\nThis year, to save me from tears\nI'll give it to someone special\nLast Christmas, I gave you my heart\nBut the very next day, you gave it away (You gave it away)\nThis year, to save me from tears\nI'll give it to someone special (Special)\n\nMm-mm, mm-mm\nMm-mm, mm\n\nOnce bitten and twice shy\nI keep my distance, but you still catch my eye\nTell me, baby, do you recognise me?\nWell, it's been a year, it doesn't surprise me\n(Happy Christmas) I wrapped it up and sent it\nWith a note saying, \"I love you\", I meant it\nNow I know what a fool I've been\nBut if you kissed me now, I know you'd fool me again\n\nLast Christmas, I gave you my heart\nBut the very next day, you gave it away (You gave it away)\nThis year, to save me from tears\nI'll give it to someone special (Special)\nLast Christmas, I gave you my heart\nBut the very next day, you gave it away\nThis year, to save me from tears\nI'll give it to someone special (Special)\n\nOh\nOh, my baby\nOoh-ooh\n\nA crowded room, friends with tired eyes\nI'm hiding from you and your soul of ice\nMy God, I thought you were someone to rely on\nMe? I guess I was a shoulder to cry on\nA face on a lover with a fire in his heart\nA man undercover, but you tore him apart (Tore me apart)\nOoh-ooh\nNow I've found a real love, you'll never fool me again\n\nLast Christmas, I gave you my heart\nBut the very next day, you gave it away (You gave it away)\nThis year, to save me from tears\nI'll give it to someone special (Special)\nLast Christmas, I gave you my heart (Gave you my heart)\nBut the very next day, you gave it away (You gave me away, oh)\nThis year, to save me from tears\nI'll give it to someone special (Special)\n\nFace on a lover with a fire in his heart (I gave you my heart, oh)\nA man undercover, but you tore him apart\nMaybe next year\nI'll give it to someone, I'll give it to someone special\n\nSpecial\nSomeone\nSomeone",
+    "links": {
+      "spotify": "https://open.spotify.com/track/2FRnf9qhLbvw8fu4IBXx78",
+      "appleMusic": "https://music.apple.com/us/album/last-christmas/1716699857?i=1716699881",
+      "deezer": "https://www.deezer.com/track/1036586"
+    }
+  },
+  {
     "id": "1498b86d011a",
     "difficulty": "Easy",
     "title": "Let It Be",
@@ -789,6 +987,24 @@
       "spotify": "https://open.spotify.com/track/124Y9LPRCAz3q2OP0iCvcJ",
       "appleMusic": "https://music.apple.com/us/album/london-calling/333332906?i=333334302",
       "deezer": "https://www.deezer.com/track/69924599"
+    }
+  },
+  {
+    "id": "9186d10ad827",
+    "difficulty": "Easy",
+    "title": "Mr. Blue Sky",
+    "artist": "Electric Light Orchestra",
+    "artistType": "Band",
+    "countries": "United Kingdom",
+    "genre": "Symphonic pop / Pop rock / Art pop",
+    "emoji": "🌤️",
+    "year": 1977,
+    "album": "Out of the Blue",
+    "lyrics": "Sun is shinin' in the sky\nThere ain't a cloud in sight\nIt's stopped rainin', everybody's in the play\nAnd don't you know\nIt's a beautiful new day? Hey\n\nRunnin' down the avenue\nSee how the sun shines brightly in the city\nOn the streets where once was pity\nMr. Blue Sky is living here today, hey\n\nMr. Blue Sky, please tell us why\nYou had to hide away for so long (so long)\nWhere did we go wrong?\n\nMr. Blue Sky, please tell us why\nYou had to hide away for so long (so long)\nWhere did we go wrong?\n\nHey you with the pretty face\nWelcome to the human race\nA celebration, Mr. Blue Sky's up there waitin'\nAnd today is the day we've waited for\n\nOh, Mr. Blue Sky, please tell us why\nYou had to hide away for so long (so long)\nWhere did we go wrong?\n\nHey there, Mr. Blue\nWe're so pleased to be with you\nLook around, see what you do\nEverybody smiles at you\n\nHey there, Mr. Blue\nWe're so pleased to be with you\nLook around, see what you do\nEverybody smiles at you\n\nMr. Blue, you did it right\nBut soon comes Mr. Night creepin' over\nNow his hand is on your shoulder\nNever mind, I'll remember you this\nI'll remember you this way\n\nMr. Blue Sky, please tell us why\nYou had to hide away for so long (so long)\nWhere did we go wrong?\n\nHey there, Mr. Blue (sky)\nWe're so pleased to be with you (sky)\nLook around see what you do (blue)\nEverybody smiles at you",
+    "links": {
+      "spotify": "https://open.spotify.com/track/2RlgNHKcydI9sayD2Df2xp",
+      "appleMusic": "https://music.apple.com/us/album/mr-blue-sky/1030796634?i=1030801346",
+      "deezer": "https://www.deezer.com/track/112662184"
     }
   },
   {
@@ -828,6 +1044,24 @@
     }
   },
   {
+    "id": "d57ad4fda894",
+    "difficulty": "Medium",
+    "title": "Night Fever",
+    "artist": "Bee Gees",
+    "artistType": "Group",
+    "countries": "United Kingdom, Australia",
+    "genre": "Disco / Pop",
+    "emoji": "🪩",
+    "year": 1977,
+    "album": "Saturday Night Fever",
+    "lyrics": "Listen to the ground\nThere is movement all around\nThere is something goin' down\nAnd I can feel it\n\nOn the waves of the air\nThere is dancin' out there\nIf it's somethin' we can share\nWe can steal it\n\nAnd that sweet city woman, she moves through the light\nControlling my mind and my soul\nWhen you reach out for me, yeah, and the feelin' is right\n\nGimme that night fever, night fever\nWe know how to do it\nGimme that night fever, night fever\nWe know how to show it\n\nHere I am\nPrayin' for this moment to last\nLivin' on the music so fine\nBorne on the wind, makin' it mine\n\nNight fever, night fever\nWe know how to do it\nGimme that night fever, night fever\nWe know how to show it\n\nIn the heat of our love, don't need no help for us to make it\nGimme just enough to take us to the mornin'\nI got fire in my mind, I get higher in my walkin'\nAnd I'm glowin' in the dark, give you warnin'\n\nAnd that sweet city woman, she moves through the light\nControlling my mind and my soul\nWhen you reach out for me, yeah, and the feelin' is right\n\nThat night fever, night fever\nWe know how to do it (feel like forever, baby, don't you lose it)\nGimme that night fever, night fever\nWe know how to show it\n\nHere I am\nPrayin' for this moment to last\nLivin' on the music so fine\nBorne on the wind, makin' it mine!\n\nNight fever, night fever\nWe know how to do it (feel like forever, baby, don't you lose it)\nGimme that night fever, night fever\nWe know how to show it (I'll leave you never, baby, don't you know it?)\nGimme that night fever, night fever\nWe know how to do it (feel like forever, baby, don't you lose it)\n\nGimme that night fever, night fever\nWe know how to show it (I'll leave you never, baby, don't you know it?)\nGimme that night fever, night fever\nWe know how to do it (feel like forever)",
+    "links": {
+      "spotify": "https://open.spotify.com/track/5KgbyD2lQQlIupAaPjgiXg",
+      "appleMusic": "https://music.apple.com/us/album/night-fever-from-saturday-night-fever-soundtrack/1540382983?i=1540383295",
+      "deezer": "https://www.deezer.com/track/139138751"
+    }
+  },
+  {
     "id": "6168232703f1",
     "difficulty": "Medium",
     "title": "Nightcall",
@@ -843,6 +1077,42 @@
       "spotify": "https://open.spotify.com/track/0U0ldCRmgCqhVvD6ksG63j",
       "appleMusic": "https://music.apple.com/us/album/nightcall/1734312907?i=1734312910",
       "deezer": "https://www.deezer.com/track/62496771"
+    }
+  },
+  {
+    "id": "74e4bb7076aa",
+    "difficulty": "Hard",
+    "title": "One Step Beyond",
+    "artist": "Madness",
+    "artistType": "Band",
+    "countries": "United Kingdom",
+    "genre": "2 Tone / Ska",
+    "emoji": "👞",
+    "year": 1979,
+    "album": "One Step Beyond...",
+    "lyrics": "Hey you, don't watch that, watch this\nThis is the heavy, heavy monster sound\nThe nuttiest sound around\nSo if you've come in off the street\nAnd you're beginning to feel the heat\nWell, listen, buster\nYou better start to move your feet\nTo the rockinest, rock-steady beat\nOf Madness\nOne step beyond\n\nOne step beyond\n\nOne step beyond\n\nOne step beyond\n\nOne step beyond",
+    "links": {
+      "spotify": "https://open.spotify.com/track/1G6eFFDRaLr9EbThnhzMBD",
+      "appleMusic": "https://music.apple.com/us/album/one-step-beyond/514856271?i=514856272",
+      "deezer": "https://www.deezer.com/track/14636946"
+    }
+  },
+  {
+    "id": "2a0df109716e",
+    "difficulty": "Medium",
+    "title": "One Way or Another",
+    "artist": "Blondie",
+    "artistType": "Band",
+    "countries": "United States",
+    "genre": "New wave / Power pop / Punk rock",
+    "emoji": "👀",
+    "year": 1978,
+    "album": "Parallel Lines",
+    "lyrics": "One way or another, I'm gonna find ya\nI'm gonna get ya, get ya, get ya, get ya\nOne way or another, I'm gonna win ya\nI'm gonna get ya, get ya, get ya, get ya\n\nOne way or another, I'm gonna see ya\nI'm gonna meet ya, meet ya, meet ya, meet ya\nOne day, maybe next week, I'm gonna meet ya\nI'm gonna meet ya, I'll meet ya\n\nI will drive past your house\nAnd if the lights are all down\nI'll see who's around\n\nOne way or another, I'm gonna find ya\nI'm gonna get ya, get ya, get ya, get ya\nOne way or another, I'm gonna win ya\nI'll get ya, I'll get ya\n\nOne way or another, I'm gonna see ya\nI'm gonna meet ya, meet ya, meet ya, meet ya\nOne day, maybe next week, I'm gonna meet ya\nI'll meet ya\n\nAnd if the lights are all out\nI'll follow your bus downtown\nSee who's hangin' out\n\nOne way or another, I'm gonna lose ya\nI'm gonna give you the slip\nA slip of the hip or another, I'm gonna lose ya\nI'm gonna trick ya, I'll trick ya\n\nOne way or another, I'm gonna lose ya\nI'm gonna trick ya, trick ya, trick ya, trick ya\nOne way or another, I'm gonna lose ya\nI'm gonna give you the slip\n\nI'll walk down the mall, stand over by the wall\nWhere I can see it all, find out who you call\nLead you to the supermarket checkout\nSome specials and rat food get lost in the crowd\n\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\n\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\nOne way or another, I'm gonna get ya\nI'll get ya, I'll get ya, get ya, get ya, get ya (where I can see it all, find out who you call)\n\nOne way or another",
+    "links": {
+      "spotify": "https://open.spotify.com/track/59CLe8stbcx4XYBWdsfbwK",
+      "appleMusic": "https://music.apple.com/us/album/one-way-or-another/1890525751?i=1890526157",
+      "deezer": "https://www.deezer.com/track/3151391"
     }
   },
   {
@@ -918,6 +1188,24 @@
     }
   },
   {
+    "id": "fddcafce41bd",
+    "difficulty": "Hard",
+    "title": "Psycho Killer",
+    "artist": "Talking Heads",
+    "artistType": "Band",
+    "countries": "United States",
+    "genre": "New wave / Art punk",
+    "emoji": "😵‍💫",
+    "year": 1977,
+    "album": "Talking Heads: 77",
+    "lyrics": "I can't seem to face up to the facts\nI'm tense and nervous and I can't relax\nI can't sleep 'cause my bed's on fire\nDon't touch me, I'm a real live wire\n\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh-oh-oh\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh, oh, oh, oh\nAy-ya-ya-ya-ya-ya, ooh\n\nYou start a conversation, you can't even finish it\nYou're talking a lot, but you're not saying anything\nWhen I have nothing to say, my lips are sealed\nSay something once, why say it again?\n\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh-oh-oh\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh, oh, oh, oh\nAy-ya-ya-ya-ya-ya\n\nCe que j'ai fait, ce soir-là\nCe qu'elle a dit, ce soir-là\nRéalisant mon espoir\nJe me lance vers la gloire, okay\nYeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah, yeah\nWe are vain and we are blind\nI hate people when they're not polite\n\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh-oh-oh\nPsycho Killer\nQu'est-ce que c'est?\nFa-fa-fa-fa, fa-fa-fa-fa-fa-fa, better\nRun, run, run, run, run, run, run away, oh, oh, oh, oh\nAi-ya-ya-ya-ya-ya, ooh",
+    "links": {
+      "spotify": "https://open.spotify.com/track/2T42dHq61RCZKioz0Cn0vR",
+      "appleMusic": "https://music.apple.com/us/album/psycho-killer-2024-remaster/1765808245?i=1765808258",
+      "deezer": "https://www.deezer.com/track/1806332337"
+    }
+  },
+  {
     "id": "a30e6964bd19",
     "difficulty": "Medium",
     "title": "Pumped Up Kicks",
@@ -951,6 +1239,42 @@
       "spotify": "https://open.spotify.com/track/7sZDbHZiuHEzS00vzCuhqS",
       "appleMusic": "https://music.apple.com/us/album/rappers-delight/52310940?i=52310973",
       "deezer": "https://www.deezer.com/track/3927757"
+    }
+  },
+  {
+    "id": "42ba8028a71f",
+    "difficulty": "Medium",
+    "title": "Riders on the Storm",
+    "artist": "The Doors",
+    "artistType": "Band",
+    "countries": "United States",
+    "genre": "Psychedelic rock / Jazz rock",
+    "emoji": "⛈️",
+    "year": 1971,
+    "album": "L.A. Woman",
+    "lyrics": "Riders on the storm\nRiders on the storm\nInto this house we're born\nInto this world we're thrown\nLike a dog without a bone, an actor out on loan\nRiders on the storm\n\nThere's a killer on the road\nHis brain is squirmin' like a toad\nTake a long holiday\nLet your children play\nIf you give this man a ride, sweet memory will die\nKiller on the road, yeah\n\nGirl, you gotta love your man\nGirl, you gotta love your man\nTake him by the hand\nMake him understand\nThe world on you depends, our life will never end\nGotta love your man, yeah\n\nRiders on the storm\nRiders on the storm\nInto this house we're born\nInto this world we're thrown\nLike a dog without a bone, an actor out on loan\nRiders on the storm\n\nRiders on the storm\nRiders on the storm\nRiders on the storm\nRiders on the storm",
+    "links": {
+      "spotify": "https://open.spotify.com/track/14XWXWv5FoCbFzLksawpEe",
+      "appleMusic": "https://music.apple.com/us/album/riders-on-the-storm/1570502964?i=1570504524",
+      "deezer": "https://www.deezer.com/track/65445466"
+    }
+  },
+  {
+    "id": "92cdac48d34b",
+    "difficulty": "Hard",
+    "title": "Ring of Fire",
+    "artist": "Johnny Cash",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Country / Country pop / Mariachi influences",
+    "emoji": "🔥",
+    "year": 1963,
+    "album": "Ring of Fire: The Best of Johnny Cash",
+    "lyrics": "Love is a burning thing\nAnd it makes a fiery ring\nBound by wild desire\nI fell into a ring of fire\n\nI fell into a burning ring of fire\nI went down, down, down and the flames went higher\nAnd it burns, burns, burns, the ring of fire, the ring of fire\n\nI fell into a burning ring of fire\nI went down, down, down and the flames went higher\nAnd it burns, burns, burns, the ring of fire, the ring of fire\n\nThe taste of love is sweet\nWhen hearts like ours meet\nI fell for you like a child\nOh, but the fire went wild\n\nI fell into a burning ring of fire\nI went down, down, down and the flames went higher\nAnd it burns, burns, burns, the ring of fire, the ring of fire\nI fell into a burning ring of fire\nI went down, down, down and the flames went higher\nAnd it burns, burns, burns, the ring of fire, the ring of fire\n\nAnd it burns, burns, burns, the ring of fire, the ring of fire\nThe ring of fire, the ring of fire, the ring of fire",
+    "links": {
+      "spotify": "https://open.spotify.com/track/5rDkA2TFOImbiVenmnE9r4",
+      "appleMusic": "https://music.apple.com/us/album/ring-of-fire/1512003844?i=1512003845",
+      "deezer": "https://www.deezer.com/track/856630"
     }
   },
   {
@@ -1332,6 +1656,24 @@
     }
   },
   {
+    "id": "160ed46fd8f5",
+    "difficulty": "Hard",
+    "title": "Virtual Insanity",
+    "artist": "Jamiroquai",
+    "artistType": "Band",
+    "countries": "United Kingdom",
+    "genre": "Acid jazz / Funk / Soul",
+    "emoji": "🛋️",
+    "year": 1996,
+    "album": "Travelling Without Moving",
+    "lyrics": "Ooh, hey-hey, aw\nWorld we're livin' in\nLet me tell ya\n\nAnd it's a wonder men can eat at all\nWhen things are big that should be small\nWho can tell what magic spells we'll be doin' for us?\nAnd I'm givin' all my love to this world\nOnly to be told, I can't see, I can't breathe\nNo more will we be\n\nAnd nothing's gonna change the way we live\n'Cause we can always take, but never give\nAnd now that things are changing for the worse, see\nWhoa, it's a crazy world we're livin' in\nAnd I just can't see that half of us immersed in sin\nIs all we have to give these\n\nFutures made of virtual insanity, now\nAlways seem to be governed by this love we have\nFor useless twisting of our new technology\nOh, now there is no sound for we all live underground\n\nAnd I'm thinkin' what a mess we're in\nHard to know where to begin\nIf I could slip the sickly ties that earthly man has made\nAnd now every mother can choose the colour\nOf her child, that's not nature's way\n\nWell, that's what they said yesterday\nThere's nothin' left to do but pray\nI think it's time I found a new religion\nWhoa, it's so insane to synthesize another strain\nThere's something in these futures that we have to be told\n\nFutures made of virtual insanity, now\nAlways seem to be governed by this love we have\nFor useless twisting of our new technology\nOh, now there is no sound, for we all live underground, whoa\n\nNow there is no sound, if we all live underground\nAnd now it's virtual insanity, forget your virtual reality\nOh, there's nothin' so bad as a man-made man\nOh, yeah, I know, yeah\n\nFutures made of virtual insanity, now\nAlways seem to be governed by this love we have\nFor useless twisting of our new technology\nOh, now there is no sound, for we all live underground, oh\n\nnow, this life that we live in\n(Virtual insanity) it's all goin' wrong\nOut of the window (livin' in), you know\n(Virtual insanity) that there is nothing worse than\n(Livin' in) a man-made man\n(Virtual insanity) there is nothing worse than\n(Livin' in) a foolish man (virtual insanity), hey!\n\nVirtual insanity is what we're livin' in, yeah, yeah\nWell, it's alright",
+    "links": {
+      "spotify": "https://open.spotify.com/track/2Bxt2qamL6iu0XN0Td484J",
+      "appleMusic": "https://music.apple.com/us/album/virtual-insanity-remastered-2013/1447372076?i=1447372652",
+      "deezer": "https://www.deezer.com/track/747399472"
+    }
+  },
+  {
     "id": "2318892bc773",
     "difficulty": "Hard",
     "title": "Waka Waka (This Time for Africa)",
@@ -1401,6 +1743,24 @@
       "spotify": "https://open.spotify.com/track/1qPbGZqppFwLwcBC1JQ6Vr",
       "appleMusic": "https://music.apple.com/us/album/wonderwall/1517449896?i=1517449902",
       "deezer": "https://www.deezer.com/track/985745702"
+    }
+  },
+  {
+    "id": "d0f044cebff9",
+    "difficulty": "Medium",
+    "title": "World, Hold On (Children of the Sky)",
+    "artist": "Bob Sinclar feat. Steve Edwards",
+    "artistType": "DJ",
+    "countries": "France, United Kingdom",
+    "genre": "House / Vocal house / Dance-pop",
+    "emoji": "🌍",
+    "year": 2006,
+    "album": "Western Dream",
+    "lyrics": "This is a song going out to all the world\nThis is a rebel song, yeah\nAlright\nThis is \"World Hold On, \" yeah\nReal vibration now\nCome on now\nAll right now\nOh\n\nOpen up your heart, what do you feel?\nOpen up your heart, what do you feel is real? Yeah\nBig Bang may be a million years away\nBut I can't think of a better time to say\n\nWorld, hold on\nInstead of messing with our future, open up inside\nWorld, hold on\nOne day you will have to answer to the children of the sky\nWorld, hold on\nInstead of messing with our future, tell me no more lies\nWorld, hold on\nOne day you will have to answer to the children of the sky\n(To the children of the sky)\nYeah\nChildren of the sky\nAll right\n\nLook inside, you'll find a deeper love\nHey\nIt's the kind that only comes from high\nHigh above\nIf you ever meet your inner child\nDon't cry, no\nTell them everything is gonna be\nIs gonna be alright, alright, alright\n\nWorld, hold on\nInstead of messing with our future, open up inside\nWorld, hold on\nOne day you will have to answer to the children of the sky\nWorld, hold on\nCome on\nEveryone in the universe\nWorld, hold on\nOne day you will have to answer to the children of the sky\n(To the children of the sky)\nChildren of the sky, alright\nLove, don't take no for an answer, no, no\n\nAlright\nRight here\nSpread love\nEverybody join together now\nWith one voice, one heart, love and unity\nHey, everybody say\n\nWorld, hold on\nInstead of messing with our future, open up inside\nWorld, hold on\nOne day you will have to answer to the children of the sky\nWorld, hold on\nCome on\nEveryone in the universe\nHold on\nYeah, yeah\nHold on, yeah\n(Children of the sky)\nOh\nThis is a rebel song\nFrom Kingston Town, yeah\nBob Sinclar, Steve Edwards, yeah\nSly & Robbie, yeah\nAnd all di Bad Yard Crew\nAnd di Bad Yard too, hey\nA Trench Town, yo\nEverybody say, \"World, hold on\"\nRebel song, yeah\nLion, yeah, oh\nFrom Kingston to the world, yeah\nSpread love, yeah\nYeah-yeah, woah, woah, woah, yeah\nAll ah\nEverybody now say",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3HGwI9qwq5XqBDeZBV3zti",
+      "appleMusic": "https://music.apple.com/us/album/world-hold-on-feat-steve-edwards-single/1735757168",
+      "deezer": "https://www.deezer.com/track/2633773772"
     }
   },
   {

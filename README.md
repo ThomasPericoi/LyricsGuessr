@@ -154,6 +154,9 @@ variations rather than broad synonyms.
 ## Daily challenges
 
 [`data/daily.json`](data/daily.json) contains the rotation and optional overrides.
+In the admin's **Daily challenge** section, choose a date and track to schedule
+an override, or use **Shuffle rotation** to reorder the songs with lyrics.
+Export `daily.json` and replace `data/daily.json` to apply the changes.
 
 ```json
 {

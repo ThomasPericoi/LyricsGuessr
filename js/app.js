@@ -5,6 +5,7 @@ import {
   submit,
   dailySong,
   dateInZone,
+  nextDailyTime,
 } from "./game.js";
 import {
   DEFAULT_DIFFICULTY,
@@ -64,6 +65,13 @@ async function start() {
   const date = params.get("daily") || today;
   if (!randomMode && !validDate(date)) {
     throw new Error("Invalid challenge date.");
+  }
+  if (!randomMode && date > today) {
+    byId("feedback").textContent = "This daily challenge isn’t available yet.";
+    byId("load-error").hidden = false;
+    byId("retry").hidden = true;
+    byId("lyrics").textContent = "Come back on the day of the challenge.";
+    return;
   }
   const id = randomMode ? params.get("song") : dailySong(daily, date);
   const song = songs.find((item) => item.id === id);
@@ -154,6 +162,28 @@ async function start() {
   byId("random").onclick = openRandomSong;
   byId("next-random").onclick = openRandomSong;
   byId("next-random").hidden = songs.length < 2;
+
+  let nextDaily;
+  let countdownTimer;
+  function updateDailyCountdown() {
+    clearTimeout(countdownTimer);
+    const minute = 60 * 1000;
+    const remaining = nextDaily - Date.now();
+    const time = byId("daily-countdown-time");
+    if (remaining <= 0) {
+      byId("daily-countdown-label").textContent = "A new daily is ready.";
+      time.hidden = true;
+      byId("daily-countdown-link").hidden = false;
+      document.removeEventListener("visibilitychange", updateDailyCountdown);
+      return;
+    }
+    const total = Math.ceil(remaining / minute);
+    const hours = Math.floor(total / 60);
+    const minutes = total % 60;
+    time.dateTime = `PT${hours}H${minutes}M`;
+    time.textContent = `${hours} h ${minutes} min`;
+    countdownTimer = setTimeout(updateDailyCountdown, remaining % minute || minute);
+  }
 
   /*____________________________________ PUZZLE RENDERING ____________________________________*/
 
@@ -310,11 +340,16 @@ async function start() {
       byId("history").replaceChildren(history);
     }
     if (ended) {
+      if (nextDaily === undefined) {
+        nextDaily = nextDailyTime(daily.timezone);
+        document.addEventListener("visibilitychange", updateDailyCountdown);
+        updateDailyCountdown();
+      }
       byId("victory-heading").textContent = gaveUp
         ? "The song is revealed."
         : "You found the song.";
       byId("result").textContent =
-        `${song.title} — ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+        `${song.title} - ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
       byId("platforms").replaceChildren();
       for (const name of PLATFORMS) {
         const target = song.links?.[name]?.trim();
@@ -415,7 +450,7 @@ async function start() {
     randomMode ? { song: song.id } : { daily: date },
   );
   const shareSummary = () =>
-    `LyricsGuessr — ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved — gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+    `LyricsGuessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
   const sharePanel = document.createElement("div");
   sharePanel.className = "share-panel";

@@ -27,7 +27,8 @@
     "being",
     "m",
     "s",
-    "re"
+    "re",
+    "bein"
   ],
   [
     "have",
@@ -284,7 +285,9 @@
   [
     "joking",
     "jokin",
-    "joke"
+    "joke",
+    "jokes",
+    "joked"
   ],
   [
     "lazing",
@@ -342,7 +345,9 @@
   [
     "popping",
     "poppin",
-    "pop"
+    "pop",
+    "pops",
+    "popped"
   ],
   [
     "pumping",
@@ -695,7 +700,8 @@
     "need",
     "needs",
     "needed",
-    "needing"
+    "needing",
+    "needin"
   ],
   [
     "look",
@@ -715,13 +721,15 @@
     "stop",
     "stops",
     "stopped",
-    "stopping"
+    "stopping",
+    "stoppin"
   ],
   [
     "start",
     "starts",
     "started",
-    "starting"
+    "starting",
+    "startin"
   ],
   [
     "play",
@@ -1231,7 +1239,10 @@
   ],
   [
     "place",
-    "places"
+    "places",
+    "placed",
+    "placing",
+    "placin"
   ],
   [
     "hour",
@@ -2189,7 +2200,10 @@
   ],
   [
     "plan",
-    "plans"
+    "plans",
+    "planned",
+    "planning",
+    "plannin"
   ],
   [
     "player",
@@ -2241,5 +2255,378 @@
   [
     "masterpiece",
     "masterpieces"
+  ],
+  [
+    "appeal",
+    "appeals",
+    "appealed",
+    "appealing",
+    "appealin"
+  ],
+  [
+    "beg",
+    "begs",
+    "begged",
+    "begging",
+    "beggin"
+  ],
+  [
+    "blind",
+    "blinds",
+    "blinded",
+    "blinding",
+    "blindin"
+  ],
+  [
+    "carry",
+    "carries",
+    "carried",
+    "carrying",
+    "carryin"
+  ],
+  [
+    "control",
+    "controls",
+    "controlled",
+    "controlling",
+    "controllin"
+  ],
+  [
+    "cross",
+    "crosses",
+    "crossed",
+    "crossing",
+    "crossin"
+  ],
+  [
+    "crash",
+    "crashes",
+    "crashed",
+    "crashing",
+    "crashin"
+  ],
+  [
+    "dress",
+    "dresses",
+    "dressed",
+    "dressing",
+    "dressin"
+  ],
+  [
+    "end",
+    "ends",
+    "ended",
+    "ending",
+    "endin"
+  ],
+  [
+    "escape",
+    "escapes",
+    "escaped",
+    "escaping",
+    "escapin"
+  ],
+  [
+    "finish",
+    "finishes",
+    "finished",
+    "finishing",
+    "finishin"
+  ],
+  [
+    "force",
+    "forces",
+    "forced",
+    "forcing",
+    "forcin"
+  ],
+  [
+    "free",
+    "frees",
+    "freed",
+    "freeing",
+    "freein"
+  ],
+  [
+    "glow",
+    "glows",
+    "glowed",
+    "glowing",
+    "glowin"
+  ],
+  [
+    "grin",
+    "grins",
+    "grinned",
+    "grinning",
+    "grinnin"
+  ],
+  [
+    "kill",
+    "kills",
+    "killed",
+    "killing",
+    "killin"
+  ],
+  [
+    "march",
+    "marches",
+    "marched",
+    "marching",
+    "marchin"
+  ],
+  [
+    "mark",
+    "marks",
+    "marked",
+    "marking",
+    "markin"
+  ],
+  [
+    "mess",
+    "messes",
+    "messed",
+    "messing",
+    "messin"
+  ],
+  [
+    "park",
+    "parks",
+    "parked",
+    "parking",
+    "parkin"
+  ],
+  [
+    "pass",
+    "passes",
+    "passed",
+    "passing",
+    "passin"
+  ],
+  [
+    "pick",
+    "picks",
+    "picked",
+    "picking",
+    "pickin"
+  ],
+  [
+    "plead",
+    "pleads",
+    "pleaded",
+    "pleading",
+    "pleadin"
+  ],
+  [
+    "pour",
+    "pours",
+    "poured",
+    "pouring",
+    "pourin"
+  ],
+  [
+    "pray",
+    "prays",
+    "prayed",
+    "praying",
+    "prayin"
+  ],
+  [
+    "rain",
+    "rains",
+    "rained",
+    "raining",
+    "rainin"
+  ],
+  [
+    "reach",
+    "reaches",
+    "reached",
+    "reaching",
+    "reachin"
+  ],
+  [
+    "remember",
+    "remembers",
+    "remembered",
+    "remembering",
+    "rememberin"
+  ],
+  [
+    "rule",
+    "rules",
+    "ruled",
+    "ruling",
+    "rulin"
+  ],
+  [
+    "shine",
+    "shines",
+    "shone",
+    "shined",
+    "shining",
+    "shinin"
+  ],
+  [
+    "skip",
+    "skips",
+    "skipped",
+    "skipping",
+    "skippin"
+  ],
+  [
+    "swing",
+    "swings",
+    "swung",
+    "swinging",
+    "swingin"
+  ],
+  [
+    "taste",
+    "tastes",
+    "tasted",
+    "tasting",
+    "tastin"
+  ],
+  [
+    "tick",
+    "ticks",
+    "ticked",
+    "ticking",
+    "tickin"
+  ],
+  [
+    "travel",
+    "travels",
+    "traveled",
+    "travelled",
+    "traveling",
+    "travelling",
+    "travelin",
+    "travellin"
+  ],
+  [
+    "tumble",
+    "tumbles",
+    "tumbled",
+    "tumbling",
+    "tumblin"
+  ],
+  [
+    "twist",
+    "twists",
+    "twisted",
+    "twisting",
+    "twistin"
+  ],
+  [
+    "warn",
+    "warns",
+    "warned",
+    "warning",
+    "warnin"
+  ],
+  [
+    "wave",
+    "waves",
+    "waved",
+    "waving",
+    "wavin"
+  ],
+  [
+    "whisper",
+    "whispers",
+    "whispered",
+    "whispering",
+    "whisperin"
+  ],
+  [
+    "answer",
+    "answers",
+    "answered",
+    "answering",
+    "answerin"
+  ],
+  [
+    "undress",
+    "undresses",
+    "undressed",
+    "undressing",
+    "undressin"
+  ],
+  [
+    "thrill",
+    "thrills",
+    "thrilled",
+    "thrilling",
+    "thrillin"
+  ],
+  [
+    "belief",
+    "beliefs"
+  ],
+  [
+    "corner",
+    "corners"
+  ],
+  [
+    "forest",
+    "forests"
+  ],
+  [
+    "future",
+    "futures"
+  ],
+  [
+    "hip",
+    "hips"
+  ],
+  [
+    "jaw",
+    "jaws"
+  ],
+  [
+    "language",
+    "languages"
+  ],
+  [
+    "number",
+    "numbers"
+  ],
+  [
+    "present",
+    "presents"
+  ],
+  [
+    "shade",
+    "shades"
+  ],
+  [
+    "storm",
+    "storms"
+  ],
+  [
+    "trouble",
+    "troubles"
+  ],
+  [
+    "umbrella",
+    "umbrellas"
+  ],
+  [
+    "windmill",
+    "windmills"
+  ],
+  [
+    "dreadlock",
+    "dreadlocks"
+  ],
+  [
+    "toward",
+    "towards"
+  ],
+  [
+    "rider",
+    "riders"
   ]
 ]

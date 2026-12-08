@@ -31,37 +31,25 @@
     </div>
   </header>
   <main class="editor">
-    <div class="editor-heading">
-      <h1>Catalogue Editor</h1>
-      <p>Edit your tracks and export the updated catalogue.</p>
-    </div>
-    <section class="editor-panel" aria-labelledby="song-editor-title">
-      <h2 id="song-editor-title" tabindex="-1">Choose a song from the catalogue or add a new one.</h2>
-      <div class="editor-toolbar">
-        <button id="add" class="primary" disabled>Add song</button>
-        <a href="#catalogue-title">View catalogue</a>
+    <header class="editor-heading">
+      <h1>Administration</h1>
+      <nav class="editor-toolbar" aria-label="Administration">
+        <a href="#catalogue-title">Catalogue</a>
+        <a href="#daily-editor-title">Daily</a>
+      </nav>
+    </header>
+
+    <section class="editor-panel" aria-labelledby="catalogue-title">
+      <div class="editor-panel-header">
+        <div>
+          <h2 id="catalogue-title" tabindex="-1">Song catalogue</h2>
+          <p id="catalogue-count" class="editor-hint" role="status"></p>
+        </div>
+        <div class="editor-toolbar">
+          <button id="add" class="primary" type="button" disabled>Add song</button>
+          <button id="export" class="quiet" type="button" disabled>Export songs.json</button>
+        </div>
       </div>
-      <p id="missing-info" class="editor-hint" role="status"></p>
-      <div class="divider"></div>
-      <div class="fields" id="fields"></div>
-      <label for="lyrics-editor">Lyrics</label>
-      <p class="editor-hint" id="lyrics-help">
-        Keep line breaks and punctuation as they should appear in the game.
-      </p>
-      <textarea id="lyrics-editor" disabled aria-describedby="lyrics-help"
-        spellcheck="false"></textarea>
-      <div class="editor-actions">
-        <button id="export" class="primary" disabled>Export JSON</button>
-        <p id="status" role="status" aria-live="polite">Loading your catalogue…</p>
-      </div>
-    </section>
-    <p class="editor-note">
-      Export your changes, then upload <code>songs.json</code> to the site's
-      <code>data/</code> folder. This editor does not save to the server.
-    </p>
-    <section class="editor-panel catalogue-panel" aria-labelledby="catalogue-title">
-      <h2 id="catalogue-title" tabindex="-1">Song catalogue</h2>
-      <p id="catalogue-count" class="eyebrow" role="status"></p>
       <p class="editor-hint">* Missing information</p>
       <div class="catalogue-scroll" tabindex="0" role="region" aria-label="Song catalogue table">
         <table class="catalogue-table">
@@ -77,12 +65,83 @@
           <tbody id="catalogue-rows"></tbody>
         </table>
       </div>
+      <template id="catalogue-row-template">
+        <tr>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>
+            <div class="catalogue-actions">
+              <a target="_blank" rel="noopener noreferrer">Link</a>
+              <button type="button">Edit</button>
+            </div>
+          </td>
+        </tr>
+      </template>
+      <p class="editor-hint">Replace <code>data/songs.json</code> with the exported file to apply your changes.</p>
+      <p id="status" class="editor-hint" role="status">Loading your catalogue…</p>
+    </section>
+
+    <dialog id="song-editor" class="editor-dialog" aria-labelledby="song-editor-title">
+      <h2 id="song-editor-title" tabindex="-1">Edit song</h2>
+      <p id="missing-info" class="editor-hint" role="status"></p>
+      <div class="fields" id="fields"></div>
+      <label for="lyrics-editor">Lyrics</label>
+      <p class="editor-hint" id="lyrics-help">Keep the line breaks and punctuation you want in the game.</p>
+      <textarea id="lyrics-editor" aria-describedby="lyrics-help" spellcheck="false"></textarea>
+      <div class="editor-actions">
+        <form method="dialog">
+          <button class="primary" type="submit">Done</button>
+        </form>
+      </div>
+    </dialog>
+
+    <section class="editor-panel" aria-labelledby="daily-editor-title">
+      <div class="editor-panel-header">
+        <div>
+          <h2 id="daily-editor-title">Daily challenge</h2>
+          <p class="editor-hint" id="daily-timezone"></p>
+        </div>
+        <button id="daily-export" type="button" class="quiet" disabled>Export daily.json</button>
+      </div>
+      <form id="daily-form">
+        <fieldset id="daily-controls" disabled>
+          <legend>Schedule a date</legend>
+          <div class="fields">
+            <div>
+              <label for="daily-date">Date</label>
+              <input id="daily-date" type="date" required />
+            </div>
+            <div>
+              <label for="daily-track">Track</label>
+              <select id="daily-track" required>
+                <option value="">Select a track…</option>
+              </select>
+            </div>
+          </div>
+          <p id="daily-preview" class="editor-hint" role="status"></p>
+          <div class="editor-toolbar">
+            <button type="submit" class="primary">Schedule track</button>
+            <button id="daily-clear" type="button" class="quiet" disabled>Use rotation for this date</button>
+          </div>
+        </fieldset>
+      </form>
+      <div class="editor-actions">
+        <div>
+          <h3>Rotation</h3>
+          <p class="editor-hint">Shuffling can change past challenges. Scheduled tracks stay assigned to their dates.</p>
+        </div>
+        <button id="daily-refresh" type="button" class="quiet" disabled>Shuffle rotation</button>
+      </div>
+      <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply your changes.</p>
+      <p id="daily-status" class="editor-hint" role="status">Loading the daily challenge…</p>
     </section>
   </main>
   <footer>
-    <span>LyricsGuessr — A daily music guessing game.</span><a
+    <span>LyricsGuessr - A daily music guessing game.</span><a
       class="signature" href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
-      aria-label="Thomas was here — Visit thomaspericoi.com">
+      aria-label="Thomas was here - Visit thomaspericoi.com">
       <svg class="signature-logo" width="32" height="32" viewBox="0 0 1080 1080" aria-hidden="true"
         focusable="false" xmlns="http://www.w3.org/2000/svg">
         <defs>
