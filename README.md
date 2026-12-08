@@ -41,12 +41,18 @@ through guesses, including repeated occurrences.
 
 | Guesses | Hint |
 | --- | --- |
+| 10 | Exact title words highlighted in the lyrics (no equivalences) |
 | 20 | Genre |
-| 40 | Artist type and country of origin |
+| 30 | Artist type and country of origin |
+| 40 | Release year |
 | 50 | Emoji clue |
-| 60 | Release year |
+| 70 | Last non-empty line of lyrics |
 | 80 | Album |
-| 100 | First non-empty line of lyrics |
+| 90 | First non-empty line of lyrics |
+| 100 | Easier or complementary emoji clue |
+
+**Skip to next hint** raises the score to the next hint threshold. Skipped guesses
+are saved and included in shared scores, but do not add words to the guess history.
 
 **Give up** reveals the answer after confirmation. The game is saved as not
 solved, and shared results reflect that outcome.
@@ -82,6 +88,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
   "genre": "Pop",
   "difficulty": "Medium",
   "emoji": "🎭",
+  "emojiEasy": "👑",
   "year": 2026,
   "album": "Example Album",
   "lyrics": "",
@@ -101,6 +108,7 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `artistType` | Artist type shown as a hint (e.g. Female singer, Male singer, Band, Duo, DJ) |
 | `countries` | Artist’s country of origin; separate multiple countries with commas |
 | `emoji` | A suggestive emoji clue, revealed at 50 guesses |
+| `emojiEasy` | An easier or complementary emoji, revealed at 100 guesses |
 | `genre` | Musical genre shown as a hint |
 | `difficulty` | `Easy`, `Medium` or `Hard`, based on familiarity and how hard the title is to guess. Defaults to `Medium` when omitted. |
 | `year` | Album release year, stored as a number |

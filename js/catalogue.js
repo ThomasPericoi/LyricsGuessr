@@ -7,7 +7,7 @@ export const PLATFORMS = Object.keys(PLATFORM_LABELS);
 export const DIFFICULTIES = ["Easy", "Medium", "Hard"];
 export const DEFAULT_DIFFICULTY = "Medium";
 export const SONG_TEXT_FIELDS = [
-  "title", "artist", "artistType", "countries", "album", "genre", "emoji", "lyrics",
+  "title", "artist", "artistType", "countries", "album", "genre", "emoji", "emojiEasy", "lyrics",
 ];
 export const validSongId = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]+$/.test(id);
 export const validYear = (year) => Number.isInteger(year) && year >= 1 && year <= 9999;

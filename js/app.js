@@ -19,7 +19,7 @@ import {
 
 /*____________________________________ CONFIG ____________________________________*/
 
-const HINT_THRESHOLDS = { genre: 20, artistType: 40, emoji: 50, year: 60, album: 80, firstLine: 100 };
+const HINT_THRESHOLDS = { titleWords: 10, genre: 20, artistType: 30, year: 40, emoji: 50, lastLine: 70, album: 80, firstLine: 90, emojiEasy: 100 };
 const TIMING = { dailyCheck: 30000, highlight: 5000 };
 
 const byId = (id) => document.getElementById(id);
@@ -82,12 +82,23 @@ async function start() {
   const lyricLines = song.lyrics.split(/\r?\n/);
   const lyricWords = words(song.lyrics);
   const firstLineIndex = lyricLines.findIndex((line) => words(line).length > 0);
+  const lastLineOffset = [...lyricLines].reverse().findIndex((line) => words(line).length > 0);
+  const lastLineIndex = lastLineOffset < 0 ? -1 : lyricLines.length - 1 - lastLineOffset;
+  const lineHints = [
+    { key: "lastLine", id: "last-line", index: lastLineIndex, label: "Last" },
+    { key: "firstLine", id: "first-line", index: firstLineIndex, label: "First" },
+  ];
+  // Match literal title words, ignoring case only; equivalences do not apply.
+  const titleWords = new Set(words(song.title).map((word) => word.normalize("NFC").toLowerCase()));
 
   /*____________________________________ SAVED PROGRESS ____________________________________*/
 
   const key = `lyricsguessr:v2:${randomMode ? "random" : date}:${id}`;
   let entries = [];
   let gaveUp = false;
+  let skippedGuesses = 0;
+  const guessCount = () => entries.length + skippedGuesses;
+  const nextHint = () => Object.values(HINT_THRESHOLDS).find((threshold) => threshold > guessCount());
   let highlightBefore = null;
   let highlightTimer;
   try {
@@ -99,6 +110,9 @@ async function start() {
       localStorage.removeItem(key);
     }
     const savedEntries = Array.isArray(saved) ? saved : saved?.entries;
+    if (Number.isInteger(saved?.skippedGuesses) && saved.skippedGuesses >= 0 && saved.skippedGuesses <= 100) {
+      skippedGuesses = saved.skippedGuesses;
+    }
     gaveUp = !Array.isArray(saved) && saved?.gaveUp === true;
     if (Array.isArray(savedEntries)) {
       for (const entry of savedEntries) {
@@ -123,7 +137,7 @@ async function start() {
   }
   function saveProgress() {
     try {
-      localStorage.setItem(key, JSON.stringify({ entries, gaveUp }));
+      localStorage.setItem(key, JSON.stringify({ entries, gaveUp, skippedGuesses }));
     } catch {
       storageAvailable = false;
     }
@@ -187,7 +201,7 @@ async function start() {
 
   /*____________________________________ PUZZLE RENDERING ____________________________________*/
 
-  function mask(text, revealAll, isCovered, context) {
+  function mask(text, revealAll, isCovered, context, markTitleWords = false) {
     const fragment = document.createDocumentFragment();
     const tokens = text.split(/([\p{L}\p{N}]+)/gu);
     tokens.forEach((token, index) => {
@@ -209,6 +223,11 @@ async function start() {
       const visible = revealAll || guessed;
       const span = document.createElement(visible ? "span" : "button");
       span.className = `word ${visible ? "revealed" : "masked"}`;
+      const titleMatch = markTitleWords && titleWords.has(token.normalize("NFC").toLowerCase());
+      const titleHint = titleMatch ? " Word from the title." : "";
+      if (titleMatch) {
+        span.classList.add("title-word");
+      }
       if (guessed && highlightBefore && !highlightBefore(token)) {
         span.classList.add("newly-revealed");
       }
@@ -218,7 +237,7 @@ async function start() {
         span.textContent = token;
       } else {
         span.type = "button";
-        span.dataset.label = `${context}, word ${(index + 1) / 2}. Show character count.`;
+        span.dataset.label = `${context}, word ${(index + 1) / 2}.${titleHint} Show character count.`;
         span.setAttribute("aria-label", span.dataset.label);
         span.setAttribute("aria-pressed", "false");
         span.onclick = () => {
@@ -235,7 +254,7 @@ async function start() {
           span.setAttribute(
             "aria-label",
             showing
-              ? `${context}, ${length} characters. Hide character count.`
+              ? `${context}, ${length} characters.${titleHint} Hide character count.`
               : span.dataset.label,
           );
         };
@@ -253,10 +272,10 @@ async function start() {
       : gaveUp
         ? "revealed"
         : "playing";
-    byId("count").textContent = byId("history-count").textContent =
-      entries.length;
+    byId("count").textContent = guessCount();
+    byId("history-count").textContent = entries.length;
     byId("title").replaceChildren(
-      mask(song.title, ended, isCovered, "Title"),
+      mask(song.title, ended, isCovered, "Title", true),
     );
     byId("artist").replaceChildren(
       document.createTextNode("By "),
@@ -268,19 +287,20 @@ async function start() {
     if (song.lyrics.trim()) {
       lyricLines.forEach((line, index) => {
         const div = document.createElement("div");
-        const firstLineHint =
-          entries.length >= HINT_THRESHOLDS.firstLine &&
-          index === firstLineIndex;
+        const lineHint = lineHints.some((hint) =>
+          index === hint.index && guessCount() >= HINT_THRESHOLDS[hint.key],
+        );
         div.className = "lyric-line";
-        if (firstLineHint) {
+        if (lineHint) {
           div.classList.add("hint-revealed");
         }
         div.append(
           mask(
             line,
-            ended || firstLineHint,
+            ended || lineHint,
             isCovered,
             `Lyrics, line ${index + 1}`,
+            ended || guessCount() >= HINT_THRESHOLDS.titleWords,
           ),
         );
         lines.append(div);
@@ -303,16 +323,24 @@ async function start() {
     byId("lyric-progress").max = Math.max(lyricWords.length, 1);
     byId("lyric-progress").value = found;
     byId("lyric-progress").hidden = lyricWords.length === 0;
-    byId("first-line-hint").hidden = firstLineIndex < 0;
-    byId("first-line-text").textContent =
-      ended || entries.length >= HINT_THRESHOLDS.firstLine
-        ? "First line revealed"
-        : `The first line reveals at ${HINT_THRESHOLDS.firstLine} guesses`;
+    const titleWordsUnlocked = ended || guessCount() >= HINT_THRESHOLDS.titleWords;
+    byId("title-words-hint").hidden = firstLineIndex < 0;
+    byId("title-words-hint").classList.toggle("title-word-legend", titleWordsUnlocked);
+    byId("title-words-text").textContent = titleWordsUnlocked
+      ? "Lighter blanks also appear in the title."
+      : `Title words are highlighted in the lyrics at ${HINT_THRESHOLDS.titleWords} guesses.`;
+    for (const hint of lineHints) {
+      byId(`${hint.id}-hint`).hidden = hint.index < 0;
+      byId(`${hint.id}-text`).textContent =
+        ended || guessCount() >= HINT_THRESHOLDS[hint.key]
+          ? `${hint.label} line revealed.`
+          : `The ${hint.label.toLowerCase()} line reveals at ${HINT_THRESHOLDS[hint.key]} guesses.`;
+    }
     for (const [name, threshold] of Object.entries(HINT_THRESHOLDS)) {
-      if (name === "firstLine") {
+      if (name === "firstLine" || name === "lastLine" || name === "titleWords") {
         continue;
       }
-      const unlocked = ended || entries.length >= threshold;
+      const unlocked = ended || guessCount() >= threshold;
       byId(name).classList.toggle("hint-unlocked", unlocked);
       byId(name).textContent =
         unlocked
@@ -324,6 +352,11 @@ async function start() {
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
     byId("give-up").hidden = ended;
+    byId("skip-hint").hidden = ended;
+    byId("skip-hint").disabled = ended || nextHint() === undefined;
+    byId("skip-hint").title = nextHint() === undefined
+      ? "All hints are unlocked"
+      : `Increase your score to ${nextHint()} guesses to unlock the next hint`;
     byId("victory").hidden = !ended;
     if (entries.length) {
       const history = document.createDocumentFragment();
@@ -349,7 +382,7 @@ async function start() {
         ? "The song is revealed."
         : "You found the song.";
       byId("result").textContent =
-        `${song.title} - ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+        `${song.title} - ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
       byId("platforms").replaceChildren();
       for (const name of PLATFORMS) {
         const target = song.links?.[name]?.trim();
@@ -407,18 +440,33 @@ async function start() {
         ? "That's the one. Nicely played!"
         : result.entry.label + ".") +
       (!storageAvailable ? " Progress could not be saved." : "");
-    if (
-      entries.length === HINT_THRESHOLDS.firstLine &&
-      !state.won &&
-      firstLineIndex >= 0
-    ) {
-      byId("feedback").textContent += " The first line has been revealed.";
+    if (guessCount() === HINT_THRESHOLDS.titleWords && !state.won && firstLineIndex >= 0) {
+      byId("feedback").textContent += " Title words are now highlighted in the lyrics.";
+    }
+    for (const hint of lineHints) {
+      if (guessCount() === HINT_THRESHOLDS[hint.key] && !state.won && hint.index >= 0) {
+        byId("feedback").textContent += ` The ${hint.label.toLowerCase()} line has been revealed.`;
+      }
     }
     if (state.won) {
       byId("victory-heading").focus();
     } else {
       byId("guess").focus({ preventScroll: true });
     }
+  };
+  byId("skip-hint").onclick = () => {
+    const threshold = nextHint();
+    if (threshold === undefined || gaveUp || evaluate(song, entries, groups).won) {
+      return;
+    }
+    skippedGuesses += threshold - guessCount();
+    highlightBefore = null;
+    clearTimeout(highlightTimer);
+    saveProgress();
+    render();
+    byId("feedback").textContent = `Next hint unlocked. Your score is now ${guessCount()} guesses.` +
+      (!storageAvailable ? " Progress could not be saved." : "");
+    byId("guess").focus({ preventScroll: true });
   };
   const giveUpDialog = byId("give-up-dialog");
   byId("give-up").onclick = () => giveUpDialog.showModal();
@@ -450,7 +498,7 @@ async function start() {
     randomMode ? { song: song.id } : { daily: date },
   );
   const shareSummary = () =>
-    `LyricsGuessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${entries.length} guess${entries.length === 1 ? "" : "es"}.`;
+    `LyricsGuessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
   const sharePanel = document.createElement("div");
   sharePanel.className = "share-panel";

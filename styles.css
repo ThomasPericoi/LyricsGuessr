@@ -15,11 +15,18 @@
   --dots: #655e5415;
   --ink-hover: #40382d;
   --mask: #27231d;
+  --mask-title: #51493e;
+  --mask-title-hover: #63594c;
   --mask-hover: #444;
   --on-mask: #fff;
   --on-yellow: #27231d;
+  --backdrop: #0009;
+  --radius-small: 3px;
+  --radius-badge: 4px;
   --radius-panel: 10px;
   --radius-control: 6px;
+  --shadow-highlight: inset 0 -2px 0 var(--gold);
+  --shadow-word: inset 0 -2px 0 var(--panel-edge);
   --shadow-panel: 4px 4px 0 var(--panel-edge);
   --shadow-control: 2px 2px 0 var(--panel-edge);
   --motion-fast: 140ms;
@@ -46,6 +53,8 @@
   --dots: #f5ead815;
   --ink-hover: #fff8eb;
   --mask: #584a3c;
+  --mask-title: #75634f;
+  --mask-title-hover: #85715b;
   --mask-hover: #725e49;
 }
 
@@ -140,13 +149,19 @@ button:disabled {
 /*____________________________________ UI ____________________________________*/
 
 .quiet {
-  padding: 10px;
+  padding: 10px 0;
 
   font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 
   border: 0;
   background: transparent;
   transition: background-color var(--motion-fast) ease;
+
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 .eyebrow {
@@ -205,7 +220,7 @@ label {
   line-height: 1.6;
 
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 
 @media (max-width: 760px) {
@@ -272,7 +287,7 @@ label {
 
   border: 0;
   background: transparent;
-  border-radius: 3px;
+  border-radius: var(--radius-small);
   min-height: 42px;
   font-weight: 600;
   transition:
@@ -284,7 +299,7 @@ label {
 .tab.active {
   color: var(--on-yellow);
   background: var(--yellow-wash);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  box-shadow: var(--shadow-highlight);
 }
 
 .tab svg {
@@ -430,7 +445,7 @@ main {
   padding: 6px 9px;
   font-family: var(--font-mono);
   background: var(--paper);
-  border-radius: 4px;
+  border-radius: var(--radius-badge);
 }
 
 .lyric-progress {
@@ -451,12 +466,12 @@ main {
 
 .lyric-progress::-webkit-progress-value {
   background: var(--yellow);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  box-shadow: var(--shadow-highlight);
 }
 
 .lyric-progress::-moz-progress-bar {
   background: var(--yellow);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  box-shadow: var(--shadow-highlight);
 }
 
 .game-page[data-game-state="won"] .game {
@@ -640,7 +655,7 @@ main {
 }
 
 .track-metadata .hint-unlocked,
-#emoji.hint-unlocked {
+:is(#emoji, #emojiEasy).hint-unlocked {
   animation: fade-in var(--motion-enter) ease-out;
 }
 
@@ -666,7 +681,7 @@ main {
   font-size: 10px;
 }
 
-.track-emoji #emoji.hint-unlocked {
+.track-emoji :is(#emoji, #emojiEasy).hint-unlocked {
   font-size: 24px;
   line-height: 1.2;
 }
@@ -734,7 +749,7 @@ main {
   color: transparent;
 
   background: var(--mask);
-  border-radius: 3px;
+  border-radius: var(--radius-small);
 
   user-select: none;
 }
@@ -744,8 +759,8 @@ main {
   min-width: 24px;
 
   background: var(--paper);
-  border-radius: 3px;
-  box-shadow: inset 0 -2px 0 var(--panel-edge);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-word);
 }
 
 button.masked {
@@ -782,6 +797,28 @@ button.masked.show-count {
   color: var(--on-mask);
 }
 
+button.masked.title-word {
+  background: var(--mask-title);
+}
+
+button.masked.title-word:hover {
+  background: var(--mask-title-hover);
+}
+
+.title-word-legend::before {
+  width: 18px;
+  height: 12px;
+  margin-right: 7px;
+
+  display: inline-block;
+  vertical-align: middle;
+
+  border-radius: var(--radius-small);
+  background: var(--mask-title);
+
+  content: "";
+}
+
 .punctuation {
   display: inline-block;
   flex-shrink: 0;
@@ -798,7 +835,7 @@ button.masked.show-count {
   text-underline-offset: 3px;
 
   background: var(--yellow);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  box-shadow: var(--shadow-highlight);
   animation: fade-in var(--motion-fast) var(--ease-out);
 }
 
@@ -870,7 +907,7 @@ button.masked.show-count {
   text-align: center;
 
   border: 1px dashed var(--control-edge);
-  border-radius: 4px;
+  border-radius: var(--radius-badge);
   background: var(--paper);
 }
 
@@ -910,6 +947,8 @@ button.masked.show-count {
 /*____________________________________ GUESS INPUT ____________________________________*/
 
 .counter {
+  flex-wrap: wrap;
+
   margin-bottom: 28px;
 
   display: flex;
@@ -932,7 +971,7 @@ button.masked.show-count {
   color: var(--ink);
   padding: 5px 7px;
   border: 1px solid var(--panel-edge);
-  border-radius: 3px;
+  border-radius: var(--radius-small);
   background: var(--paper);
 }
 
@@ -979,12 +1018,6 @@ button.masked.show-count {
 
 .give-up {
   margin: 0 0 0 auto;
-
-  align-self: center;
-  flex-shrink: 0;
-
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @media (max-width: 760px) {
@@ -1017,7 +1050,7 @@ button.masked.show-count {
   font-size: 12px;
 
   background: var(--ink);
-  border-radius: 4px;
+  border-radius: var(--radius-badge);
   min-width: 26px;
   text-align: center;
   font-family: var(--font-mono);
@@ -1176,7 +1209,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: #0009;
+  background: var(--backdrop);
 }
 
 dialog[open] {
@@ -1192,7 +1225,9 @@ dialog h2 {
   letter-spacing: -1px;
 }
 
-dialog p {
+dialog p,
+dialog ul,
+dialog ol {
   line-height: 1.65;
   color: var(--muted);
   font-size: 15px;
@@ -1204,6 +1239,7 @@ dialog p {
   top: 10px;
 
   font-size: 26px;
+  text-decoration: none;
 }
 
 dialog .close {
@@ -1219,7 +1255,7 @@ dialog .close {
 
   line-height: 1;
 
-  border-radius: 6px;
+  border-radius: var(--radius-control);
 }
 
 dialog .close:hover,
@@ -1362,7 +1398,7 @@ footer .footer-credit {
   box-shadow: var(--shadow-panel);
 }
 
-.editor-panel ~ .editor-panel {
+.editor-panel~.editor-panel {
   margin-top: 24px;
 }
 
@@ -1663,4 +1699,14 @@ footer .footer-credit {
 .catalogue-scroll:focus-visible {
   outline: 3px solid var(--control-edge);
   outline-offset: 3px;
+}
+
+.hint-list {
+  padding-left: 20px;
+
+  line-height: 1.7;
+}
+
+.hint-list li+li {
+  margin-top: 6px;
 }

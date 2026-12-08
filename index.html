@@ -49,11 +49,15 @@
     <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
-        <svg aria-hidden="true"><use href="assets/icons.svg#dark"/></svg>
+        <svg aria-hidden="true">
+          <use href="assets/icons.svg#dark" />
+        </svg>
       </button>
       <button id="help" class="header-action" type="button" aria-label="How to play"
         title="How to play" aria-haspopup="dialog" aria-controls="help-dialog">
-        <svg aria-hidden="true"><use href="assets/icons.svg#help"/></svg>
+        <svg aria-hidden="true">
+          <use href="assets/icons.svg#help" />
+        </svg>
       </button>
     </div>
   </header>
@@ -63,11 +67,15 @@
       <nav aria-label="Game mode">
         <a id="daily-link" class="tab" href="./">
           <span>Daily</span>
-          <svg aria-hidden="true"><use href="assets/icons.svg#daily"/></svg>
+          <svg aria-hidden="true">
+            <use href="assets/icons.svg#daily" />
+          </svg>
         </a>
         <button id="random" class="tab" type="button">
           <span>Random</span>
-          <svg aria-hidden="true"><use href="assets/icons.svg#random"/></svg>
+          <svg aria-hidden="true">
+            <use href="assets/icons.svg#random" />
+          </svg>
         </button>
       </nav>
       <span id="edition" class="eyebrow">A daily music guessing game</span>
@@ -84,6 +92,11 @@
               aria-label="Automatic hint">✦</span> Emoji clue</span><span id="emoji">Reveals at 50
             guesses</span>
         </div>
+        <div class="track-emoji">
+          <span class="eyebrow"><span class="auto-hint-icon" role="img"
+              aria-label="Automatic hint">✦</span> Extra emoji clue</span><span
+            id="emojiEasy">Reveals at 100 guesses</span>
+        </div>
       </div>
       <div class="track-metadata">
         <div>
@@ -94,11 +107,11 @@
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
               aria-label="Automatic hint">✦</span> Artist type</span><span id="artistType">Reveals
-            at 40 guesses</span>
+            at 30 guesses</span>
         </div>
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Release year</span><span id="year">Reveals at 60
+              aria-label="Automatic hint">✦</span> Release year</span><span id="year">Reveals at 40
             guesses</span>
         </div>
         <div>
@@ -116,6 +129,8 @@
               class="quiet give-up" type="button" disabled>
               Give up
             </button>
+            <button id="skip-hint" class="quiet skip-hint" type="button" disabled>Skip to next
+              hint</button>
           </div>
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
@@ -163,9 +178,16 @@
         </div>
         <progress id="lyric-progress" class="lyric-progress" value="0" max="1"
           aria-label="Lyric words found" aria-describedby="progress"></progress>
+        <p id="title-words-hint" class="lyrics-hint"><span class="auto-hint-icon" role="img"
+            aria-label="Automatic hint">✦</span> <span id="title-words-text">Title words are
+            highlighted in the lyrics at 10 guesses.</span></p>
+        <p id="last-line-hint" class="lyrics-hint">
+          <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span>
+          <span id="last-line-text">The last line reveals at 70 guesses.</span>
+        </p>
         <p id="first-line-hint" class="lyrics-hint">
           <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span> <span
-            id="first-line-text">The first line reveals at 100 guesses</span>
+            id="first-line-text">The first line reveals at 90 guesses</span>
         </p>
         <div id="lyrics" class="lyrics" tabindex="0" role="region"
           aria-label="Song lyrics. Scroll horizontally for long lines."></div>
@@ -173,8 +195,8 @@
     </div>
   </main>
   <footer>
-    <span>LyricsGuessr - A daily music guessing game.</span><a
-      class="signature" href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
+    <span>LyricsGuessr - A daily music guessing game.</span><a class="signature"
+      href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
       aria-label="Thomas was here - Visit thomaspericoi.com">
       <svg class="signature-logo" width="32" height="32" viewBox="0 0 1080 1080" aria-hidden="true"
         focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -209,16 +231,23 @@
       Guess one word at a time to uncover the lyrics, artist and title. Find
       every word in the title to win.
     </p>
-    <p>
-      Need a little help? Look for the ✦ symbol: automatic hints reveal the genre at 20 guesses,
-      artist type and origin at 40,
-      an emoji clue at 50, year at 60, album at 80 and first lyric line at 100. You can also give up
-      to
-      reveal the answer.
-    </p>
+    <p>Look for ✦: hints unlock automatically as your guess count increases.</p>
+    <ul class="hint-list">
+      <li><strong>10:</strong> Exact title words highlighted in the lyrics.</li>
+      <li><strong>20:</strong> Genre.</li>
+      <li><strong>30:</strong> Artist type and country of origin.</li>
+      <li><strong>40:</strong> Release year.</li>
+      <li><strong>50:</strong> First emoji clue.</li>
+      <li><strong>70:</strong> Last line of lyrics.</li>
+      <li><strong>80:</strong> Album name.</li>
+      <li><strong>90:</strong> First line of lyrics.</li>
+      <li><strong>100:</strong> Extra emoji clue.</li>
+    </ul>
+    <p>“Skip to next hint” raises your guess count to the next hint threshold, including in your
+      shared score. “Give up” reveals the answer and ends the game.</p>
     <p>
       Play the daily song with everyone else, or pick a random track. Your
-      progress is saved in this browser, and you can share your result without
+      progress is saved locally, and you can share your result without
       spoiling the answer.
     </p>
     <button id="play" class="primary">Let's play!</button>
