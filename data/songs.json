@@ -1,23 +1,7 @@
 [
   {
-    "id": "94a226e6910c",
-    "title": " Somewhere Over The Rainbow/What A Wonderful World",
-    "artist": "Israel Kamakawiwo'ole",
-    "artistType": "Male singer",
-    "countries": "United States",
-    "genre": "Hawaiian music / Folk / Acoustic pop",
-    "emoji": "🌺",
-    "year": 2001,
-    "album": "Alone in IZ World",
-    "lyrics": "Somewhere over the rainbow, way up high\nAnd the dreams that you dream of, once in a lullaby\nSomewhere over the rainbow, blue birds fly\nAnd the dreams that you dream of, dreams really do come true\n\nSomeday I'll wish upon a star\nWake up where the clouds are far behind me.\nWhere trouble melts like lemon drops,\nHigh above the chimney top,\nThat's where you'll find me.\n\nSomewhere over the rainbow, bluebirds fly\nAnd the dream that you dare to\nWhy, oh why can't I?\n\nI see trees of green, red roses too\nI watch them bloom for me and you\nAnd I think to myself, what a wonderful world\n\nWell I see skies of blue, and I see clouds of white\nThe brightness of day, I like the dark\nAnd I think to myself, what a wonderful world\n\nThe colors of the rainbow, so pretty in the sky\nAre also on the faces of people passing by\nI see friends shakin' hands, sayin' 'How do you do?'\nThey're really say I, I love you\n\nI hear babies cryin', and I watch them grow\nThey'll learn much more than we'll know\nAnd I think to myself, what a wonderful world\n\nSomeday I'll wish upon a star\nWake up where the clouds are far behind me.\nWhere trouble melts like lemon drops,\nHigh above the chimney top,\nThat's where you'll find me.\n\nSomewhere over the rainbow, way up high\nAnd the dream that you dare to\nWhy, oh why can't I?",
-    "links": {
-      "spotify": "https://open.spotify.com/track/25U7raB3ZSszayTYClh4hF",
-      "appleMusic": "https://music.apple.com/us/album/somewhere-over-the-rainbow-what-a-wonderful-world/6920356?i=6920352",
-      "deezer": "https://www.deezer.com/track/908144"
-    }
-  },
-  {
     "id": "9750548ce894",
+    "difficulty": "Medium",
     "title": "Another Brick in the Wall",
     "artist": "Pink Floyd",
     "artistType": "Band",
@@ -35,6 +19,7 @@
   },
   {
     "id": "d91a60e82b47",
+    "difficulty": "Easy",
     "title": "Around the World",
     "artist": "Daft Punk",
     "artistType": "Duo",
@@ -52,6 +37,7 @@
   },
   {
     "id": "c7ae386e7cb0",
+    "difficulty": "Easy",
     "title": "As It Was",
     "artist": "Harry Styles",
     "artistType": "Male singer",
@@ -69,6 +55,7 @@
   },
   {
     "id": "8bb11f3b9ec0",
+    "difficulty": "Hard",
     "title": "Axel F",
     "artist": "Crazy Frog",
     "artistType": "Virtual artist",
@@ -86,6 +73,7 @@
   },
   {
     "id": "dd579f4a9380",
+    "difficulty": "Easy",
     "title": "Baby",
     "artist": "Justin Bieber",
     "artistType": "Male singer",
@@ -103,6 +91,7 @@
   },
   {
     "id": "beb4c0619363",
+    "difficulty": "Easy",
     "title": "Baby Shark",
     "artist": "Pinkfong",
     "artistType": "Group",
@@ -120,6 +109,7 @@
   },
   {
     "id": "3e1ed847c383",
+    "difficulty": "Easy",
     "title": "Back in Black",
     "artist": "AC/DC",
     "artistType": "Band",
@@ -137,6 +127,7 @@
   },
   {
     "id": "ceff699550a8",
+    "difficulty": "Easy",
     "title": "bad guy",
     "artist": "Billie Eilish",
     "artistType": "Female singer",
@@ -154,6 +145,7 @@
   },
   {
     "id": "f68dab1a2263",
+    "difficulty": "Medium",
     "title": "Bad Moon Rising",
     "artist": "Creedence Clearwater Revival",
     "artistType": "Band",
@@ -171,6 +163,7 @@
   },
   {
     "id": "a7f20f3c88f7",
+    "difficulty": "Easy",
     "title": "Barbie Girl",
     "artist": "Aqua",
     "artistType": "Group",
@@ -188,6 +181,7 @@
   },
   {
     "id": "09a093720303",
+    "difficulty": "Easy",
     "title": "Blinding Lights",
     "artist": "The Weeknd",
     "artistType": "Male singer",
@@ -205,6 +199,7 @@
   },
   {
     "id": "d8505acf7792",
+    "difficulty": "Medium",
     "title": "Blue (Da Ba Dee)",
     "artist": "Eiffel 65",
     "artistType": "Band",
@@ -222,6 +217,7 @@
   },
   {
     "id": "dfeb79113954",
+    "difficulty": "Easy",
     "title": "Bohemian Rhapsody",
     "artist": "Queen",
     "artistType": "Band",
@@ -239,6 +235,7 @@
   },
   {
     "id": "540b18c01a3d",
+    "difficulty": "Hard",
     "title": "Breakfast in America",
     "artist": "Supertramp",
     "artistType": "Band",
@@ -256,6 +253,7 @@
   },
   {
     "id": "0d13876a3d8d",
+    "difficulty": "Medium",
     "title": "Buffalo Soldier",
     "artist": "Bob Marley & The Wailers",
     "artistType": "Band",
@@ -273,6 +271,7 @@
   },
   {
     "id": "1289046b3b48",
+    "difficulty": "Medium",
     "title": "Californication",
     "artist": "Red Hot Chili Peppers",
     "artistType": "Band",
@@ -290,6 +289,7 @@
   },
   {
     "id": "0638925c2557",
+    "difficulty": "Hard",
     "title": "Can't Get You Out of My Head",
     "artist": "Kylie Minogue",
     "artistType": "Female singer",
@@ -307,6 +307,7 @@
   },
   {
     "id": "ae3d2bc95b13",
+    "difficulty": "Easy",
     "title": "Crazy in Love",
     "artist": "Beyoncé",
     "artistType": "Female singer",
@@ -324,6 +325,7 @@
   },
   {
     "id": "02c4df178a6c",
+    "difficulty": "Hard",
     "title": "Cruel Summer",
     "artist": "Taylor Swift",
     "artistType": "Female singer",
@@ -341,6 +343,7 @@
   },
   {
     "id": "5a5144466f07",
+    "difficulty": "Easy",
     "title": "Daddy Cool",
     "artist": "Boney M.",
     "artistType": "Group",
@@ -358,6 +361,7 @@
   },
   {
     "id": "119cdfb2b9d0",
+    "difficulty": "Medium",
     "title": "Dancing in the Dark",
     "artist": "Bruce Springsteen",
     "artistType": "Male singer",
@@ -375,6 +379,7 @@
   },
   {
     "id": "b43e72a109fc",
+    "difficulty": "Hard",
     "title": "Don't Stand So Close to Me",
     "artist": "The Police",
     "artistType": "Band",
@@ -392,6 +397,7 @@
   },
   {
     "id": "82139d294f64",
+    "difficulty": "Hard",
     "title": "Dreadlock Holiday",
     "artist": "10cc",
     "artistType": "Band",
@@ -409,6 +415,7 @@
   },
   {
     "id": "efe57b14694e",
+    "difficulty": "Medium",
     "title": "Enjoy the Silence",
     "artist": "Depeche Mode",
     "artistType": "Band",
@@ -426,6 +433,7 @@
   },
   {
     "id": "8e9f8b2402d1",
+    "difficulty": "Medium",
     "title": "Everybody Wants to Rule the World",
     "artist": "Tears for Fears",
     "artistType": "Band",
@@ -443,6 +451,7 @@
   },
   {
     "id": "64029d7f9aa5",
+    "difficulty": "Medium",
     "title": "Feel Good Inc.",
     "artist": "Gorillaz",
     "artistType": "Virtual band",
@@ -459,7 +468,26 @@
     }
   },
   {
+    "id": "c397985e5faf",
+    "difficulty": "Easy",
+    "title": "Freed from Desire",
+    "artist": "Gala",
+    "artistType": "Female singer",
+    "countries": "Italy",
+    "genre": "Eurodance / Italo house",
+    "emoji": "💃",
+    "year": 1997,
+    "album": "Come Into My Life",
+    "lyrics": "My love has got no money, he's got his strong beliefs\nMy love has got no power, he's got his strong beliefs\nMy love has got no fame, he's got his strong beliefs\nMy love has got no money, he's got his strong beliefs\n\nWant more and more, people just want more and more\nFreedom and love, what he's looking for\nWant more and more, people just want more and more\nFreedom and love, what he's looking for\n\nFreed from desire, mind and senses purified\nFreed from desire, mind and senses purified\nFreed from desire, mind and senses purified\nFreed from desire\n\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na\n\nMy love has got no money, he's got his strong beliefs\nMy love has got no power, he's got his strong beliefs\nMy love has got no fame, he's got his strong beliefs\nMy love has got no money, he's got his strong beliefs\n\nWant more and more, people just want more and more\nFreedom and love, what he's looking for\nWant more and more, people just want more and more\nFreedom and love, what he's looking for\n\nFreed from desire, mind and senses purified\nFreed from desire, mind and senses purified\nFreed from desire, mind and senses purified\nFreed from desire\n\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na\nNa-na-na-na-na, na-na, na-na-na, na-na-na",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3u5N55tHf7hXATSQrjBh2q",
+      "appleMusic": "https://music.apple.com/us/song/1714235527",
+      "deezer": "https://www.deezer.com/track/6907156"
+    }
+  },
+  {
     "id": "8f4348cb94a0",
+    "difficulty": "Medium",
     "title": "Girls Just Want to Have Fun",
     "artist": "Cyndi Lauper",
     "artistType": "Female singer",
@@ -477,6 +505,7 @@
   },
   {
     "id": "829f89be2d59",
+    "difficulty": "Easy",
     "title": "God's Plan",
     "artist": "Drake",
     "artistType": "Rapper",
@@ -494,6 +523,7 @@
   },
   {
     "id": "f73d27769702",
+    "difficulty": "Easy",
     "title": "Happy Birthday",
     "artist": "Stevie Wonder",
     "artistType": "Male singer",
@@ -511,6 +541,7 @@
   },
   {
     "id": "27d418b71073",
+    "difficulty": "Medium",
     "title": "Harder, Better, Faster, Stronger",
     "artist": "Daft Punk",
     "artistType": "Duo",
@@ -528,6 +559,7 @@
   },
   {
     "id": "3abd2f8b15b0",
+    "difficulty": "Easy",
     "title": "Hotel California",
     "artist": "Eagles",
     "artistType": "Band",
@@ -545,6 +577,7 @@
   },
   {
     "id": "db01002a3c1c",
+    "difficulty": "Hard",
     "title": "Hotel Room Service",
     "artist": "Pitbull",
     "artistType": "Rapper",
@@ -562,6 +595,7 @@
   },
   {
     "id": "42f05a0b8c6c",
+    "difficulty": "Easy",
     "title": "I Gotta Feeling",
     "artist": "Black Eyed Peas",
     "artistType": "Group",
@@ -579,6 +613,7 @@
   },
   {
     "id": "76368790049a",
+    "difficulty": "Easy",
     "title": "I Kissed a Girl",
     "artist": "Katy Perry",
     "artistType": "Female singer",
@@ -595,7 +630,26 @@
     }
   },
   {
+    "id": "254f5589ea16",
+    "difficulty": "Medium",
+    "title": "I'm Still Standing",
+    "artist": "Elton John",
+    "artistType": "Male singer",
+    "countries": "United Kingdom",
+    "genre": "Pop rock / Synth-pop / Power pop",
+    "emoji": "🕺",
+    "year": 1983,
+    "album": "Too Low for Zero",
+    "lyrics": "You could never know what it's like\nYour blood, like winter, freezes just like ice\nAnd there's a cold, lonely light that shines from you\nYou'll wind up like the wreck you hide behind that mask you use\nAnd did you think this fool could never win?\nWell, look at me, I'm a-comin' back again\nI got a taste of love in a simple way\nAnd if you need to know while I'm still standin', you just fade away\n\nAnd don't you know, I'm still standin' better than I ever did?\nLookin' like a true survivor, feelin' like a little kid (Ah-ah)\nAnd I'm still standin' after all this time (Ah)\nPickin' up the pieces of my life without you on my mind (Ah-ah)\n\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\n\nOnce, I never coulda hoped to win\nYou're startin' down the road, leavin' me again\nThe threats you made were meant to cut me down\nAnd if our love was just a circus, you'd be a clown by now\n\nAnd know, I'm still standin' better than I ever did\nLookin' like a true survivor, I'm feelin' like a little kid (Ah-ah)\nAnd I'm still standin' after all this time (Ah)\nPickin' up the pieces of my life without you on my mind (Ah-ah)\n\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\n\nYeah\nHey-hey, hey, hey\nHa-ha-ha\nHey\nHey, hey\nHey, hey\nHey, hey\nHey, hey\nHey, hey\n\nDon't you know that I'm still standin' better than I ever did?\nLookin' like a true survivor, I'm feelin' like a little kid (Ah-ah)\nAnd I'm still standin' after all this time (Ah)\nPickin' up the pieces of my life without you on my mind (Ah-ah)\n\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\n\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)\nI'm still standin' (Yeah, yeah, yeah)",
+    "links": {
+      "spotify": "https://open.spotify.com/track/1jDJFeK9x3OZboIAHsY9k2",
+      "appleMusic": "https://music.apple.com/us/song/1440912993",
+      "deezer": "https://www.deezer.com/track/1171163"
+    }
+  },
+  {
     "id": "7c8007a70333",
+    "difficulty": "Medium",
     "title": "It Wasn't Me",
     "artist": "Shaggy",
     "artistType": "Male singer",
@@ -613,6 +667,7 @@
   },
   {
     "id": "83004e981cac",
+    "difficulty": "Medium",
     "title": "Johnny B. Goode",
     "artist": "Chuck Berry",
     "artistType": "Male singer",
@@ -630,6 +685,7 @@
   },
   {
     "id": "3ab5f88d3037",
+    "difficulty": "Medium",
     "title": "Jump Around",
     "artist": "House of Pain",
     "artistType": "Group",
@@ -647,6 +703,7 @@
   },
   {
     "id": "e6aa129b2fb6",
+    "difficulty": "Hard",
     "title": "Kids",
     "artist": "MGMT",
     "artistType": "Duo",
@@ -663,7 +720,26 @@
     }
   },
   {
+    "id": "fdc7f31b5819",
+    "difficulty": "Medium",
+    "title": "Killing in the Name",
+    "artist": "Rage Against the Machine",
+    "artistType": "Band",
+    "countries": "United States",
+    "genre": "Rap metal / Funk metal / Alternative metal",
+    "emoji": "✊",
+    "year": 1992,
+    "album": "Rage Against the Machine",
+    "lyrics": "Killing in the name of\n\nSome of those that work forces\nAre the same that burn crosses\nSome of those that work forces\nAre the same that burn crosses\n\nSome of those that work forces\nAre the same that burn crosses\nSome of those that work forces\nAre the same that burn crosses\nHuh!\n\nKilling in the name of\nKilling in the name of\n\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\n\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\n\nThose who died are justified\nFor wearing the badge, they're the chosen whites\nYou justify those that died\nBy wearing the badge, they're the chosen whites\n\nThose who died are justified\nFor wearing the badge, they're the chosen whites\nYou justify those who died\nBy wearing the badge, they're the chosen whites\n\nSome of those that work forces\nAre the same that burn crosses\nSome of those that work forces\nAre the same that burn crosses\n\nSome of those that work forces\nAre the same that burn crosses\nSome of those that work forces\nAre the same that burn crosses\nHuh!\n\nKilling in the name of\nKilling in the name of\n\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\nNow you do what they told ya\n\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya (now you're under control)\nNow you do what they told ya\n\nThose who died are justified\nFor wearing the badge, they're the chosen whites\nYou justify those that died\nBy wearing the badge, they're the chosen whites\n\nThose who died are justified\nFor wearing the badge, they're the chosen whites\nYou justify those that died\nBy wearing the badge, they're the chosen whites\nCome on\n\nHuh!\nYeah!\nCome on!\nHuh!\n\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\n\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\nFuck you, I won't do what you tell me\n\nMotherfucker!\nHuh!",
+    "links": {
+      "spotify": "https://open.spotify.com/track/59WN2psjkt1tyaxjspN8fp",
+      "appleMusic": "https://music.apple.com/us/song/191450927",
+      "deezer": "https://www.deezer.com/track/62082829"
+    }
+  },
+  {
     "id": "6895236b991a",
+    "difficulty": "Hard",
     "title": "Lady (Hear Me Tonight)",
     "artist": "Modjo",
     "artistType": "Duo",
@@ -680,7 +756,26 @@
     }
   },
   {
+    "id": "1498b86d011a",
+    "difficulty": "Easy",
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "artistType": "Band",
+    "countries": "United Kingdom",
+    "genre": "Pop rock / Gospel-influenced piano ballad",
+    "emoji": "🕊️",
+    "year": 1970,
+    "album": "Let It Be",
+    "lyrics": "When I find myself in times of trouble\nMother Mary comes to me\nSpeaking words of wisdom, \"Let it be\"\nAnd in my hour of darkness\nShe is standing right in front of me\nSpeaking words of wisdom, \"Let it be\"\n\nLet it be, let it be\nLet it be, let it be\nSpeaking words of wisdom, let it be\n\nAnd when the brokenhearted people\nLiving in the world agree\nThere will be an answer, let it be\nFor though they may be parted\nThere is still a chance that they will see\nThere will be an answer, let it be\n\nLet it be, let it be\nLet it be, yeah, let it be\nThere will be an answer, let it be\nLet it be, let it be\nLet it be, yeah, let it be\nWhisper words of wisdom, let it be\n\nLet it be, let it be\nLet it be, yeah, let it be\nWhisper words of wisdom, let it be\n\nAnd when the night is cloudy\nThere is still a light that shines on me\nShine until tomorrow, let it be\n\nI wake up to the sound of music\nMother Mary comes to me\nSpeaking words of wisdom, let it be\n\nLet it be, let it be\nLet it be, yeah, let it be\nWhisper words of wisdom, let it be",
+    "links": {
+      "spotify": "https://open.spotify.com/track/7iN1s7xHE4ifF5povM6A48",
+      "appleMusic": "https://music.apple.com/us/song/1441134704",
+      "deezer": "https://www.deezer.com/track/116348656"
+    }
+  },
+  {
     "id": "526889d6dcfd",
+    "difficulty": "Medium",
     "title": "London Calling",
     "artist": "The Clash",
     "artistType": "Band",
@@ -697,7 +792,26 @@
     }
   },
   {
+    "id": "d8b75475fd75",
+    "difficulty": "Medium",
+    "title": "Mrs. Robinson",
+    "artist": "Simon & Garfunkel",
+    "artistType": "Duo",
+    "countries": "United States",
+    "genre": "Folk rock / Acoustic pop",
+    "emoji": "🎓",
+    "year": 1968,
+    "album": "Bookends",
+    "lyrics": "And here's to you, Mrs. Robinson\nJesus loves you more than you will know\nWhoa, whoa, whoa\nGod bless you, please, Mrs. Robinson\nHeaven holds a place for those who pray\nHey, hey, hey\nHey, hey, hey\n\nWe'd like to know a little bit about you for our files\nWe'd like to help you learn to help yourself\nLook around you, all you see are sympathetic eyes\nStroll around the grounds until you feel at home\n\nAnd here's to you, Mrs. Robinson\nJesus loves you more than you will know\nWhoa, whoa, whoa\nGod bless you, please, Mrs. Robinson\nHeaven holds a place for those who pray\nHey, hey, hey\nHey, hey, hey\n\nHide it in a hiding place where no one ever goes\nPut it in your pantry with your cupcakes\nIt's a little secret, just the Robinson's affair\nMost of all, you've got to hide it from the kids\n\nCoo, coo, ca-choo, Mrs. Robinson\nJesus loves you more than you will know\nWhoa, whoa, whoa\nGod bless you, please, Mrs. Robinson\nHeaven holds a place for those who pray\nHey, hey, hey\nHey, hey, hey\n\nSitting on a sofa on a Sunday afternoon\nGoing to the candidates debate\nLaugh about it, shout about it\nWhen you've got to choose\nEvery way you look at this, you lose\n\nWhere have you gone, Joe DiMaggio?\nOur nation turns its lonely eyes to you\nWoo, woo, woo\nWhat's that you say, Mrs. Robinson?\nJoltin' Joe has left and gone away\nHey, hey, hey\nHey, hey, hey",
+    "links": {
+      "spotify": "https://open.spotify.com/track/0iOZM63lendWRTTeKhZBSC",
+      "appleMusic": "https://music.apple.com/us/song/203304387",
+      "deezer": "https://www.deezer.com/track/624783"
+    }
+  },
+  {
     "id": "f4573d1da9ec",
+    "difficulty": "Easy",
     "title": "Never Gonna Give You Up",
     "artist": "Rick Astley",
     "artistType": "Male singer",
@@ -715,6 +829,7 @@
   },
   {
     "id": "6168232703f1",
+    "difficulty": "Medium",
     "title": "Nightcall",
     "artist": "Kavinsky",
     "artistType": "DJ",
@@ -732,6 +847,7 @@
   },
   {
     "id": "da5a5e3b3ebf",
+    "difficulty": "Hard",
     "title": "Out of Touch",
     "artist": "Daryl Hall & John Oates",
     "artistType": "Duo",
@@ -749,6 +865,7 @@
   },
   {
     "id": "60e6322282c4",
+    "difficulty": "Medium",
     "title": "Paradise",
     "artist": "Coldplay",
     "artistType": "Band",
@@ -766,6 +883,7 @@
   },
   {
     "id": "85948cb4a127",
+    "difficulty": "Hard",
     "title": "Parklife",
     "artist": "Blur",
     "artistType": "Band",
@@ -783,6 +901,7 @@
   },
   {
     "id": "16f13e0ec997",
+    "difficulty": "Medium",
     "title": "Party in the U.S.A.",
     "artist": "Miley Cyrus",
     "artistType": "Female singer",
@@ -800,6 +919,7 @@
   },
   {
     "id": "a30e6964bd19",
+    "difficulty": "Medium",
     "title": "Pumped Up Kicks",
     "artist": "Foster the People",
     "artistType": "Band",
@@ -817,6 +937,7 @@
   },
   {
     "id": "e661d41d6213",
+    "difficulty": "Hard",
     "title": "Rapper's Delight",
     "artist": "The Sugarhill Gang",
     "artistType": "Group",
@@ -834,6 +955,7 @@
   },
   {
     "id": "5d5ccc30e8ff",
+    "difficulty": "Hard",
     "title": "Rocky Raccoon",
     "artist": "The Beatles",
     "artistType": "Band",
@@ -851,6 +973,7 @@
   },
   {
     "id": "bc8b5f2d0d0b",
+    "difficulty": "Medium",
     "title": "Satisfaction",
     "artist": "Benny Benassi",
     "artistType": "DJ",
@@ -868,6 +991,7 @@
   },
   {
     "id": "fcba2562ca57",
+    "difficulty": "Easy",
     "title": "Sexy and I Know It",
     "artist": "LMFAO",
     "artistType": "Duo",
@@ -885,6 +1009,7 @@
   },
   {
     "id": "e5c3cf079c64",
+    "difficulty": "Easy",
     "title": "Shape of You",
     "artist": "Ed Sheeran",
     "artistType": "Male singer",
@@ -902,6 +1027,7 @@
   },
   {
     "id": "9fc48e5bda37",
+    "difficulty": "Medium",
     "title": "Smack That",
     "artist": "Akon",
     "artistType": "Male singer",
@@ -919,6 +1045,7 @@
   },
   {
     "id": "a235e30c66af",
+    "difficulty": "Medium",
     "title": "Smooth Operator",
     "artist": "Sade",
     "artistType": "Band",
@@ -935,7 +1062,26 @@
     }
   },
   {
+    "id": "94a226e6910c",
+    "difficulty": "Hard",
+    "title": "Somewhere Over The Rainbow",
+    "artist": "Israel Kamakawiwo'ole",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Hawaiian music / Folk / Acoustic pop",
+    "emoji": "🌺",
+    "year": 2001,
+    "album": "Alone in IZ World",
+    "lyrics": "Somewhere over the rainbow, way up high\nAnd the dreams that you dream of, once in a lullaby\nSomewhere over the rainbow, blue birds fly\nAnd the dreams that you dream of, dreams really do come true\n\nSomeday I'll wish upon a star\nWake up where the clouds are far behind me.\nWhere trouble melts like lemon drops,\nHigh above the chimney top,\nThat's where you'll find me.\n\nSomewhere over the rainbow, bluebirds fly\nAnd the dream that you dare to\nWhy, oh why can't I?\n\nI see trees of green, red roses too\nI watch them bloom for me and you\nAnd I think to myself, what a wonderful world\n\nWell I see skies of blue, and I see clouds of white\nThe brightness of day, I like the dark\nAnd I think to myself, what a wonderful world\n\nThe colors of the rainbow, so pretty in the sky\nAre also on the faces of people passing by\nI see friends shakin' hands, sayin' 'How do you do?'\nThey're really say I, I love you\n\nI hear babies cryin', and I watch them grow\nThey'll learn much more than we'll know\nAnd I think to myself, what a wonderful world\n\nSomeday I'll wish upon a star\nWake up where the clouds are far behind me.\nWhere trouble melts like lemon drops,\nHigh above the chimney top,\nThat's where you'll find me.\n\nSomewhere over the rainbow, way up high\nAnd the dream that you dare to\nWhy, oh why can't I?",
+    "links": {
+      "spotify": "https://open.spotify.com/track/25U7raB3ZSszayTYClh4hF",
+      "appleMusic": "https://music.apple.com/us/album/somewhere-over-the-rainbow-what-a-wonderful-world/6920356?i=6920352",
+      "deezer": "https://www.deezer.com/track/908144"
+    }
+  },
+  {
     "id": "2aa833259dcd",
+    "difficulty": "Hard",
     "title": "Space Oddity",
     "artist": "David Bowie",
     "artistType": "Male singer",
@@ -953,6 +1099,7 @@
   },
   {
     "id": "e91dcc99ee50",
+    "difficulty": "Medium",
     "title": "Still D.R.E.",
     "artist": "Dr. Dre",
     "artistType": "Rapper",
@@ -970,6 +1117,7 @@
   },
   {
     "id": "bdd124afa10a",
+    "difficulty": "Easy",
     "title": "Sultans of Swing",
     "artist": "Dire Straits",
     "artistType": "Band",
@@ -987,6 +1135,7 @@
   },
   {
     "id": "991b56bc5821",
+    "difficulty": "Hard",
     "title": "Sunny Afternoon",
     "artist": "The Kinks",
     "artistType": "Band",
@@ -1004,6 +1153,7 @@
   },
   {
     "id": "3d2fb990b2e8",
+    "difficulty": "Medium",
     "title": "Sympathy for the Devil",
     "artist": "The Rolling Stones",
     "artistType": "Band",
@@ -1021,6 +1171,7 @@
   },
   {
     "id": "5ae33db71f43",
+    "difficulty": "Easy",
     "title": "Take on Me",
     "artist": "a-ha",
     "artistType": "Band",
@@ -1038,6 +1189,7 @@
   },
   {
     "id": "75005fbc4e78",
+    "difficulty": "Medium",
     "title": "Temperature",
     "artist": "Sean Paul",
     "artistType": "Male singer",
@@ -1055,6 +1207,7 @@
   },
   {
     "id": "e0f0cef61326",
+    "difficulty": "Hard",
     "title": "Tequila",
     "artist": "The Champs",
     "artistType": "Band",
@@ -1072,6 +1225,7 @@
   },
   {
     "id": "a74485df09dd",
+    "difficulty": "Hard",
     "title": "The Girl from Ipanema",
     "artist": "Frank Sinatra",
     "artistType": "Male singer",
@@ -1089,6 +1243,7 @@
   },
   {
     "id": "f8a21c7d903b",
+    "difficulty": "Easy",
     "title": "Thriller",
     "artist": "Michael Jackson",
     "artistType": "Male singer",
@@ -1106,6 +1261,7 @@
   },
   {
     "id": "40f91b6601a4",
+    "difficulty": "Easy",
     "title": "Toxic",
     "artist": "Britney Spears",
     "artistType": "Female singer",
@@ -1123,6 +1279,7 @@
   },
   {
     "id": "421144326300",
+    "difficulty": "Medium",
     "title": "U Can't Touch This",
     "artist": "MC Hammer",
     "artistType": "Rapper",
@@ -1140,6 +1297,7 @@
   },
   {
     "id": "fe3ddd423725",
+    "difficulty": "Easy",
     "title": "Umbrella",
     "artist": "Rihanna",
     "artistType": "Female singer",
@@ -1157,6 +1315,7 @@
   },
   {
     "id": "b66157ccc767",
+    "difficulty": "Easy",
     "title": "Uptown Funk",
     "artist": "Mark Ronson",
     "artistType": "Producer",
@@ -1174,6 +1333,7 @@
   },
   {
     "id": "2318892bc773",
+    "difficulty": "Hard",
     "title": "Waka Waka (This Time for Africa)",
     "artist": "Shakira",
     "artistType": "Female singer",
@@ -1191,6 +1351,7 @@
   },
   {
     "id": "935ce358273d",
+    "difficulty": "Easy",
     "title": "Wake Me Up",
     "artist": "Avicii",
     "artistType": "DJ",
@@ -1208,6 +1369,7 @@
   },
   {
     "id": "d454b3201c14",
+    "difficulty": "Medium",
     "title": "We Will Rock You",
     "artist": "Queen",
     "artistType": "Band",
@@ -1225,6 +1387,7 @@
   },
   {
     "id": "8073b038930b",
+    "difficulty": "Easy",
     "title": "Wonderwall",
     "artist": "Oasis",
     "artistType": "Band",
@@ -1242,6 +1405,7 @@
   },
   {
     "id": "8232bc44bb27",
+    "difficulty": "Medium",
     "title": "Yeah!",
     "artist": "Usher",
     "artistType": "Male singer",
@@ -1259,6 +1423,7 @@
   },
   {
     "id": "6c775a8070f6",
+    "difficulty": "Easy",
     "title": "Zombie",
     "artist": "The Cranberries",
     "artistType": "Band",
