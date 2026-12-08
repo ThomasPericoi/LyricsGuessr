@@ -22,6 +22,7 @@ JSON catalogue. No framework, database or build step required.
 - Music platform links at the end of a game.
 - A catalogue editor with JSON export.
 - Responsive layouts, keyboard navigation and reduced-motion support.
+- Light and dark themes that follow the browser until a theme is selected.
 
 ## How to play
 
@@ -111,14 +112,15 @@ Platform buttons appear only when their URLs are supplied. Songs with empty
 lyrics remain playable as title-only puzzles. The random mode draws from the
 full catalogue; the daily rotation is maintained separately.
 
-Keep IDs unchanged when editing metadata to preserve existing challenge links.
+The editor generates 12-character hexadecimal IDs for new entries. Keep IDs
+unchanged when editing metadata to preserve existing challenge links.
 
 ### Catalogue editor
 
 Open [`admin.html`](admin.html) to add or edit songs. An asterisk marks entries
-with missing information, including lyrics or platform links. Use **Modifier**
+with missing information, including lyrics or platform links. Use **Edit**
 in the catalogue table to open the form and see which fields are missing.
-Use **Lien** to open the track's challenge.
+Use **Link** to open the track's challenge.
 
 **Export JSON** downloads the updated `songs.json`. Replace the file in `data/`
 to apply the changes. The editor works locally in the browser; it does not write
@@ -234,6 +236,7 @@ LyricsGuessr/
   robots.txt
   sitemap.xml
   assets/
+    icons.svg               # Shared menu icons
     share-logo.png          # Social preview
     share.png               # Alternate social preview
   data/
@@ -245,6 +248,7 @@ LyricsGuessr/
     game.js                 # Word matching and game rules
     catalogue.js            # Data validation
     admin.js                # Catalogue editing and export
+    theme.js                # Theme preference and toggle
   .editorconfig
   .prettierrc.json
   README.md

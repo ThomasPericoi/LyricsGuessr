@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101010" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <script src="js/theme.js"></script>
   <meta name="robots" content="noindex,nofollow" />
   <title>LyricsGuessr - Editor</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -19,8 +20,15 @@
 <body class="admin-page">
   <a class="skip-link" href="#catalogue-title">Skip to song catalogue</a>
   <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a><a
-      class="quiet editor-back" href="./">Back to the game</a>
+    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="header-action" type="button" hidden>
+        <svg aria-hidden="true"><use href="assets/icons.svg#dark"/></svg>
+      </button>
+      <a class="header-action" href="./" aria-label="Back to the game" title="Back to the game">
+        <svg aria-hidden="true"><use href="assets/icons.svg#back"/></svg>
+      </a>
+    </div>
   </header>
   <main class="editor">
     <div class="editor-heading">

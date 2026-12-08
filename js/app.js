@@ -232,8 +232,9 @@ async function start() {
       document.createTextNode("By "),
       mask(song.artist, ended || state.artistFound, isCovered, "Artist"),
     );
-    const lyricsScroll = byId("lyrics").scrollLeft;
-    byId("lyrics").replaceChildren();
+    const lyrics = byId("lyrics");
+    const lyricsScroll = lyrics.scrollLeft;
+    const lines = document.createDocumentFragment();
     if (song.lyrics.trim()) {
       lyricLines.forEach((line, index) => {
         const div = document.createElement("div");
@@ -252,7 +253,7 @@ async function start() {
             `Lyrics, line ${index + 1}`,
           ),
         );
-        byId("lyrics").append(div);
+        lines.append(div);
       });
     } else {
       const div = document.createElement("div");
@@ -263,9 +264,10 @@ async function start() {
       p.textContent =
         "Title-only edition. Lyrics haven't been added to this track yet. Guess the hidden title above.";
       div.append(strong, p);
-      byId("lyrics").append(div);
+      lines.append(div);
     }
-    byId("lyrics").scrollLeft = lyricsScroll;
+    lyrics.replaceChildren(lines);
+    lyrics.scrollLeft = lyricsScroll;
     const found = lyricWords.filter(isCovered).length;
     byId("progress").textContent = `${found} / ${lyricWords.length} words found`;
     byId("lyric-progress").max = Math.max(lyricWords.length, 1);
@@ -294,16 +296,18 @@ async function start() {
     byId("give-up").hidden = ended;
     byId("victory").hidden = !ended;
     if (entries.length) {
-      byId("history").replaceChildren();
-      [...entries].reverse().forEach((entry, index) => {
+      const history = document.createDocumentFragment();
+      for (let index = entries.length - 1; index >= 0; index--) {
+        const entry = entries[index];
         const li = document.createElement("li");
         const name = document.createElement("span");
         name.textContent = entry.text;
         const label = document.createElement("small");
-        label.textContent = `${entry.label} · #${entries.length - index}`;
+        label.textContent = `${entry.label} · #${index + 1}`;
         li.append(name, label);
-        byId("history").append(li);
-      });
+        history.append(li);
+      }
+      byId("history").replaceChildren(history);
     }
     if (ended) {
       byId("victory-heading").textContent = gaveUp

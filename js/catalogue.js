@@ -124,12 +124,13 @@ export function validateDaily(daily, songs) {
     throw Error("Invalid daily schedule.");
   }
   new Intl.DateTimeFormat("en", { timeZone: daily.timezone }).format();
+  const songIds = new Set(songs.map((song) => song.id));
   if (
     Object.keys(daily.schedule || {}).some((date) => !validDate(date)) ||
     [
       ...daily.rotation,
       ...Object.values(daily.schedule || {}).filter((id) => id !== "" && id != null),
-    ].some((id) => !songs.some((song) => song.id === id))
+    ].some((id) => !songIds.has(id))
   ) {
     throw Error("The daily schedule references an invalid date or song.");
   }

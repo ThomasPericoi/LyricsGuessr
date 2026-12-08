@@ -192,7 +192,8 @@ function renderTable() {
   if (byId("catalogue-count").textContent !== countLabel) {
     byId("catalogue-count").textContent = countLabel;
   }
-  byId("catalogue-rows").replaceChildren();
+  const rows = document.createDocumentFragment();
+  const gameUrl = new URL("./", window.location.href);
   const songs = [...catalogue].sort((a, b) =>
     (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
     (a.title || "").localeCompare(b.title || "", "en", { sensitivity: "base" }),
@@ -208,26 +209,26 @@ function renderTable() {
     const actions = document.createElement("div");
     actions.className = "catalogue-actions";
     if (validSongId(song.id)) {
-      const url = new URL("./", window.location.href);
-      url.searchParams.set("song", song.id);
+      gameUrl.searchParams.set("song", song.id);
       const link = document.createElement("a");
-      link.href = url.href;
-      link.textContent = "Lien";
-      link.setAttribute("aria-label", `Lien · ${song.title || "Untitled"}`);
+      link.href = gameUrl.href;
+      link.textContent = "Link";
+      link.setAttribute("aria-label", `Link · ${song.title || "Untitled"}`);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       actions.append(link);
     }
     const edit = document.createElement("button");
     edit.type = "button";
-    edit.textContent = "Modifier";
-    edit.setAttribute("aria-label", `Modifier · ${song.title || "Untitled"}`);
+    edit.textContent = "Edit";
+    edit.setAttribute("aria-label", `Edit · ${song.title || "Untitled"}`);
     edit.onclick = () => editSong(song);
     actions.append(edit);
     cell.append(actions);
     row.append(cell);
-    byId("catalogue-rows").append(row);
+    rows.append(row);
   }
+  byId("catalogue-rows").replaceChildren(rows);
 }
 
 /*____________________________________ EDITOR ACTIONS ____________________________________*/
@@ -235,10 +236,15 @@ function renderTable() {
 byId("lyrics-editor").oninput = saveSong;
 byId("add").onclick = () => {
   dirty = true;
+  const ids = new Set(catalogue.map((song) => song.id));
+  let id;
+  do {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(6)), (byte) =>
+      byte.toString(16).padStart(2, "0"),
+    ).join("");
+  } while (ids.has(id));
   const song = {
-    id: Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) =>
-      x.toString(16).padStart(2, "0"),
-    ).join(""),
+    id,
     title: "New song",
     artist: "",
     artistType: "",

@@ -4,7 +4,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101010" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <script src="js/theme.js"></script>
   <meta name="description"
     content="Guess the song one word at a time. Uncover hidden lyrics, find the title, and share your score. Play the daily challenge or a random track." />
   <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
@@ -45,10 +46,16 @@
     </p>
   </noscript>
   <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a><button id="help"
-      class="quiet">
-      How to play <span aria-hidden="true">?</span>
-    </button>
+    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="header-action" type="button" hidden>
+        <svg aria-hidden="true"><use href="assets/icons.svg#dark"/></svg>
+      </button>
+      <button id="help" class="header-action" type="button" aria-label="How to play"
+        title="How to play" aria-haspopup="dialog" aria-controls="help-dialog">
+        <svg aria-hidden="true"><use href="assets/icons.svg#help"/></svg>
+      </button>
+    </div>
   </header>
   <main>
     <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
@@ -56,20 +63,11 @@
       <nav aria-label="Game mode">
         <a id="daily-link" class="tab" href="./">
           <span>Daily</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-            fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-          </svg>
+          <svg aria-hidden="true"><use href="assets/icons.svg#daily"/></svg>
         </a>
-        <button id="random" class="tab">
+        <button id="random" class="tab" type="button">
           <span>Random</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-            fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <path
-              d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
-          </svg>
+          <svg aria-hidden="true"><use href="assets/icons.svg#random"/></svg>
         </button>
       </nav>
       <span id="edition" class="eyebrow">A daily music guessing game</span>
