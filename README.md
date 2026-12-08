@@ -3,7 +3,7 @@
 A music guessing game inspired by [Pedantle](https://pedantle.certitudes.org/).
 The lyrics are there. The words are hidden. Find the song, one guess at a time.
 
-Built with HTML, CSS and vanilla JavaScript, with a monochrome interface and a
+Built with HTML, CSS and vanilla JavaScript, with yellow accents and a
 JSON catalogue. No framework, database or build step required.
 
 ## Play

@@ -3,7 +3,7 @@ import { validateSongs, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongI
 /*____________________________________ EDITOR STATE ____________________________________*/
 
 const byId = (id) => document.getElementById(id);
-let catalogue;
+let catalogue = [];
 let current = null;
 let dirty = false;
 byId("add").disabled = byId("export").disabled = true;
@@ -116,6 +116,10 @@ function songLabel(song) {
   return `${song.title || "Untitled"}${missingInfo(song).length ? " *" : ""}`;
 }
 
+function tableValues(song) {
+  return [songLabel(song), song.artist, song.year, song.difficulty ?? DEFAULT_DIFFICULTY];
+}
+
 function showMissing(song) {
   const missing = missingInfo(song);
   byId("missing-info").textContent = missing.length
@@ -124,11 +128,13 @@ function showMissing(song) {
 }
 
 function saveSong() {
-  if (!catalogue || current === null) {
+  if (current === null) {
     return;
   }
   dirty = true;
   const song = current;
+  const previousValues = tableValues(song);
+  const previousId = song.id;
   for (const name of fields) {
     const value = byId(`field-${name}`).value;
     if (PLATFORMS.includes(name)) {
@@ -141,7 +147,9 @@ function saveSong() {
   song.lyrics = byId("lyrics-editor").value;
   byId("song-editor-title").textContent = song.title || "Untitled";
   showMissing(song);
-  renderTable();
+  if (previousId !== song.id || tableValues(song).some((value, index) => value !== previousValues[index])) {
+    renderTable();
+  }
 }
 
 function renderSong() {
@@ -179,19 +187,19 @@ function editSong(song) {
 /*____________________________________ SHAREABLE SONG LINKS ____________________________________*/
 
 function renderTable() {
-  const count = catalogue.songs.length;
+  const count = catalogue.length;
   const countLabel = `${count} song${count === 1 ? "" : "s"}`;
   if (byId("catalogue-count").textContent !== countLabel) {
     byId("catalogue-count").textContent = countLabel;
   }
   byId("catalogue-rows").replaceChildren();
-  const songs = [...catalogue.songs].sort((a, b) =>
+  const songs = [...catalogue].sort((a, b) =>
     (a.artist || "").localeCompare(b.artist || "", "en", { sensitivity: "base" }) ||
     (a.title || "").localeCompare(b.title || "", "en", { sensitivity: "base" }),
   );
   for (const song of songs) {
     const row = document.createElement("tr");
-    for (const value of [songLabel(song), song.artist, song.year, song.difficulty ?? DEFAULT_DIFFICULTY]) {
+    for (const value of tableValues(song)) {
       const cell = document.createElement("td");
       cell.textContent = value || "—";
       row.append(cell);
@@ -243,13 +251,13 @@ byId("add").onclick = () => {
     lyrics: "",
     links: {},
   };
-  catalogue.songs.push(song);
+  catalogue.push(song);
   renderTable();
   editSong(song);
 };
 byId("export").onclick = () => {
   try {
-    const data = [...catalogue.songs].sort(compareTitles);
+    const data = [...catalogue].sort(compareTitles);
     validateSongs(data);
     const url = URL.createObjectURL(
       new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }),
@@ -283,8 +291,9 @@ try {
   ) {
     throw Error("Invalid song catalogue.");
   }
-  catalogue = { songs };
+  catalogue = songs;
   byId("add").disabled = byId("export").disabled = false;
+  byId("status").textContent = "";
   renderSong();
   renderTable();
 } catch (error) {

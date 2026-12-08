@@ -2,10 +2,20 @@
 
 :root {
   color-scheme: light;
-  --ink: #151515;
-  --muted: #666;
-  --line: #dedede;
-  --paper: #fafafa;
+  --ink: #27231d;
+  --muted: #655e54;
+  --line: #ded6c9;
+  --paper: #f7f3eb;
+  --surface: #fffcf6;
+  --gold: #986220;
+  --yellow: #ffce37;
+  --yellow-wash: #ffe88a;
+  --panel-edge: #d3c7b5;
+  --control-edge: #978774;
+  --radius-panel: 10px;
+  --radius-control: 6px;
+  --shadow-panel: 4px 4px 0 var(--panel-edge);
+  --shadow-control: 2px 2px 0 var(--panel-edge);
 
   --font-primary: "DM Sans", Arial, sans-serif;
   --font-display: "Space Grotesk", sans-serif;
@@ -30,7 +40,7 @@ body {
 
 .game-page,
 .admin-page {
-  background-image: radial-gradient(#15151512 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#655e5415 0.7px, transparent 0.7px);
   background-size: 16px 16px;
 }
 
@@ -49,12 +59,13 @@ body {
   border: 1px solid var(--ink);
   border-radius: 999px;
   padding: 8px 16px;
-  background: white;
+  background: var(--surface);
 }
 
 .game-page #help:hover,
 .admin-page .editor-back:hover {
-  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--paper);
+  box-shadow: var(--shadow-control);
 }
 
 button {
@@ -156,29 +167,27 @@ label {
 .primary {
   padding: 11px 15px;
 
-  color: white;
+  color: var(--surface);
   font-size: 14px;
 
-  background: #151515;
-  border: 1px solid #151515;
-  border-radius: 5px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-control);
   min-height: 44px;
   font-weight: 600;
-  box-shadow: 2px 2px 0 #aaa;
+  box-shadow: var(--shadow-control);
   transition:
     transform 140ms ease,
     box-shadow 140ms ease;
 }
 
-.primary:not(:disabled):hover,
-.input-row button:not(:disabled):hover {
+.primary:not(:disabled):hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #999;
+  background: #40382d;
 }
 
-.primary:not(:disabled):active,
-.input-row button:not(:disabled):active {
-  transform: translate(1px, 1px);
+.primary:not(:disabled):active {
+  transform: translate(2px, 2px);
   box-shadow: none;
 }
 
@@ -240,10 +249,10 @@ label {
   display: flex;
   gap: 4px;
 
-  background: white;
-  border-radius: 7px;
-  border: 1px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--panel-edge);
+  box-shadow: var(--shadow-control);
 }
 
 .tab {
@@ -273,17 +282,13 @@ label {
 }
 
 .tab.active {
-  color: white;
-
-  background: #151515;
-
-  svg {
-    stroke: white;
-  }
+  color: var(--ink);
+  background: var(--yellow-wash);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 .tab:not(.active):hover {
-  background: #ededed;
+  background: var(--paper);
 }
 
 .topline>.eyebrow {
@@ -339,19 +344,19 @@ main {
 .game {
   padding: 30px;
 
-  border: 1px solid var(--ink);
-  border-radius: 10px;
-  background: white;
-  box-shadow: 5px 5px 0 #d5d5d5;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .guess-panel {
   padding: 26px;
 
-  border: 1px solid var(--ink);
-  border-radius: 10px;
-  background: white;
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .panel-heading {
@@ -366,7 +371,7 @@ main {
   font-size: 12px;
   padding: 6px 9px;
   font-family: var(--font-mono);
-  background: #f0f0f0;
+  background: var(--paper);
   border-radius: 4px;
 }
 
@@ -378,20 +383,22 @@ main {
   appearance: none;
   border: 0;
   border-radius: 0;
-  color: var(--ink);
-  background: #e7e7e7;
+  color: var(--yellow);
+  background: var(--line);
 }
 
 .lyric-progress::-webkit-progress-bar {
-  background: #e7e7e7;
+  background: var(--line);
 }
 
 .lyric-progress::-webkit-progress-value {
-  background: var(--ink);
+  background: var(--yellow);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 .lyric-progress::-moz-progress-bar {
-  background: var(--ink);
+  background: var(--yellow);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 .game-page[data-game-state="won"] .game {
@@ -537,9 +544,9 @@ main {
 
   text-align: right;
 
-  border: 1px dashed #aaa;
-  border-radius: 8px;
-  background: var(--paper);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
 }
 
 .track-metadata>div {
@@ -663,7 +670,7 @@ main {
 
   color: transparent;
 
-  background: #191919;
+  background: var(--ink);
   border-radius: 3px;
 
   user-select: none;
@@ -673,9 +680,9 @@ main {
   padding: 0 3px;
   min-width: 24px;
 
-  background: #f0f0f0;
+  background: var(--paper);
   border-radius: 3px;
-  box-shadow: inset 0 -2px 0 #bcbcbc;
+  box-shadow: inset 0 -2px 0 var(--panel-edge);
 }
 
 button.masked {
@@ -720,14 +727,12 @@ button.masked.show-count {
 }
 
 .word.newly-revealed {
-  color: #fff;
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 
-  background: #151515;
-  outline: 2px solid #151515;
-  outline-offset: 2px;
-  box-shadow: none;
+  background: var(--yellow);
+  box-shadow: inset 0 -2px 0 var(--gold);
 }
 
 @media (forced-colors: active) {
@@ -859,9 +864,9 @@ button.masked.show-count {
   letter-spacing: 1px;
   color: var(--ink);
   padding: 5px 7px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--panel-edge);
   border-radius: 3px;
-  transform: rotate(-3deg);
+  background: var(--paper);
 }
 
 .input-row {
@@ -870,34 +875,19 @@ button.masked.show-count {
   display: flex;
   gap: 4px;
 
-  border: 2px solid var(--ink);
-  border-radius: 7px;
-  background: #fafafa;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-control);
+  background: var(--paper);
   transition: box-shadow 140ms ease;
 }
 
 .input-row:focus-within {
-  box-shadow: 3px 3px 0 #b8b8b8;
+  border-color: var(--gold);
+  box-shadow: var(--shadow-control);
 }
 
 .input-row input:focus-visible {
   outline-offset: -2px;
-}
-
-.input-row button {
-  padding: 11px 15px;
-
-  color: white;
-  font-size: 14px;
-
-  background: #151515;
-  border: 1px solid #151515;
-  border-radius: 4px;
-  min-height: 44px;
-  font-weight: 600;
-  transition:
-    transform 140ms ease,
-    box-shadow 140ms ease;
 }
 
 .feedback {
@@ -1093,8 +1083,10 @@ dialog {
 
   overflow-y: auto;
 
-  border: 1px solid #ccc;
-  border-radius: 8px;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
 }
 
 dialog::backdrop {
@@ -1159,7 +1151,6 @@ footer {
   padding: 32px 24px 40px;
 
   justify-content: space-between;
-  flex-wrap: wrap;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -1283,10 +1274,10 @@ footer .footer-credit {
 .editor-panel {
   padding: 30px;
 
-  border: 1px solid var(--ink);
-  border-radius: 10px;
-  background: white;
-  box-shadow: 5px 5px 0 #d5d5d5;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .editor-toolbar {
@@ -1323,17 +1314,17 @@ footer .footer-credit {
   font: inherit;
   font-size: 16px;
 
-  border: 1px solid var(--ink);
-  border-radius: 7px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-control);
   background: var(--paper);
 }
 
-.editor input {
+.editor input,
+.editor select {
   min-height: 48px;
 }
 
 .editor select {
-  min-height: 48px;
   padding-right: 40px;
 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23151515' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -1357,7 +1348,7 @@ footer .footer-credit {
 .editor textarea:focus-visible {
   outline: 3px solid #777;
   outline-offset: 3px;
-  box-shadow: 3px 3px 0 #b8b8b8;
+  box-shadow: var(--shadow-control);
 }
 
 .editor-hint {
@@ -1405,8 +1396,6 @@ footer .footer-credit {
 
   .editor-panel {
     padding: 22px;
-
-    box-shadow: 3px 3px 0 #aaa;
   }
 
   .editor-toolbar {
@@ -1468,17 +1457,17 @@ footer .footer-credit {
 
 @media (max-width: 760px) {
 
-  .game,
-  .guess-panel {
-    box-shadow: 3px 3px 0 #aaa;
-  }
-
   .counter {
     padding-bottom: 16px;
   }
 }
 
 @media (forced-colors: active) {
+  .tab.active {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+
   .lyric-progress {
     border: 1px solid CanvasText;
   }
@@ -1488,7 +1477,7 @@ footer .footer-credit {
 .auto-hint-icon {
   display: inline-block;
 
-  color: var(--ink);
+  color: var(--gold);
   font-size: 15px;
   line-height: 1;
   vertical-align: middle;
@@ -1544,9 +1533,9 @@ footer .footer-credit {
   display: inline-flex;
   align-items: center;
   padding: 5px 9px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  background: white;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-control);
+  background: var(--surface);
   color: var(--ink);
   font: inherit;
   text-decoration: none;
@@ -1555,6 +1544,7 @@ footer .footer-credit {
 
 .catalogue-actions > :hover {
   background: var(--paper);
+  box-shadow: var(--shadow-control);
 }
 
 .catalogue-scroll:focus-visible {

@@ -16,7 +16,7 @@ export const words = (text) => text.match(/[\p{L}\p{N}]+/gu) || [];
 // Prepared groups are immutable during a game; cache lookups for long lyrics.
 const equivalenceIndexes = new WeakMap();
 const fragmentCaches = new WeakMap();
-export function groupFor(word, groups) {
+function groupFor(word, groups) {
   let index = equivalenceIndexes.get(groups);
   if (!index) {
     index = new Map();
@@ -30,7 +30,7 @@ export function groupFor(word, groups) {
   return index.get(key) || [key];
 }
 // A submitted contraction is one guess, but reveals each visible fragment.
-export function guessFragments(input, groups) {
+function guessFragments(input, groups) {
   let cache = fragmentCaches.get(groups);
   if (!cache) {
     cache = new Map();
@@ -49,9 +49,9 @@ export function guessFragments(input, groups) {
   return cache.get(key);
 }
 
-export function covered(word, guesses, groups) {
+export function createCoverage(guesses, groups) {
   const revealed = new Set(guesses.flatMap((guess) => guessFragments(guess, groups)));
-  return guessFragments(word, groups).every((fragment) =>
+  return (word) => guessFragments(word, groups).every((fragment) =>
     groupFor(fragment, groups).some((equivalent) => revealed.has(equivalent)),
   );
 }
@@ -60,8 +60,9 @@ export function covered(word, guesses, groups) {
 
 export function evaluate(song, entries, groups) {
   const guesses = entries.map((entry) => entry.text);
-  const won = words(song.title).every((word) => covered(word, guesses, groups));
-  const artistFound = won || words(song.artist).every((word) => covered(word, guesses, groups));
+  const isCovered = createCoverage(guesses, groups);
+  const won = words(song.title).every(isCovered);
+  const artistFound = won || words(song.artist).every(isCovered);
   return { won, artistFound, guesses };
 }
 
@@ -71,18 +72,20 @@ export function submit(song, entries, input, groups) {
     return { error: "Enter one word at a time. No guess counted." };
   }
   const guesses = entries.map((entry) => entry.text);
-  if (guessFragments(text, groups).every((fragment) => covered(fragment, guesses, groups))) {
+  const wasCovered = createCoverage(guesses, groups);
+  if (guessFragments(text, groups).every(wasCovered)) {
     return { error: "Already guessed — no extra guess counted." };
   }
   const fullTitle = normalize(song.title) === text;
+  const matchesGuess = createCoverage([text], groups);
   const hits = words(song.title + "\n" + song.artist + "\n" + song.lyrics).filter(
-    (word) => !covered(word, guesses, groups) && covered(word, [text], groups),
+    (word) => !wasCovered(word) && matchesGuess(word),
   ).length;
+  const artistWords = words(song.artist);
   const artistCompleted =
-    !evaluate(song, entries, groups).artistFound &&
-    words(song.artist).every((word) =>
-      covered(word, [...entries.map((entry) => entry.text), text], groups),
-    );
+    !words(song.title).every(wasCovered) &&
+    !artistWords.every(wasCovered) &&
+    artistWords.every(createCoverage([...guesses, text], groups));
   const label = fullTitle
     ? "Title found"
     : artistCompleted

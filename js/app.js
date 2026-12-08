@@ -1,6 +1,6 @@
 import {
   words,
-  covered,
+  createCoverage,
   evaluate,
   submit,
   dailySong,
@@ -143,7 +143,7 @@ async function start() {
   const edition = randomMode
     ? `Random track / ${song.id}`
     : `Daily track / ${date}`;
-  byId("edition").textContent = `${edition} · ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
+  byId("edition").textContent = `${edition} / ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
   const openRandomSong = () => {
     const choices = songs.filter((item) => item.id !== song.id);
     const next = choices.length
@@ -157,7 +157,7 @@ async function start() {
 
   /*____________________________________ PUZZLE RENDERING ____________________________________*/
 
-  function mask(text, won, guesses, context) {
+  function mask(text, revealAll, isCovered, context) {
     const fragment = document.createDocumentFragment();
     const tokens = text.split(/([\p{L}\p{N}]+)/gu);
     tokens.forEach((token, index) => {
@@ -175,14 +175,11 @@ async function start() {
         }
         return;
       }
-      const visible = won || covered(token, guesses, groups);
+      const guessed = isCovered(token);
+      const visible = revealAll || guessed;
       const span = document.createElement(visible ? "span" : "button");
       span.className = `word ${visible ? "revealed" : "masked"}`;
-      if (
-        highlightBefore &&
-        covered(token, guesses, groups) &&
-        !covered(token, highlightBefore, groups)
-      ) {
+      if (guessed && highlightBefore && !highlightBefore(token)) {
         span.classList.add("newly-revealed");
       }
       const length = Array.from(token.normalize("NFC")).length;
@@ -219,6 +216,7 @@ async function start() {
   }
   function render() {
     const state = evaluate(song, entries, groups);
+    const isCovered = createCoverage(state.guesses, groups);
     const ended = state.won || gaveUp;
     document.body.dataset.gameState = state.won
       ? "won"
@@ -228,11 +226,11 @@ async function start() {
     byId("count").textContent = byId("history-count").textContent =
       entries.length;
     byId("title").replaceChildren(
-      mask(song.title, ended, state.guesses, "Title"),
+      mask(song.title, ended, isCovered, "Title"),
     );
     byId("artist").replaceChildren(
       document.createTextNode("By "),
-      mask(song.artist, ended || state.artistFound, state.guesses, "Artist"),
+      mask(song.artist, ended || state.artistFound, isCovered, "Artist"),
     );
     const lyricsScroll = byId("lyrics").scrollLeft;
     byId("lyrics").replaceChildren();
@@ -250,7 +248,7 @@ async function start() {
           mask(
             line,
             ended || firstLineHint,
-            state.guesses,
+            isCovered,
             `Lyrics, line ${index + 1}`,
           ),
         );
@@ -268,14 +266,11 @@ async function start() {
       byId("lyrics").append(div);
     }
     byId("lyrics").scrollLeft = lyricsScroll;
-    const total = lyricWords;
-    const found = total.filter((word) =>
-      covered(word, state.guesses, groups),
-    ).length;
-    byId("progress").textContent = `${found} / ${total.length} words found`;
-    byId("lyric-progress").max = Math.max(total.length, 1);
+    const found = lyricWords.filter(isCovered).length;
+    byId("progress").textContent = `${found} / ${lyricWords.length} words found`;
+    byId("lyric-progress").max = Math.max(lyricWords.length, 1);
     byId("lyric-progress").value = found;
-    byId("lyric-progress").hidden = total.length === 0;
+    byId("lyric-progress").hidden = lyricWords.length === 0;
     byId("first-line-hint").hidden = firstLineIndex < 0;
     byId("first-line-text").textContent =
       ended || entries.length >= HINT_THRESHOLDS.firstLine
@@ -356,7 +351,7 @@ async function start() {
       byId("guess").select();
       return;
     }
-    highlightBefore = entries.map((entry) => entry.text);
+    highlightBefore = createCoverage(entries.map((entry) => entry.text), groups);
     entries.push(result.entry);
     saveProgress();
     byId("guess").value = "";
