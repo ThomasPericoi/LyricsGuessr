@@ -179,8 +179,6 @@ button:disabled {
 }
 
 label {
-  margin-bottom: 12px;
-
   display: block;
 
   font-weight: 600;
@@ -275,6 +273,37 @@ label {
   border-radius: var(--radius-control);
   border: 1px solid var(--panel-edge);
   box-shadow: var(--shadow-control);
+}
+
+.random-filter {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+
+  & select {
+    min-height: 44px;
+    padding: 8px 12px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    background: var(--surface);
+    border: 1px solid var(--control-edge);
+    border-radius: var(--radius-control);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--gold);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--control-edge);
+      outline-offset: 3px;
+    }
+  }
 }
 
 .tab {

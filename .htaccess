@@ -1,0 +1,6 @@
+# Revalidate app files so HTML, scripts and catalogue updates stay in sync.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json|svg)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

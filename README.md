@@ -281,3 +281,11 @@ the browser, without server-side validation.
 Inspired by [Pedantle](https://pedantle.certitudes.org/).
 
 I don't own the rights of anything in this game.
+
+### Random decades
+
+In random mode, choose **All decades** or a decade represented in the catalogue.
+Changing the selection starts a matching track. The choice is saved locally and
+used for the next random track. Each selection cycles through tracks without
+repeats before starting over; this history is stored in the browser. The daily
+challenge remains the same for everyone.

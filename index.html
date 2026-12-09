@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>LyricsGuessr - A daily music guessing game</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261209-decades" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=20261209-decades"></script>
 </head>
 
 <body class="game-page">
@@ -65,7 +65,7 @@
     <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
     <div class="topline">
       <nav aria-label="Game mode">
-        <a id="daily-link" class="tab" href="./">
+        <a id="daily-link" class="tab" href="?daily=">
           <span>Daily</span>
           <svg aria-hidden="true">
             <use href="assets/icons.svg#daily" />
@@ -79,6 +79,12 @@
         </button>
       </nav>
       <span id="edition" class="eyebrow">A daily music guessing game</span>
+    </div>
+    <div id="random-filter" class="random-filter" hidden>
+      <label for="random-decade">Random decade</label>
+      <select id="random-decade" aria-label="Choose a decade and start a random track">
+        <option value="all">All decades</option>
+      </select>
     </div>
     <p id="new-daily" class="notice" hidden>
       A new daily track is available. <a href="./">Play today's game</a>.

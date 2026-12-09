@@ -74,6 +74,18 @@ async function start() {
   const params = new URLSearchParams(location.search);
   const randomMode = params.has("song");
   const today = dateInZone(daily.timezone);
+  const dailyURL = () => {
+    const url = new URL(location.href);
+    url.search = new URLSearchParams({ daily: dateInZone(daily.timezone) });
+    url.hash = "";
+    return url;
+  };
+  const dailyLink = byId("daily-link");
+  dailyLink.href = dailyURL().href;
+  // Refresh the date at click time, including tabs left open across midnight.
+  dailyLink.addEventListener("click", () => {
+    dailyLink.href = dailyURL().href;
+  });
   const date = params.get("daily") || today;
   if (!randomMode && !validDate(date)) {
     throw new Error("Invalid challenge date.");
@@ -180,16 +192,80 @@ async function start() {
     : `Daily track / ${date}`;
   byId("edition").textContent = `${edition} / ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
   const randomSongs = songs.filter((item) => words(item.lyrics).length > 0);
-  const openRandomSong = () => {
-    const choices = randomSongs.filter((item) => item.id !== song.id);
-    const next = choices.length
-      ? choices[Math.floor(Math.random() * choices.length)]
-      : song;
-    location.href = `?song=${encodeURIComponent(next.id)}`;
+  const decades = [...new Set(randomSongs.map((item) => String(Math.floor(item.year / 10) * 10)))].sort();
+  const decadeSelect = byId("random-decade");
+  const preferenceKey = "lyricsguessr:random-decade";
+  let selectedDecade = "all";
+  try {
+    selectedDecade = localStorage.getItem(preferenceKey) || "all";
+  } catch {
+    // Filtering still works when browser storage is unavailable.
+  }
+  if (params.has("decade")) selectedDecade = params.get("decade");
+  if (!decades.includes(selectedDecade)) selectedDecade = "all";
+  for (const decade of decades) {
+    const option = document.createElement("option");
+    option.value = decade;
+    option.textContent = `${decade}s`;
+    decadeSelect?.append(option);
+  }
+  if (decadeSelect) decadeSelect.value = selectedDecade;
+  const randomFilter = byId("random-filter");
+  if (randomFilter) randomFilter.hidden = !randomMode;
+  const pool = () => randomSongs.filter((item) => selectedDecade === "all" ||
+    Math.floor(item.year / 10) * 10 === Number(selectedDecade));
+  const historyKey = () => `lyricsguessr:random-history:${selectedDecade}`;
+  const readHistory = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(historyKey()) || "[]");
+      const availableIds = new Set(pool().map((item) => item.id));
+      return new Set(Array.isArray(saved) ? saved.filter((id) => availableIds.has(id)) : []);
+    } catch {
+      return new Set();
+    }
   };
+  const saveHistory = (seen) => {
+    try {
+      localStorage.setItem(historyKey(), JSON.stringify([...seen]));
+    } catch {
+      // A random track remains available without persistent history.
+    }
+  };
+  if (randomMode && pool().some((item) => item.id === song.id)) {
+    const seen = readHistory();
+    seen.add(song.id);
+    saveHistory(seen);
+  }
+  const openRandomSong = () => {
+    const available = pool();
+    if (!available.length) return;
+    let seen = readHistory();
+    let choices = available.filter((item) => item.id !== song.id && !seen.has(item.id));
+    if (!choices.length) {
+      seen = new Set();
+      choices = available.filter((item) => item.id !== song.id);
+    }
+    const next = choices.length ? choices[Math.floor(Math.random() * choices.length)] : available[0];
+    // Record a track on arrival, not before a navigation that may fail.
+    saveHistory(seen);
+    const query = new URLSearchParams({ song: next.id, decade: selectedDecade });
+    location.href = `?${query}`;
+  };
+  if (decadeSelect) {
+    decadeSelect.onchange = () => {
+      selectedDecade = decadeSelect.value;
+      try {
+        localStorage.setItem(preferenceKey, selectedDecade);
+      } catch {
+        // The URL preserves the choice for the next track.
+      }
+      openRandomSong();
+    };
+  }
   byId("random").onclick = openRandomSong;
+  byId("random").disabled = randomSongs.length === 0;
   byId("next-random").onclick = openRandomSong;
-  byId("next-random").hidden = !randomSongs.some((item) => item.id !== song.id);
+  byId("next-random").hidden = !pool().some((item) => item.id !== song.id);
 
   let nextDaily;
   let countdownTimer;
