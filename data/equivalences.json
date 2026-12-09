@@ -9,14 +9,6 @@
     "dem"
   ],
   [
-    "got",
-    "get",
-    "getting",
-    "gettin",
-    "gotta",
-    "gonna"
-  ],
-  [
     "be",
     "am",
     "is",
@@ -75,17 +67,14 @@
   [
     "feat",
     "featuring",
-    "ft",
-    "feature"
+    "ft"
   ],
   [
     "rising",
     "risin",
     "rise",
     "rises",
-    "rose",
-    "risen",
-    "roses"
+    "risen"
   ],
   [
     "singing",
@@ -274,7 +263,8 @@
     "go",
     "goes",
     "went",
-    "gone"
+    "gone",
+    "gonna"
   ],
   [
     "holding",
@@ -566,11 +556,7 @@
     "because",
     "cause",
     "cuz",
-    "becah",
-    "causes",
-    "caused",
-    "causing",
-    "causin"
+    "becah"
   ],
   [
     "about",
@@ -3048,5 +3034,9 @@
   [
     "pretender",
     "pretenders"
+  ],
+  [
+    "rose",
+    "roses"
   ]
 ]

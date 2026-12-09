@@ -179,8 +179,9 @@ async function start() {
     ? `Random track / ${song.id}`
     : `Daily track / ${date}`;
   byId("edition").textContent = `${edition} / ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
+  const randomSongs = songs.filter((item) => words(item.lyrics).length > 0);
   const openRandomSong = () => {
-    const choices = songs.filter((item) => item.id !== song.id);
+    const choices = randomSongs.filter((item) => item.id !== song.id);
     const next = choices.length
       ? choices[Math.floor(Math.random() * choices.length)]
       : song;
@@ -188,7 +189,7 @@ async function start() {
   };
   byId("random").onclick = openRandomSong;
   byId("next-random").onclick = openRandomSong;
-  byId("next-random").hidden = songs.length < 2;
+  byId("next-random").hidden = !randomSongs.some((item) => item.id !== song.id);
 
   let nextDaily;
   let countdownTimer;

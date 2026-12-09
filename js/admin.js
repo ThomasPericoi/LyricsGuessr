@@ -10,6 +10,7 @@ const editButtons = new Map();
 const songEditor = byId("song-editor");
 let dirty = false;
 let dailyDirty = false;
+let refreshDailyCatalogue = () => {};
 byId("add").disabled = byId("export").disabled = true;
 window.addEventListener("beforeunload", (event) => {
   if (dirty || dailyDirty) {
@@ -88,8 +89,8 @@ for (const name of fields) {
   input.disabled = true;
   if (name === "year") {
     input.type = "number";
-    input.min = "1950";
-    input.max = "2050";
+    input.min = "1";
+    input.max = "9999";
     input.step = "1";
   } else if (PLATFORMS.includes(name)) {
     input.type = "url";
@@ -239,6 +240,7 @@ function renderTable() {
     rows.append(row);
   }
   byId("catalogue-rows").replaceChildren(rows);
+  refreshDailyCatalogue();
 }
 
 /*____________________________________ EDITOR ACTIONS ____________________________________*/
@@ -325,8 +327,8 @@ try {
 /*____________________________________ DAILY CHALLENGE ____________________________________*/
 
 try {
-  // Daily IDs refer to the catalogue currently served by the site.
-  const tracks = [...catalogue];
+  // Keep daily choices in sync with catalogue edits and additions.
+  const tracks = catalogue;
   if (!tracks.length) {
     throw Error("Load the song catalogue before editing the daily challenge.");
   }
@@ -346,12 +348,26 @@ try {
     .filter((song) => validSongId(song.id) && missingInfo(song).length === 0)
     .map(({ id }) => id));
 
-  for (const song of tracks.filter(({ id }) => validSongId(id)).sort(compareTitles)) {
-    const option = document.createElement("option");
-    option.value = song.id;
-    option.textContent = titles.get(song.id);
-    track.append(option);
-  }
+  refreshDailyCatalogue = () => {
+    const selected = track.value;
+    titles.clear();
+    const options = document.createDocumentFragment();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Choose a track";
+    options.append(placeholder);
+    for (const song of tracks.filter(({ id }) => validSongId(id)).sort(compareTitles)) {
+      titles.set(song.id, `${song.title} - ${song.artist}`);
+      if (missingInfo(song).length) continue;
+      const option = document.createElement("option");
+      option.value = song.id;
+      option.textContent = titles.get(song.id);
+      options.append(option);
+    }
+    track.replaceChildren(options);
+    track.value = selected;
+    showDay();
+  };
 
   function showDay() {
     const day = date.value;
@@ -369,7 +385,7 @@ try {
   };
   byId("daily-form").onsubmit = (event) => {
     event.preventDefault();
-    if (!validDate(date.value) || !titles.has(track.value)) {
+    if (!validDate(date.value) || !completeTrackIds().has(track.value)) {
       status.textContent = "Choose a valid date and track.";
       return;
     }
@@ -397,6 +413,9 @@ try {
       const other = Math.floor(Math.random() * (index + 1));
       [rotation[index], rotation[other]] = [rotation[other], rotation[index]];
     }
+    const today = dateInZone(daily.timezone);
+    const todayId = dailySong(daily, today);
+    if (rotation.includes(todayId)) schedule[today] = todayId;
     daily.rotation = rotation;
     dailyDirty = true;
     showDay();
@@ -414,9 +433,16 @@ try {
       if (!data.rotation.length) {
         throw Error("No complete songs in the rotation. Complete a song and refresh the rotation before exporting.");
       }
+      const today = dateInZone(daily.timezone);
+      const todayId = dailySong(daily, today);
+      if (completeIds.has(todayId)) data.schedule[today] = todayId;
       validateSongs(tracks.filter(({ id }) => completeIds.has(id)));
       validateDaily(data, tracks);
       downloadJson("daily.json", data);
+      daily.rotation = data.rotation;
+      for (const day of Object.keys(schedule)) delete schedule[day];
+      Object.assign(schedule, data.schedule);
+      date.oninput();
       dailyDirty = false;
       status.textContent = `Exported daily.json with ${data.rotation.length} complete tracks in rotation. Incomplete songs were excluded from the rotation and scheduled dates.`;
     } catch (error) {
@@ -425,6 +451,7 @@ try {
   };
 
   date.value = dateInZone(daily.timezone);
+  refreshDailyCatalogue();
   date.oninput();
   byId("daily-timezone").textContent = `Time zone · ${daily.timezone}`;
   status.textContent = "";

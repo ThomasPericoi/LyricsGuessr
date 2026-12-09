@@ -21,7 +21,6 @@ JSON catalogue. No framework, database or build step required.
 - Spoiler-free results with copy and native sharing options.
 - Music platform links at the end of a game.
 - A catalogue editor with JSON export.
-- Responsive layouts, keyboard navigation and reduced-motion support.
 - Light and dark themes that follow the browser until a theme is selected.
 
 ## How to play
@@ -112,14 +111,14 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `emojiEasy` | An easier or complementary emoji, revealed at 100 guesses |
 | `genre` | Musical genre shown as a hint |
 | `difficulty` | `Easy`, `Medium` or `Hard`, based on familiarity and how hard the title is to guess. Defaults to `Medium` when omitted. |
-| `year` | Album release year, stored as a number |
+| `year` | Song release year, stored as a number |
 | `album` | Album name |
 | `lyrics` | Lyrics with `\n` line breaks |
 | `links` | Optional HTTPS links to music platforms |
 
 Platform buttons appear only when their URLs are supplied. Songs with empty
-lyrics remain playable as title-only puzzles. The random mode draws from the
-full catalogue; the daily rotation is maintained separately.
+lyrics remain playable as title-only puzzles. The random mode draws from songs with lyrics; the daily rotation is maintained
+separately.
 
 The editor generates 12-character hexadecimal IDs for new entries. Keep IDs
 unchanged when editing metadata to preserve existing challenge links.
@@ -164,7 +163,10 @@ variations rather than broad synonyms.
 
 [`data/daily.json`](data/daily.json) contains the rotation and optional overrides.
 In the admin's **Daily challenge** section, choose a date and track to schedule
-an override, or use **Shuffle rotation** to reorder the songs with lyrics.
+an override, or use **Shuffle rotation** to shuffle complete songs. Completeness includes
+metadata, lyrics and all three platform links. Exports exclude incomplete songs
+from both the rotation and scheduled dates. Shuffling or filtering preserves
+today’s track when it is complete.
 Export `daily.json` and replace `data/daily.json` to apply the changes.
 
 ```json
