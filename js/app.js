@@ -19,7 +19,19 @@ import {
 
 /*____________________________________ CONFIG ____________________________________*/
 
-const HINT_THRESHOLDS = { titleWords: 10, genre: 20, artistType: 30, year: 40, emoji: 50, lastLine: 70, album: 80, firstLine: 90, emojiEasy: 100 };
+const HINT_THRESHOLDS = { titleWords: 10, genre: 20, artistType: 30, year: 40, emoji: 50, initial: 60, lastLine: 70, album: 80, firstLine: 90, emojiEasy: 100 };
+const HINT_LABELS = {
+  titleWords: "Title words in the lyrics",
+  genre: "Genre",
+  artistType: "Artist type and origin",
+  year: "Release year",
+  emoji: "Emoji #1",
+  initial: "First letter of the title",
+  lastLine: "Last line",
+  album: "Album name",
+  firstLine: "First line",
+  emojiEasy: "Emoji #2",
+};
 const TIMING = { dailyCheck: 30000, highlight: 5000 };
 
 const byId = (id) => document.getElementById(id);
@@ -101,6 +113,7 @@ async function start() {
   const nextHint = () => Object.values(HINT_THRESHOLDS).find((threshold) => threshold > guessCount());
   let highlightBefore = null;
   let highlightTimer;
+  let previousHintCount = null;
   try {
     const raw = localStorage.getItem(key);
     let saved = [];
@@ -336,8 +349,29 @@ async function start() {
           ? `${hint.label} line revealed.`
           : `The ${hint.label.toLowerCase()} line reveals at ${HINT_THRESHOLDS[hint.key]} guesses.`;
     }
+    const initialUnlocked = ended || guessCount() >= HINT_THRESHOLDS.initial;
+    byId("initial-hint").hidden = !initialUnlocked;
+    byId("initial").textContent = initialUnlocked
+      ? Array.from(words(song.title)[0].normalize("NFC"))[0].toLocaleUpperCase("en")
+      : "";
+    const count = guessCount();
+    const upcoming = Object.entries(HINT_THRESHOLDS).find(([, threshold]) => threshold > count);
+    const unlockedHints = previousHintCount === null ? [] : Object.entries(HINT_THRESHOLDS)
+      .filter(([, threshold]) => threshold > previousHintCount && threshold <= count);
+    const hintMessages = unlockedHints.map(([name]) => `${HINT_LABELS[name]} unlocked.`);
+    if (!hintMessages.length) {
+      if (upcoming) {
+        const remaining = upcoming[1] - count;
+        hintMessages.push(`${remaining} guess${remaining === 1 ? "" : "es"} before next hint`);
+      } else {
+        hintMessages.push("All hints unlocked.");
+      }
+    }
+    byId("hint-status").hidden = ended;
+    byId("hint-status-text").textContent = hintMessages.join(" ");
+    previousHintCount = count;
     for (const [name, threshold] of Object.entries(HINT_THRESHOLDS)) {
-      if (name === "firstLine" || name === "lastLine" || name === "titleWords") {
+      if (name === "firstLine" || name === "lastLine" || name === "titleWords" || name === "initial") {
         continue;
       }
       const unlocked = ended || guessCount() >= threshold;
@@ -440,14 +474,6 @@ async function start() {
         ? "That's the one. Nicely played!"
         : result.entry.label + ".") +
       (!storageAvailable ? " Progress could not be saved." : "");
-    if (guessCount() === HINT_THRESHOLDS.titleWords && !state.won && firstLineIndex >= 0) {
-      byId("feedback").textContent += " Title words are now highlighted in the lyrics.";
-    }
-    for (const hint of lineHints) {
-      if (guessCount() === HINT_THRESHOLDS[hint.key] && !state.won && hint.index >= 0) {
-        byId("feedback").textContent += ` The ${hint.label.toLowerCase()} line has been revealed.`;
-      }
-    }
     if (state.won) {
       byId("victory-heading").focus();
     } else {

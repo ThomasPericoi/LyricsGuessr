@@ -61,8 +61,8 @@ for (const name of fields) {
       countries: "Artist country of origin",
       genre: "Genre",
       difficulty: "Difficulty",
-      emoji: "Emoji clue (50 guesses)",
-      emojiEasy: "Easier emoji clue (100 guesses)",
+      emoji: "Emoji #1 (50 guesses)",
+      emojiEasy: "Emoji #2 (100 guesses)",
       year: "Release year",
       album: "Album",
     }[name] || `${PLATFORM_LABELS[name]} link`;

@@ -159,7 +159,8 @@ button:disabled {
   background: transparent;
   transition: background-color var(--motion-fast) ease;
 
-  &:hover {
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
     text-decoration: none;
   }
 }
@@ -202,17 +203,19 @@ label {
     transform var(--motion-fast) var(--ease-out),
     box-shadow var(--motion-fast) ease,
     background-color var(--motion-fast) ease;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
+    transform: translate(-1px, -1px);
+    background: var(--ink-hover);
+  }
+
+  &:not(:disabled):active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
 }
 
-.primary:not(:disabled):hover {
-  transform: translate(-1px, -1px);
-  background: var(--ink-hover);
-}
-
-.primary:not(:disabled):active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
-}
 
 .notice {
   padding: 16px;
@@ -294,22 +297,25 @@ label {
     background-color var(--motion-fast) ease,
     color var(--motion-fast) ease,
     box-shadow var(--motion-fast) ease;
+
+  &.active {
+    color: var(--on-yellow);
+    background: var(--yellow-wash);
+    box-shadow: var(--shadow-highlight);
+  }
+
+  &:not(.active):hover,
+  &:not(.active):focus-visible {
+    background: var(--paper);
+  }
 }
 
-.tab.active {
-  color: var(--on-yellow);
-  background: var(--yellow-wash);
-  box-shadow: var(--shadow-highlight);
-}
 
 .tab svg {
   width: 16px;
   height: 16px;
 }
 
-.tab:not(.active):hover {
-  background: var(--paper);
-}
 
 .topline>.eyebrow {
   color: var(--muted);
@@ -336,12 +342,14 @@ label {
   transition:
     background-color var(--motion-fast) ease,
     box-shadow var(--motion-fast) ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--paper);
+    box-shadow: var(--shadow-control);
+  }
 }
 
-.header-action:hover {
-  background: var(--paper);
-  box-shadow: var(--shadow-control);
-}
 
 .header-action svg {
   width: 24px;
@@ -549,6 +557,15 @@ main {
   }
 }
 
+.auto-hint-icon {
+  display: inline-block;
+
+  color: var(--gold);
+  font-size: 15px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
 /*____________________________________ TRACK METADATA ____________________________________*/
 
 .song-title {
@@ -659,13 +676,31 @@ main {
   animation: fade-in var(--motion-enter) ease-out;
 }
 
-.track-emoji {
-  margin-top: 24px;
+.track-clues {
+  margin-top: 20px;
 
+  display: grid;
+  gap: 8px;
+}
+
+.initial-hint {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+
+  & strong {
+    color: var(--ink);
+    font-family: var(--font-mono);
+  }
+}
+
+.track-emoji {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 6px 12px;
 
   color: var(--muted);
   font-size: 14px;
@@ -738,6 +773,16 @@ main {
   white-space: pre;
   font-family: var(--font-mono);
   text-align: center;
+
+  &.newly-revealed {
+    color: var(--on-yellow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    background: var(--yellow);
+    box-shadow: var(--shadow-highlight);
+    animation: fade-in var(--motion-fast) var(--ease-out);
+  }
 }
 
 .masked {
@@ -787,23 +832,26 @@ button.masked {
   transition:
     color var(--motion-fast) ease,
     background-color var(--motion-fast) ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mask-hover);
+  }
+
+  &.show-count {
+    color: var(--on-mask);
+  }
+
+  &.title-word {
+    background: var(--mask-title);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--mask-title-hover);
+    }
+  }
 }
 
-button.masked:hover {
-  background: var(--mask-hover);
-}
-
-button.masked.show-count {
-  color: var(--on-mask);
-}
-
-button.masked.title-word {
-  background: var(--mask-title);
-}
-
-button.masked.title-word:hover {
-  background: var(--mask-title-hover);
-}
 
 .title-word-legend::before {
   width: 18px;
@@ -829,15 +877,6 @@ button.masked.title-word:hover {
   background: transparent;
 }
 
-.word.newly-revealed {
-  color: var(--on-yellow);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-
-  background: var(--yellow);
-  box-shadow: var(--shadow-highlight);
-  animation: fade-in var(--motion-fast) var(--ease-out);
-}
 
 @media (forced-colors: active) {
   button.masked {
@@ -987,12 +1026,13 @@ button.masked.title-word:hover {
   transition:
     border-color var(--motion-fast) ease,
     box-shadow var(--motion-fast) ease;
+
+  &:focus-within {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-control);
+  }
 }
 
-.input-row:focus-within {
-  border-color: var(--gold);
-  box-shadow: var(--shadow-control);
-}
 
 .input-row input:focus-visible {
   outline-offset: -2px;
@@ -1021,9 +1061,21 @@ button.masked.title-word:hover {
 }
 
 @media (max-width: 760px) {
+  .counter {
+    padding-bottom: 16px;
+  }
+
   #guess {
     font-size: 16px;
   }
+}
+
+.hint-status {
+  margin: 8px 0 16px;
+
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /*____________________________________ GUESS HISTORY ____________________________________*/
@@ -1256,12 +1308,13 @@ dialog .close {
   line-height: 1;
 
   border-radius: var(--radius-control);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--paper);
+  }
 }
 
-dialog .close:hover,
-dialog .close:focus-visible {
-  background: var(--paper);
-}
 
 @media (max-width: 760px) {
   dialog .close {
@@ -1270,6 +1323,16 @@ dialog .close:focus-visible {
 
     font-size: 30px;
   }
+}
+
+.hint-list {
+  padding-left: 20px;
+
+  line-height: 1.7;
+}
+
+.hint-list li+li {
+  margin-top: 6px;
 }
 
 /*____________________________________ FOOTER ____________________________________*/
@@ -1303,6 +1366,11 @@ footer {
   font-variation-settings: "wdth" 100;
   font-weight: 700;
   text-decoration: none;
+
+  &:hover .signature-logo-pupil,
+  &:focus-visible .signature-logo-pupil {
+    transform: translateX(30px);
+  }
 }
 
 .signature-logo {
@@ -1320,10 +1388,6 @@ footer {
   transition: transform var(--motion-enter) var(--ease-out);
 }
 
-.signature:focus-visible .signature-logo-pupil,
-.signature:hover .signature-logo-pupil {
-  transform: translateX(30px);
-}
 
 .signature-tagline {
   transform: scaleY(1.75) skewX(5deg);
@@ -1432,12 +1496,13 @@ footer .footer-credit {
   border-radius: var(--radius-control);
   background: var(--surface);
   text-decoration: none;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
+    background: var(--paper);
+  }
 }
 
-.editor :is(.editor-toolbar, .editor-panel-header, .editor-actions) .quiet:not(:disabled):hover,
-.editor-heading nav a:hover {
-  background: var(--paper);
-}
 
 .editor-dialog {
   max-width: 760px;
@@ -1569,80 +1634,17 @@ footer .footer-credit {
   }
 }
 
-/*____________________________________ ACCESSIBILITY ____________________________________*/
-
-[hidden] {
-  display: none !important;
-}
-
-.sr-only {
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-
-  position: absolute;
-  overflow: hidden;
-  clip-path: inset(50%);
-
-  white-space: nowrap;
-
-  border: 0;
-}
-
-.skip-link {
-  padding: 14px;
-
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 20;
-
-  color: var(--surface);
-
-  background: var(--ink);
-
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-@media (max-width: 760px) {
-
-  .counter {
-    padding-bottom: 16px;
-  }
-}
-
-@media (forced-colors: active) {
-  .tab.active {
-    outline: 1px solid Highlight;
-    outline-offset: -2px;
-  }
-
-  .lyric-progress {
-    border: 1px solid CanvasText;
-  }
-}
-
-/* Automatic hints share the same marker in metadata and above the lyrics. */
-.auto-hint-icon {
-  display: inline-block;
-
-  color: var(--gold);
-  font-size: 15px;
-  line-height: 1;
-  vertical-align: middle;
-}
-
 /*____________________________________ CATALOGUE LINKS ____________________________________*/
 
 .catalogue-scroll {
   max-height: min(58vh, 550px);
   margin: 12px 0;
   overflow: auto;
+
+  &:focus-visible {
+    outline: 3px solid var(--control-edge);
+    outline-offset: 3px;
+  }
 }
 
 .catalogue-table {
@@ -1689,24 +1691,61 @@ footer .footer-credit {
   transition:
     background-color var(--motion-fast) ease,
     box-shadow var(--motion-fast) ease;
+
+  &:not(:disabled):hover,
+  &:not(:disabled):focus-visible {
+    background: var(--paper);
+    box-shadow: var(--shadow-control);
+  }
 }
 
-.catalogue-actions> :hover {
-  background: var(--paper);
-  box-shadow: var(--shadow-control);
+/*____________________________________ ACCESSIBILITY ____________________________________*/
+
+[hidden] {
+  display: none !important;
 }
 
-.catalogue-scroll:focus-visible {
-  outline: 3px solid var(--control-edge);
-  outline-offset: 3px;
+.sr-only {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
 }
 
-.hint-list {
-  padding-left: 20px;
+.skip-link {
+  padding: 14px;
 
-  line-height: 1.7;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+
+  color: var(--surface);
+
+  background: var(--ink);
+
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
 }
 
-.hint-list li+li {
-  margin-top: 6px;
+@media (forced-colors: active) {
+  .tab.active {
+    outline: 1px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .lyric-progress {
+    border: 1px solid CanvasText;
+  }
 }

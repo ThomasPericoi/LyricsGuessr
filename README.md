@@ -45,11 +45,12 @@ through guesses, including repeated occurrences.
 | 20 | Genre |
 | 30 | Artist type and country of origin |
 | 40 | Release year |
-| 50 | Emoji clue |
+| 50 | Emoji #1 |
+| 60 | First letter of the first word in the title |
 | 70 | Last non-empty line of lyrics |
 | 80 | Album |
 | 90 | First non-empty line of lyrics |
-| 100 | Easier or complementary emoji clue |
+| 100 | Emoji #2 (easier or complementary) |
 
 **Skip to next hint** raises the score to the next hint threshold. Skipped guesses
 are saved and included in shared scores, but do not add words to the guess history.

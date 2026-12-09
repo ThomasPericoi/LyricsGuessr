@@ -69,12 +69,12 @@ export function evaluate(song, entries, groups) {
 export function submit(song, entries, input, groups) {
   const text = normalize(input);
   if (!/^[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*$/u.test(text)) {
-    return { error: "Enter one word at a time. No guess counted." };
+    return { error: "Enter one word at a time." };
   }
   const guesses = entries.map((entry) => entry.text);
   const wasCovered = createCoverage(guesses, groups);
   if (guessFragments(text, groups).every(wasCovered)) {
-    return { error: "Already guessed - no extra guess counted." };
+    return { error: "Already guessed." };
   }
   const fullTitle = normalize(song.title) === text;
   const matchesGuess = createCoverage([text], groups);

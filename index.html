@@ -87,15 +87,21 @@
       <div class="track-identity">
         <h2 id="title" class="song-title"></h2>
         <div id="artist" class="artist"></div>
-        <div class="track-emoji">
-          <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Emoji clue</span><span id="emoji">Reveals at 50
-            guesses</span>
-        </div>
-        <div class="track-emoji">
-          <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Extra emoji clue</span><span
-            id="emojiEasy">Reveals at 100 guesses</span>
+        <div class="track-clues" role="group" aria-label="Extra clues">
+          <div class="track-emoji">
+            <span class="eyebrow"><span class="auto-hint-icon" role="img"
+                aria-label="Automatic hint">✦</span> Emoji #1</span>
+            <span id="emoji">Reveals at 50 guesses</span>
+          </div>
+          <div class="track-emoji">
+            <span class="eyebrow"><span class="auto-hint-icon" role="img"
+                aria-label="Automatic hint">✦</span> Emoji #2</span>
+            <span id="emojiEasy">Reveals at 100 guesses</span>
+          </div>
+          <p id="initial-hint" class="initial-hint" hidden>
+            <span class="auto-hint-icon" aria-hidden="true">✦</span>
+            Title starts with <strong id="initial"></strong>
+          </p>
         </div>
       </div>
       <div class="track-metadata">
@@ -137,12 +143,15 @@
             <div class="input-row">
               <input id="guess" placeholder="One word at a time…" autocomplete="off"
                 autocapitalize="none" spellcheck="false" enterkeyhint="go"
-                aria-describedby="feedback" maxlength="160" required disabled /><button id="submit"
-                class="primary" type="submit" aria-label="Submit guess" disabled>
+                aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
+                id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
                 Guess
               </button>
             </div>
           </form>
+          <p id="hint-status" class="hint-status" role="status" aria-live="polite">
+            <span id="hint-status-text"></span>
+          </p>
           <p id="feedback" class="feedback" role="status" aria-live="polite">
             Loading your track…
           </p>
@@ -170,7 +179,7 @@
             <li class="empty">Every song starts with a word.</li>
           </ol>
         </section>
-        <p class="side-note">No timer, you can take your time.</p>
+        <p class="side-note">Lyrics belong to their respective owners. Please don’t sue me.</p>
       </aside>
       <section class="game" aria-label="Song puzzle">
         <div class="panel-heading">
@@ -237,11 +246,12 @@
       <li><strong>20:</strong> Genre.</li>
       <li><strong>30:</strong> Artist type and country of origin.</li>
       <li><strong>40:</strong> Release year.</li>
-      <li><strong>50:</strong> First emoji clue.</li>
+      <li><strong>50:</strong> Emoji #1.</li>
+      <li><strong>60:</strong> First letter of the title.</li>
       <li><strong>70:</strong> Last line of lyrics.</li>
       <li><strong>80:</strong> Album name.</li>
       <li><strong>90:</strong> First line of lyrics.</li>
-      <li><strong>100:</strong> Extra emoji clue.</li>
+      <li><strong>100:</strong> Emoji #2.</li>
     </ul>
     <p>“Skip to next hint” raises your guess count to the next hint threshold, including in your
       shared score. “Give up” reveals the answer and ends the game.</p>
