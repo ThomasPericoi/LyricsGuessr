@@ -23,10 +23,14 @@
     <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
-        <svg aria-hidden="true"><use href="assets/icons.svg#dark"/></svg>
+        <svg aria-hidden="true">
+          <use href="assets/icons.svg#dark" />
+        </svg>
       </button>
       <a class="header-action" href="./" aria-label="Back to the game" title="Back to the game">
-        <svg aria-hidden="true"><use href="assets/icons.svg#back"/></svg>
+        <svg aria-hidden="true">
+          <use href="assets/icons.svg#back" />
+        </svg>
       </a>
     </div>
   </header>
@@ -42,8 +46,11 @@
     <section class="editor-panel" aria-labelledby="catalogue-title">
       <div class="editor-panel-header">
         <div>
-          <h2 id="catalogue-title" tabindex="-1">Song catalogue</h2>
-          <p id="catalogue-count" class="editor-hint" role="status"></p>
+          <h2 id="catalogue-title" tabindex="-1">Songs catalogue</h2>
+          <p class="editor-hint" role="status">
+            <span id="catalogue-count"></span><br />
+            <span id="catalogue-completeness"></span>
+          </p>
         </div>
         <div class="editor-toolbar">
           <button id="add" class="primary" type="button" disabled>Add song</button>
@@ -56,7 +63,7 @@
           <thead>
             <tr>
               <th scope="col">Songs</th>
-              <th scope="col" aria-sort="ascending">Artists</th>
+              <th scope="col" aria-sort="ascending" title="Sorted by artist, A–Z">Artists <span aria-hidden="true">↑</span></th>
               <th scope="col">Year</th>
               <th scope="col">Difficulty</th>
               <th scope="col">Actions</th>
@@ -79,17 +86,22 @@
           </td>
         </tr>
       </template>
-      <p class="editor-hint">Replace <code>data/songs.json</code> with the exported file to apply your changes.</p>
+      <p class="editor-hint">Replace <code>data/songs.json</code> with the exported file to apply
+        your changes.</p>
       <p id="status" class="editor-hint" role="status">Loading your catalogue…</p>
     </section>
 
     <dialog id="song-editor" class="editor-dialog" aria-labelledby="song-editor-title">
       <h2 id="song-editor-title" tabindex="-1">Edit song</h2>
       <p id="missing-info" class="editor-hint" role="status"></p>
+      <h3>Music details</h3>
       <div class="fields" id="fields"></div>
       <label for="lyrics-editor">Lyrics</label>
-      <p class="editor-hint" id="lyrics-help">Keep the line breaks and punctuation you want in the game.</p>
+      <p class="editor-hint" id="lyrics-help">Keep the line breaks and punctuation you want in the
+        game.</p>
       <textarea id="lyrics-editor" aria-describedby="lyrics-help" spellcheck="false"></textarea>
+      <h3>Game settings</h3>
+      <div class="fields" id="game-fields"></div>
       <div class="editor-actions">
         <form method="dialog">
           <button class="primary" type="submit">Done</button>
@@ -123,24 +135,27 @@
           <p id="daily-preview" class="editor-hint" role="status"></p>
           <div class="editor-toolbar">
             <button type="submit" class="primary">Schedule track</button>
-            <button id="daily-clear" type="button" class="quiet" disabled>Use rotation for this date</button>
+            <button id="daily-clear" type="button" class="quiet" disabled>Use rotation for this
+              date</button>
           </div>
         </fieldset>
       </form>
       <div class="editor-actions">
         <div>
           <h3>Rotation</h3>
-          <p class="editor-hint">Shuffling can change past challenges. Scheduled tracks stay assigned to their dates.</p>
+          <p class="editor-hint">Shuffling can change past challenges. Scheduled tracks stay
+            assigned to their dates.</p>
         </div>
         <button id="daily-refresh" type="button" class="quiet" disabled>Shuffle rotation</button>
       </div>
-      <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply your changes.</p>
+      <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply
+        your changes.</p>
       <p id="daily-status" class="editor-hint" role="status">Loading the daily challenge…</p>
     </section>
   </main>
   <footer>
-    <span>LyricsGuessr - A daily music guessing game.</span><a
-      class="signature" href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
+    <span>LyricsGuessr - A daily music guessing game.</span><a class="signature"
+      href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
       aria-label="Thomas was here - Visit thomaspericoi.com">
       <svg class="signature-logo" width="32" height="32" viewBox="0 0 1080 1080" aria-hidden="true"
         focusable="false" xmlns="http://www.w3.org/2000/svg">

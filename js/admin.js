@@ -34,20 +34,22 @@ const artistTypes = [
   "Collective"
 ];
 
-const fields = [
-  "id",
-  "title",
-  "artist",
-  "artistType",
-  "countries",
-  "genre",
-  "difficulty",
-  "emoji",
-  "emojiEasy",
-  "year",
-  "album",
-  ...PLATFORMS,
+const musicFields = [
+  "title", "artist", "artistType", "countries", "genre", "year", "album", ...PLATFORMS,
 ];
+const gameFields = ["id", "difficulty", "emoji", "emojiEasy"];
+const fields = [...musicFields, ...gameFields];
+const songKeyOrder = [
+  ...musicFields.filter((name) => !PLATFORMS.includes(name)),
+  "links", "lyrics", ...gameFields,
+];
+
+function orderedSong(song) {
+  return Object.fromEntries([...new Set([...songKeyOrder, ...Object.keys(song)])]
+    .filter((key) => Object.hasOwn(song, key))
+    .map((key) => [key, song[key]]));
+}
+
 for (const name of fields) {
   const wrap = document.createElement("div");
   const label = document.createElement("label");
@@ -93,7 +95,7 @@ for (const name of fields) {
     input.type = "url";
   }
   wrap.append(label, input);
-  byId("fields").append(wrap);
+  byId(gameFields.includes(name) ? "game-fields" : "fields").append(wrap);
   if (choices) {
     input.onchange = saveSong;
   } else {
@@ -204,6 +206,11 @@ function renderTable() {
   if (byId("catalogue-count").textContent !== countLabel) {
     byId("catalogue-count").textContent = countLabel;
   }
+  const complete = catalogue.filter((song) => missingInfo(song).length === 0).length;
+  const completenessLabel = `${complete} complete · ${count - complete} incomplete`;
+  if (byId("catalogue-completeness").textContent !== completenessLabel) {
+    byId("catalogue-completeness").textContent = completenessLabel;
+  }
   const rows = document.createDocumentFragment();
   const template = byId("catalogue-row-template");
   const gameUrl = new URL("./", window.location.href);
@@ -259,7 +266,7 @@ byId("add").onclick = () => {
       byte.toString(16).padStart(2, "0"),
     ).join("");
   } while (ids.has(id));
-  const song = {
+  const song = orderedSong({
     id,
     title: "New song",
     artist: "",
@@ -273,14 +280,14 @@ byId("add").onclick = () => {
     album: "",
     lyrics: "",
     links: {},
-  };
+  });
   catalogue.push(song);
   renderTable();
   editSong(song);
 };
 byId("export").onclick = () => {
   try {
-    const data = [...catalogue].sort(compareTitles);
+    const data = [...catalogue].sort(compareTitles).map(orderedSong);
     validateSongs(data);
     downloadJson("songs.json", data);
     dirty = false;
@@ -319,7 +326,7 @@ try {
 
 try {
   // Daily IDs refer to the catalogue currently served by the site.
-  const tracks = catalogue.map(({ id, title, artist, lyrics }) => ({ id, title, artist, lyrics }));
+  const tracks = [...catalogue];
   if (!tracks.length) {
     throw Error("Load the song catalogue before editing the daily challenge.");
   }
@@ -335,9 +342,9 @@ try {
   const track = byId("daily-track");
   const clear = byId("daily-clear");
   const status = byId("daily-status");
-  const rotationIds = [...new Set(tracks
-    .filter(({ id, lyrics }) => validSongId(id) && typeof lyrics === "string" && lyrics.trim())
-    .map(({ id }) => id))];
+  const completeTrackIds = () => new Set(tracks
+    .filter((song) => validSongId(song.id) && missingInfo(song).length === 0)
+    .map(({ id }) => id));
 
   for (const song of tracks.filter(({ id }) => validSongId(id)).sort(compareTitles)) {
     const option = document.createElement("option");
@@ -381,7 +388,11 @@ try {
   };
   const refresh = byId("daily-refresh");
   refresh.onclick = () => {
-    const rotation = [...rotationIds];
+    const rotation = [...completeTrackIds()];
+    if (!rotation.length) {
+      status.textContent = "Complete at least one song before refreshing the daily rotation.";
+      return;
+    }
     for (let index = rotation.length - 1; index > 0; index--) {
       const other = Math.floor(Math.random() * (index + 1));
       [rotation[index], rotation[other]] = [rotation[other], rotation[index]];
@@ -393,10 +404,21 @@ try {
   };
   byId("daily-export").onclick = () => {
     try {
-      validateDaily(daily, tracks);
-      downloadJson("daily.json", daily);
+      const completeIds = completeTrackIds();
+      const data = {
+        ...daily,
+        rotation: daily.rotation.filter((id) => completeIds.has(id)),
+        schedule: Object.fromEntries(Object.entries(schedule)
+          .filter(([, id]) => completeIds.has(id))),
+      };
+      if (!data.rotation.length) {
+        throw Error("No complete songs in the rotation. Complete a song and refresh the rotation before exporting.");
+      }
+      validateSongs(tracks.filter(({ id }) => completeIds.has(id)));
+      validateDaily(data, tracks);
+      downloadJson("daily.json", data);
       dailyDirty = false;
-      status.textContent = "Exported daily.json. Replace data/daily.json to apply it.";
+      status.textContent = `Exported daily.json with ${data.rotation.length} complete tracks in rotation. Incomplete songs were excluded from the rotation and scheduled dates.`;
     } catch (error) {
       status.textContent = error.message;
     }
@@ -406,7 +428,7 @@ try {
   date.oninput();
   byId("daily-timezone").textContent = `Time zone · ${daily.timezone}`;
   status.textContent = "";
-  refresh.disabled = rotationIds.length === 0;
+  refresh.disabled = false;
   byId("daily-export").disabled = false;
   byId("daily-controls").disabled = false;
 } catch (error) {
