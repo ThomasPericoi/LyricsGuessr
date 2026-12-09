@@ -703,6 +703,25 @@
     "emojiEasy": "🤫"
   },
   {
+    "title": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "artistType": "Female singer",
+    "countries": "United States",
+    "genre": "Pop / Nu-disco / Funk",
+    "year": 2024,
+    "album": "Short n' Sweet",
+    "links": {
+      "spotify": "https://open.spotify.com/track/1vLqigPHwiFnXsfrLMehV1",
+      "appleMusic": "https://music.apple.com/us/album/espresso/1751843301?i=1751843305",
+      "deezer": "https://www.deezer.com/track/2805375282"
+    },
+    "lyrics": "Now he's thinkin' 'bout me every night, oh\nIs it that sweet? I guess so\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nMove it up, down, left, right, oh\nSwitch it up like Nintendo\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nI can't relate to desperation\nMy give-a-fucks are on vacation\nAnd I got this one boy, and he won't stop callin'\nWhen they act this way, I know I got 'em\n\nToo bad your ex don't do it for ya\nWalked in and dream-came-trued it for ya\nSoft skin and I perfumed it for ya\n(Yes) I know, I Mountain Dew it for ya\n(Yes) that morning coffee, brewed it for ya\n(Yes) one touch and I brand-newed it for ya (oh)\n\nNow he's thinkin' 'bout me every night, oh\nIs it that sweet? I guess so\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nMove it up, down, left, right, oh\nSwitch it up like Nintendo\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nHoly shit\nIs it that sweet? I guess so\n\nI'm working late, 'cause I'm a singer\nOh, he looks so cute wrapped 'round my finger\nMy twisted humor makes him laugh so often\nMy honey bee, come and get this pollen\n\nToo bad your ex don't do it for ya\nWalked in and dream-came-trued it for ya\nSoft skin and I perfumed it for ya\n(Yes) I know, I Mountain Dew it for ya\n(Yes) that morning coffee, brewed it for ya\n(Yes) one touch and I brand-newed it for ya (stupid)\n\nNow he's thinkin' 'bout me every night, oh\nIs it that sweet? I guess so\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nMove it up, down, left, right, oh\nSwitch it up like Nintendo\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nThinkin' 'bout me every night, oh\nIs it that sweet? I guess so (yes)\nSay you can't sleep, baby, I know\nThat's that me espresso (yes)\n\nMove it up, down, left, right, oh\nSwitch it up like Nintendo (yes)\nSay you can't sleep, baby, I know\nThat's that me espresso\n\nIs it that sweet? I guess so, uh\nThat's that me espresso",
+    "id": "f60ec51f5f2a",
+    "difficulty": "Medium",
+    "emoji": "🌃",
+    "emojiEasy": "☕"
+  },
+  {
     "title": "Everybody Wants to Rule the World",
     "artist": "Tears for Fears",
     "artistType": "Band",
@@ -1007,6 +1026,25 @@
     "emojiEasy": "🛎️"
   },
   {
+    "title": "Hound Dog",
+    "artist": "Elvis Presley",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Rock and roll / Rhythm and blues",
+    "year": 1956,
+    "album": "Elvis' Golden Records",
+    "links": {
+      "spotify": "https://open.spotify.com/track/64Ny7djQ6rNJspquof2KoX",
+      "appleMusic": "https://music.apple.com/us/album/hound-dog/674507666?i=674507894",
+      "deezer": "https://www.deezer.com/track/1007822502"
+    },
+    "lyrics": "You ain't nothin' but a hound dog\nCryin' all the time\nYou ain't nothin' but a hound dog\nCryin' all the time\nWell, you ain't never caught a rabbit\nAnd you ain't no friend of mine\n\nWell, they said you was high-classed\nWell, that was just a lie\nYeah, they said you was high-classed\nWell, that was just a lie\nYeah, you ain't never caught a rabbit\nAnd you ain't no friend of mine\n\nYou ain't nothin' but a hound dog\nCryin' all the time\nYou ain't nothin' but a hound dog\nCryin' all the time\nWell, you ain't never caught a rabbit\nAnd you ain't no friend of mine\n\nAhh, ahh\nAhh, ahh\n\nWell, they said you was high-classed\nWell, that was just a lie\nYeah, they said you was high-classed\nWell, that was just a lie\nWell, you ain't never caught a rabbit\nAnd you ain't no friend of mine\n\nAhh, ahh\nAhh, ahh\n\nWell, they said you was high-classed\nWell, that was just a lie\nYou know, they said you was high-classed\nWell, that was just a lie\nYeah, you ain't never caught a rabbit\nAnd you ain't no friend of mine\n\nYou ain't nothin' but a hound dog\nCryin' all the time\nYou ain't nothin' but a hound dog\nCryin' all the time\nWell, you ain't never caught a rabbit\nYou ain't no friend of mine\n(You ain't nothin' but a hound dog)",
+    "id": "f2417531b4f0",
+    "difficulty": "Easy",
+    "emoji": "🦴",
+    "emojiEasy": "🐕"
+  },
+  {
     "title": "I Gotta Feeling",
     "artist": "Black Eyed Peas",
     "artistType": "Group",
@@ -1100,6 +1138,25 @@
     "difficulty": "Medium",
     "emoji": "📹",
     "emojiEasy": "🚿"
+  },
+  {
+    "title": "Jailhouse Rock",
+    "artist": "Elvis Presley",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Rock and roll / Rockabilly",
+    "year": 1957,
+    "album": "Jailhouse Rock",
+    "links": {
+      "spotify": "https://open.spotify.com/track/4gphxUgq0JSFv2BCLhNDiE",
+      "appleMusic": "https://music.apple.com/us/album/jailhouse-rock/1626383000?i=1626384208",
+      "deezer": "https://www.deezer.com/track/1045565"
+    },
+    "lyrics": "The warden threw a party in the county jail\nThe prison band was there, they began to wail\nThe band was jumping, and the joint began to swing\nYou shoulda heard those locked-out jailbirds sing\n\nLet's rock, everybody, let's rock\nEverybody in the whole cell block\nWas dancing to the Jailhouse Rock\n\nSpider Murphy played the tenor saxophone\nLittle Joe was blowing on the slide trombone\nThe drummer boy from Illinois went crash, boom, bang\nThe whole rhythm section was the Purple Gang\n\nLet's rock, everybody, let's rock\nEverybody in the whole cell block\nWas dancing to the Jailhouse Rock\n\nNumber forty-seven said to number three:\n\"You’re the cutest jailbird I ever did see\nI sure would be delighted with your company\nCome on and do the Jailhouse Rock with me\"\n\nLet's rock, everybody, let's rock\nEverybody in the whole cell block\nWas dancing to the Jailhouse Rock\nRock, rock, rock\n\nSad Sack was sitting on a block of stone\nWay over in the corner weeping all alone\nThe warden said, \"Hey, buddy, don't you be no square\nYou can't find a partner, use a wooden chair\"\n\nLet's rock, everybody, let's rock\nEverybody in the whole cell block\nWas dancing to the Jailhouse Rock\n\nShifty Henry said to Bugs, \"For Heaven's sake\nNo one's looking, now's our chance to make a break\"\nBugsy turned to Shifty, and he said, \"Nix nix\nI wanna stick around a while and get my kicks\"\n\nLet's rock, everybody, let's rock\nEverybody in the whole cell block\nWas dancing to the Jailhouse Rock\n\nDancing to the Jailhouse Rock\nDancing to the Jailhouse Rock\nDancing to the Jailhouse Rock\nDancing to the Jailhouse Rock\nDancing to the Jailhouse Rock",
+    "id": "58f777647a62",
+    "difficulty": "Easy",
+    "emoji": "🔑",
+    "emojiEasy": "⛓️"
   },
   {
     "title": "Johnny B. Goode",
@@ -1309,6 +1366,25 @@
     "difficulty": "Medium",
     "emoji": "👀",
     "emojiEasy": "😒"
+  },
+  {
+    "title": "Mr. Sandman",
+    "artist": "The Chordettes",
+    "artistType": "Group",
+    "countries": "United States",
+    "genre": "Traditional pop / Doo-wop",
+    "year": 1954,
+    "album": "Non-album single",
+    "links": {
+      "spotify": "https://open.spotify.com/track/5VbwM8nvvQLXcwsZUwgm9K",
+      "appleMusic": "https://music.apple.com/us/album/mr-sandman/1714914102?i=1714914105",
+      "deezer": "https://www.deezer.com/track/436743372"
+    },
+    "lyrics": "Bum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\n\nMr. Sandman, bring me a dream (Bum-bum-bum-bum)\nMake him the cutest that I've ever seen (Bum-bum-bum-bum)\nGive him two lips like roses and clover (Bum-bum-bum-bum)\nThen tell him that his lonesome nights are over\nSandman, I'm so alone (Bum-bum-bum-bum)\nDon't have nobody to call my own (Bum-bum-bum-bum)\nPlease turn on your magic beam\nMr. Sandman, bring me a dream\n\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\n\nMr. Sandman, bring me a dream\nMake him the cutest that I've ever seen\nGive him the word that I'm not a rover\nThen tell him that his lonesome nights are over\nSandman, I'm so alone\nDon't have nobody to call my own\nPlease turn on your magic beam\nAh, Mr. Sandman, bring me a dream\n\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum\nBum-bum-bum-bum\n\nMr. Sandman (Yes?) Bring us a dream\nGive him a pair of eyes with a come-hither gleam\nGive him a lonely heart like Pagliacci\nAnd lots of wavy hair like Liberace\nMr. Sandman, someone to hold (Someone to hold)\nWould be so peachy before we're too old\nSo please turn on your magic beam\nMr. Sandman, bring us, please, please, please\nMr. Sandman, bring us a dream\n\nBum-bum-bum-bum\nBum-bum-bum-bum-bum-bum",
+    "id": "b303a4f0b7ad",
+    "difficulty": "Medium",
+    "emoji": "🌙",
+    "emojiEasy": "💤"
   },
   {
     "title": "Mrs. Robinson",
@@ -1881,6 +1957,25 @@
     "emojiEasy": "👨‍🚀"
   },
   {
+    "title": "Stand by Me",
+    "artist": "Ben E. King",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Soul / Rhythm and blues / Pop",
+    "year": 1961,
+    "album": "Don't Play That Song!",
+    "links": {
+      "spotify": "https://open.spotify.com/track/3SdTKo2uVsxFblQjpScoHy",
+      "appleMusic": "https://music.apple.com/us/album/stand-by-me/1394069126?i=1394070130",
+      "deezer": "https://www.deezer.com/track/3276950121"
+    },
+    "lyrics": "When the night has come\nAnd the land is dark\nAnd the moon is the only light we'll see\nNo, I won't be afraid\nOh, I won't be afraid\nJust as long as you stand, stand by me\n\nSo darlin', darlin', stand by me\nOh, stand by me\nOh, stand\nStand by me, stand by me\n\nIf the sky that we look upon\nShould tumble and fall\nOr the mountains should crumble to the sea\nI won't cry, I won't cry\nNo, I won't shed a tear\nJust as long as you stand, stand by me\n\nAnd darlin', darlin', stand by me\nOh, stand by me\nWoah, stand now\nStand by me, stand by me\n\nDarlin', darlin', stand by me\nOh, stand by me\nOh, stand now\nStand by me, stand by me\n\nWhenever you're in trouble, won't you stand by me?\nOh, stand by me\nWoah, just stand now\nOh, stand, stand by me",
+    "id": "9f595f4d2a31",
+    "difficulty": "Easy",
+    "emoji": "🌌",
+    "emojiEasy": "🫂"
+  },
+  {
     "title": "Stayin’ Alive",
     "artist": "Bee Gees",
     "artistType": "Band",
@@ -1974,6 +2069,25 @@
     "difficulty": "Medium",
     "emoji": "🪜",
     "emojiEasy": "🐈‍⬛"
+  },
+  {
+    "title": "Sweet Caroline",
+    "artist": "Neil Diamond",
+    "artistType": "Male singer",
+    "countries": "United States",
+    "genre": "Soft rock / Pop",
+    "year": 1969,
+    "album": "Brother Love's Travelling Salvation Show",
+    "links": {
+      "spotify": "https://open.spotify.com/track/62AuGbAkt8Ox2IrFFb8GKV",
+      "appleMusic": "https://music.apple.com/us/album/sweet-caroline/1422721391?i=1422721989",
+      "deezer": "https://www.deezer.com/track/145434430"
+    },
+    "lyrics": "Where it began\nI can't begin to know when\nBut then I know it's growin' strong\nWas in the spring\nAnd spring became the summer\nWho'd have believed you'd come along\n\nHands\nTouchin' hands\nReachin' out\nTouchin' me, touchin' you\n\nSweet Caroline\nGood times never seemed so good\nI've been inclined\nTo believe they never would, but now I\n\nLook at the night\nAnd it don't seem so lonely\nWe fill it up with only two\nAnd when I hurt\nHurtin' runs off my shoulders\nHow can I hurt when holdin' you?\n\nWarm\nTouching warm\nReachin' out\nTouchin' me, touchin' you\n\nSweet Caroline\nGood times never seemed so good\nI've been inclined\nTo believe they never would\nOh, no, no\n\nSweet Caroline\nGood times never seemed so good\nSweet Caroline\nI believe they never could\nSweet Caroline\nGood times never seemed so good",
+    "id": "db6ce1764c0c",
+    "difficulty": "Medium",
+    "emoji": "🤝",
+    "emojiEasy": "🍬"
   },
   {
     "title": "Sweet Dreams (Are Made of This)",
