@@ -1014,6 +1014,10 @@ button.masked {
 
 /*____________________________________ GUESS INPUT ____________________________________*/
 
+label[for="guess"] {
+  margin-bottom: 8px;
+}
+
 .counter {
   flex-wrap: wrap;
 
