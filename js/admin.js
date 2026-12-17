@@ -201,7 +201,27 @@ songEditor.addEventListener("close", () => {
 
 /*____________________________________ SHAREABLE SONG LINKS ____________________________________*/
 
+function renderDecades() {
+  const counts = new Map();
+  for (const { year } of catalogue) {
+    const decade = validYear(year) ? Math.floor(year / 10) * 10 : null;
+    counts.set(decade, (counts.get(decade) || 0) + 1);
+  }
+  const decades = [...counts.keys()].sort((a, b) => (a ?? Infinity) - (b ?? Infinity));
+  const items = decades.map((decade) => {
+    const item = document.createElement("div");
+    const label = document.createElement("dt");
+    const count = document.createElement("dd");
+    label.textContent = decade === null ? "Unknown year" : `${decade}s`;
+    count.textContent = counts.get(decade);
+    item.append(label, count);
+    return item;
+  });
+  byId("catalogue-decades").replaceChildren(...items);
+}
+
 function renderTable() {
+  renderDecades();
   const count = catalogue.length;
   const countLabel = `${count} song${count === 1 ? "" : "s"}`;
   if (byId("catalogue-count").textContent !== countLabel) {

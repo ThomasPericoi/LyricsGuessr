@@ -1669,6 +1669,32 @@ footer .footer-credit {
 
 /*____________________________________ CATALOGUE LINKS ____________________________________*/
 
+.catalogue-decades {
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  & div {
+    padding: 6px 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    border: 1px solid var(--panel-edge);
+    border-radius: var(--radius-badge);
+    background: var(--paper);
+  }
+
+  & dd {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
 .catalogue-scroll {
   max-height: min(58vh, 550px);
   margin: 12px 0;
