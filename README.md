@@ -107,10 +107,10 @@ title. Each song has a stable ID used by challenge links and the daily rotation.
 | `artist` | The artist name, also hidden during play |
 | `artistType` | Artist type shown as a hint (e.g. Female singer, Male singer, Band, Duo, DJ) |
 | `countries` | Artist’s country of origin; separate multiple countries with commas |
-| `emoji` | A suggestive emoji clue, revealed at 50 guesses |
-| `emojiEasy` | An easier or complementary emoji, revealed at 100 guesses |
+| `emoji` | One subtle emoji hint, revealed at 50 guesses |
+| `emojiEasy` | One distinct, more direct emoji hint, revealed at 100 guesses |
 | `genre` | Musical genre shown as a hint |
-| `difficulty` | `Easy`, `Medium` or `Hard`, based on familiarity and how hard the title is to guess. Defaults to `Medium` when omitted. |
+| `difficulty` | `Easy`, `Medium`, `Hard` or `Expert`. Defaults to `Medium` when omitted. |
 | `year` | Song release year, stored as a number |
 | `album` | Album name |
 | `lyrics` | Lyrics with `\n` line breaks |
@@ -122,6 +122,22 @@ separately.
 
 The editor generates 12-character hexadecimal IDs for new entries. Keep IDs
 unchanged when editing metadata to preserve existing challenge links.
+
+### Rating a song
+
+Rate the puzzle from the perspective of someone who may know the song without
+following the artist or genre. Consider the visible punctuation and word lengths
+in both the title and artist name, then how quickly common guesses reveal a
+recognizable chorus. A long song with a repeated hook can be easier than a
+short song with few clues. Check whether the title actually appears in the
+lyrics and whether a casual listener could name it without hearing the tune.
+
+- **Easy** — A distinctive pattern or a familiar refrain gives the title away early.
+- **Medium** — A few well-chosen words or an artist clue usually make the song recognizable.
+- **Hard** — The tune may be famous, but the text gives few clues to the exact title.
+- **Expert** — Several barriers coincide, such as a less familiar title, sparse or unusually dense lyrics and little help from the visible pattern.
+
+Treat ratings as provisional until the lyrics have been added.
 
 ### Catalogue editor
 

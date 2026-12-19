@@ -1,5 +1,5 @@
-import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js";
-import { dailySong, dateInZone } from "./game.js";
+import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js?v=20261219-expert";
+import { dailySong, dateInZone, nextDailyTime } from "./game.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
@@ -64,8 +64,8 @@ for (const name of fields) {
       countries: "Artist country of origin",
       genre: "Genre",
       difficulty: "Difficulty",
-      emoji: "Emoji #1 (50 guesses)",
-      emojiEasy: "Emoji #2 (100 guesses)",
+      emoji: "Emoji #1 · Subtle hint (50 guesses)",
+      emojiEasy: "Emoji #2 · Strong hint (100 guesses)",
       year: "Release year",
       album: "Album",
     }[name] || `${PLATFORM_LABELS[name]} link`;
@@ -106,10 +106,23 @@ for (const name of fields) {
 
 /*____________________________________ COMPLETENESS AND DISPLAY ____________________________________*/
 
+// Flags, keycaps and joined emoji can contain several Unicode code points.
+const singleEmoji = /^(?:\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?(?:\u200D\p{Extended_Pictographic}\uFE0F?\p{Emoji_Modifier}?)*)(?![\s\S])/u;
+
+function emojiError(song) {
+  if (!singleEmoji.test(song.emoji)) return "Use one emoji for hint #1.";
+  if (!singleEmoji.test(song.emojiEasy)) return "Use one emoji for hint #2.";
+  if (song.emoji.replaceAll("\uFE0F", "") === song.emojiEasy.replaceAll("\uFE0F", "")) {
+    return "Choose two different emoji hints.";
+  }
+  return "";
+}
+
 function missingInfo(song) {
   const missing = ["id", ...SONG_TEXT_FIELDS].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
+  if (emojiError(song)) missing.push("emoji hints");
   if (!validYear(song.year)) {
     missing.push("year");
   }
@@ -131,9 +144,9 @@ function tableValues(song) {
 
 function showMissing(song) {
   const missing = missingInfo(song);
-  byId("missing-info").textContent = missing.length
+  byId("missing-info").textContent = emojiError(song) || (missing.length
     ? `Missing: ${missing.join(", ")}.`
-    : "All information is filled in.";
+    : "All information is filled in.");
 }
 
 function saveSong() {
@@ -310,6 +323,8 @@ byId("add").onclick = () => {
 byId("export").onclick = () => {
   try {
     const data = [...catalogue].sort(compareTitles).map(orderedSong);
+    const invalid = data.find(emojiError);
+    if (invalid) throw Error(`${invalid.title} — ${emojiError(invalid)}`);
     validateSongs(data);
     downloadJson("songs.json", data);
     dirty = false;
@@ -389,7 +404,43 @@ try {
     showDay();
   };
 
+  const dayLabel = new Intl.DateTimeFormat("en-GB", {
+    weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+
+  function showUpcoming() {
+    // Advance calendar dates independently of daylight saving time.
+    const cursor = new Date(dateInZone(daily.timezone) + "T00:00:00Z");
+    const rows = document.createDocumentFragment();
+    for (let offset = 1; offset <= 5; offset++) {
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+      const day = cursor.toISOString().slice(0, 10);
+      const id = dailySong(daily, day);
+      const song = tracks.find((item) => item.id === id);
+      const row = document.createElement("tr");
+      const time = document.createElement("time");
+      time.dateTime = day;
+      time.textContent = dayLabel.format(cursor);
+      row.insertCell().append(time);
+      row.insertCell().textContent = song?.title || "Unavailable track";
+      row.insertCell().textContent = song?.artist || "—";
+      row.insertCell().textContent = schedule[day] ? "Scheduled" : "Rotation";
+      rows.append(row);
+    }
+    byId("daily-upcoming").replaceChildren(rows);
+    byId("upcoming-section").hidden = false;
+  }
+
+  function refreshAtMidnight() {
+    setTimeout(() => {
+      showUpcoming();
+      refreshAtMidnight();
+    }, nextDailyTime(daily.timezone) - Date.now() + 100);
+  }
+  refreshAtMidnight();
+
   function showDay() {
+    showUpcoming();
     const day = date.value;
     const valid = validDate(day);
     const scheduled = valid ? schedule[day] : null;

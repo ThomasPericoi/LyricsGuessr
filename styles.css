@@ -1038,13 +1038,9 @@ label[for="guess"] {
 }
 
 .counter span {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 1px;
   color: var(--ink);
-  padding: 5px 7px;
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-small);
-  background: var(--paper);
 }
 
 .input-row {

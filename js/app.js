@@ -15,7 +15,7 @@ import {
   prepareGroups,
   validDate,
   validateDaily,
-} from "./catalogue.js";
+} from "./catalogue.js?v=20261219-expert";
 
 /*____________________________________ CONFIG ____________________________________*/
 

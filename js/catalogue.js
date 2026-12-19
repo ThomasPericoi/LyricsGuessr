@@ -4,7 +4,7 @@ import { normalize, words } from "./game.js";
 
 export const PLATFORM_LABELS = { spotify: "Spotify", appleMusic: "Apple Music", deezer: "Deezer" };
 export const PLATFORMS = Object.keys(PLATFORM_LABELS);
-export const DIFFICULTIES = ["Easy", "Medium", "Hard"];
+export const DIFFICULTIES = ["Easy", "Medium", "Hard", "Expert"];
 export const DEFAULT_DIFFICULTY = "Medium";
 export const SONG_TEXT_FIELDS = [
   "title", "artist", "artistType", "countries", "album", "genre", "emoji", "emojiEasy", "lyrics",
@@ -45,7 +45,7 @@ export function validateSongs(songs) {
       throw Error("A song has incomplete metadata.");
     }
     if (song.difficulty !== undefined && !DIFFICULTIES.includes(song.difficulty)) {
-      throw Error("Song difficulty must be Easy, Medium or Hard.");
+      throw Error(`Invalid difficulty for ${song.title}. Choose from ${DIFFICULTIES.join(", ")}.`);
     }
     if (song.links != null && (typeof song.links !== "object" || Array.isArray(song.links))) {
       throw Error("Invalid platform links.");

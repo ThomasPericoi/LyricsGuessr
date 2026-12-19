@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css?v=20261209-decades" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/admin.js?v=20261209-decades"></script>
+  <script type="module" src="js/admin.js?v=20261219-upcoming"></script>
 </head>
 
 <body class="admin-page">
@@ -119,6 +119,22 @@
         </div>
         <button id="daily-export" type="button" class="quiet" disabled>Export daily.json</button>
       </div>
+      <section id="upcoming-section" aria-labelledby="upcoming-title" hidden>
+        <h3 id="upcoming-title">Next 5 days</h3>
+        <div class="catalogue-scroll" tabindex="0" role="region" aria-labelledby="upcoming-title">
+          <table class="catalogue-table" aria-labelledby="upcoming-title">
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Song</th>
+                <th scope="col">Artist</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody id="daily-upcoming"></tbody>
+          </table>
+        </div>
+      </section>
       <form id="daily-form">
         <fieldset id="daily-controls" disabled>
           <legend>Schedule a date</legend>
