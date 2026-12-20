@@ -24,4 +24,7 @@
   <symbol id="arrow-right" viewBox="0 0 24 24">
     <path d="M5 12h13M12 5l7 7-7 7"/>
   </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
 </svg>

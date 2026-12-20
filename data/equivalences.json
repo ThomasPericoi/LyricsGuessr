@@ -383,7 +383,10 @@
   [
     "sinking",
     "sinkin",
-    "sink"
+    "sink",
+    "sinks",
+    "sank",
+    "sunk"
   ],
   [
     "sipping",
@@ -686,7 +689,8 @@
     "wanted",
     "wanting",
     "wantin",
-    "wanna"
+    "wanna",
+    "wannna"
   ],
   [
     "need",
@@ -1313,7 +1317,11 @@
   ],
   [
     "tear",
-    "tears"
+    "tears",
+    "tore",
+    "torn",
+    "tearing",
+    "tearin"
   ],
   [
     "alright",
@@ -1339,7 +1347,8 @@
   [
     "father",
     "dad",
-    "daddy"
+    "daddy",
+    "fathers"
   ],
   [
     "thank",
@@ -1401,7 +1410,8 @@
   ],
   [
     "evening",
-    "evenin"
+    "evenin",
+    "evenings"
   ],
   [
     "morning",
@@ -2070,7 +2080,8 @@
   ],
   [
     "kind",
-    "kinda"
+    "kinda",
+    "kinds"
   ],
   [
     "shorty",
@@ -2748,7 +2759,8 @@
     "paints",
     "painted",
     "painting",
-    "paintin"
+    "paintin",
+    "paintings"
   ],
   [
     "hate",
@@ -3386,7 +3398,11 @@
   [
     "clear",
     "clearer",
-    "clearest"
+    "clearest",
+    "clears",
+    "cleared",
+    "clearing",
+    "clearin"
   ],
   [
     "tall",
@@ -3835,7 +3851,10 @@
   ],
   [
     "pound",
-    "pounds"
+    "pounds",
+    "pounded",
+    "pounding",
+    "poundin"
   ],
   [
     "sage",
@@ -4151,7 +4170,10 @@
   ],
   [
     "charm",
-    "charms"
+    "charms",
+    "charmed",
+    "charming",
+    "charmin"
   ],
   [
     "chick",
@@ -4825,7 +4847,8 @@
   [
     "ah",
     "aah",
-    "aaah"
+    "aaah",
+    "ahh"
   ],
   [
     "mm",
@@ -4893,7 +4916,10 @@
   ],
   [
     "drum",
-    "drums"
+    "drums",
+    "drummed",
+    "drumming",
+    "drummin"
   ],
   [
     "ear",
@@ -5002,5 +5028,507 @@
   [
     "worker",
     "workers"
+  ],
+  [
+    "hmm",
+    "hmmm"
+  ],
+  [
+    "mean",
+    "means",
+    "meant"
+  ],
+  [
+    "set",
+    "sets",
+    "setting",
+    "settin"
+  ],
+  [
+    "unwind",
+    "unwinds",
+    "unwound",
+    "unwinding",
+    "unwindin"
+  ],
+  [
+    "dry",
+    "dries",
+    "dried",
+    "drying",
+    "dryin"
+  ],
+  [
+    "terrify",
+    "terrifies",
+    "terrified",
+    "terrifying",
+    "terrifyin"
+  ],
+  [
+    "blot",
+    "blots",
+    "blotted",
+    "blotting",
+    "blottin"
+  ],
+  [
+    "neighbor",
+    "neighbour",
+    "neighbors",
+    "neighbours"
+  ],
+  [
+    "donut",
+    "doughnut",
+    "donuts",
+    "doughnuts"
+  ],
+  [
+    "tranquility",
+    "tranquillity"
+  ],
+  [
+    "businessman",
+    "businessmen"
+  ],
+  [
+    "plowman",
+    "plowmen",
+    "ploughman",
+    "ploughmen"
+  ],
+  [
+    "thief",
+    "thieves"
+  ],
+  [
+    "wolf",
+    "wolves"
+  ],
+  [
+    "ash",
+    "ashes"
+  ],
+  [
+    "waitress",
+    "waitresses"
+  ],
+  [
+    "baggie",
+    "baggies"
+  ],
+  [
+    "truth",
+    "truths",
+    "truthin"
+  ],
+  [
+    "same",
+    "samin"
+  ],
+  [
+    "approach",
+    "approaches",
+    "approached",
+    "approaching",
+    "approachin"
+  ],
+  [
+    "avoid",
+    "avoids",
+    "avoided",
+    "avoiding",
+    "avoidin"
+  ],
+  [
+    "bathe",
+    "bathes",
+    "bathed",
+    "bathing",
+    "bathin"
+  ],
+  [
+    "bundle",
+    "bundles",
+    "bundled",
+    "bundling",
+    "bundlin"
+  ],
+  [
+    "calm",
+    "calms",
+    "calmed",
+    "calming",
+    "calmin"
+  ],
+  [
+    "chant",
+    "chants",
+    "chanted",
+    "chanting",
+    "chantin"
+  ],
+  [
+    "chauffeur",
+    "chauffeurs",
+    "chauffeured",
+    "chauffeuring",
+    "chauffeurin"
+  ],
+  [
+    "clench",
+    "clenches",
+    "clenched",
+    "clenching",
+    "clenchin"
+  ],
+  [
+    "continue",
+    "continues",
+    "continued",
+    "continuing",
+    "continuin"
+  ],
+  [
+    "cruise",
+    "cruises",
+    "cruised",
+    "cruising",
+    "cruisin"
+  ],
+  [
+    "excite",
+    "excites",
+    "excited",
+    "exciting",
+    "excitin"
+  ],
+  [
+    "fear",
+    "fears",
+    "feared",
+    "fearing",
+    "fearin"
+  ],
+  [
+    "frown",
+    "frowns",
+    "frowned",
+    "frowning",
+    "frownin"
+  ],
+  [
+    "judge",
+    "judges",
+    "judged",
+    "judging",
+    "judgin"
+  ],
+  [
+    "land",
+    "lands",
+    "landed",
+    "landing",
+    "landin"
+  ],
+  [
+    "lift",
+    "lifts",
+    "lifted",
+    "lifting",
+    "liftin"
+  ],
+  [
+    "lurch",
+    "lurches",
+    "lurched",
+    "lurching",
+    "lurchin"
+  ],
+  [
+    "match",
+    "matches",
+    "matched",
+    "matching",
+    "matchin"
+  ],
+  [
+    "please",
+    "pleases",
+    "pleased",
+    "pleasing",
+    "pleasin"
+  ],
+  [
+    "punch",
+    "punches",
+    "punched",
+    "punching",
+    "punchin"
+  ],
+  [
+    "remain",
+    "remains",
+    "remained",
+    "remaining",
+    "remainin"
+  ],
+  [
+    "resign",
+    "resigns",
+    "resigned",
+    "resigning",
+    "resignin"
+  ],
+  [
+    "ruin",
+    "ruins",
+    "ruined",
+    "ruining",
+    "ruinin"
+  ],
+  [
+    "rush",
+    "rushes",
+    "rushed",
+    "rushing",
+    "rushin"
+  ],
+  [
+    "sail",
+    "sails",
+    "sailed",
+    "sailing",
+    "sailin"
+  ],
+  [
+    "smash",
+    "smashes",
+    "smashed",
+    "smashing",
+    "smashin"
+  ],
+  [
+    "soothe",
+    "soothes",
+    "soothed",
+    "soothing",
+    "soothin"
+  ],
+  [
+    "spark",
+    "sparks",
+    "sparked",
+    "sparking",
+    "sparkin"
+  ],
+  [
+    "sprawl",
+    "sprawls",
+    "sprawled",
+    "sprawling",
+    "sprawlin"
+  ],
+  [
+    "surf",
+    "surfs",
+    "surfed",
+    "surfing",
+    "surfin"
+  ],
+  [
+    "toss",
+    "tosses",
+    "tossed",
+    "tossing",
+    "tossin"
+  ],
+  [
+    "wax",
+    "waxes",
+    "waxed",
+    "waxing",
+    "waxin"
+  ],
+  [
+    "wonder",
+    "wonders",
+    "wondered",
+    "wondering",
+    "wonderin"
+  ],
+  [
+    "rescue",
+    "rescues",
+    "rescued",
+    "rescuing",
+    "rescuin"
+  ],
+  [
+    "cold",
+    "colder",
+    "coldest"
+  ],
+  [
+    "deep",
+    "deeper",
+    "deepest"
+  ],
+  [
+    "old",
+    "older",
+    "oldest"
+  ],
+  [
+    "sharp",
+    "sharper",
+    "sharpest"
+  ],
+  [
+    "tough",
+    "tougher",
+    "toughest"
+  ],
+  [
+    "young",
+    "younger",
+    "youngest"
+  ],
+  [
+    "birthmark",
+    "birthmarks"
+  ],
+  [
+    "club",
+    "clubs"
+  ],
+  [
+    "cousin",
+    "cousins"
+  ],
+  [
+    "crocodile",
+    "crocodiles"
+  ],
+  [
+    "curtain",
+    "curtains"
+  ],
+  [
+    "fighter",
+    "fighters"
+  ],
+  [
+    "ghost",
+    "ghosts"
+  ],
+  [
+    "joker",
+    "jokers"
+  ],
+  [
+    "juice",
+    "juices"
+  ],
+  [
+    "minaret",
+    "minarets"
+  ],
+  [
+    "miracle",
+    "miracles"
+  ],
+  [
+    "needle",
+    "needles"
+  ],
+  [
+    "overlord",
+    "overlords"
+  ],
+  [
+    "pilot",
+    "pilots"
+  ],
+  [
+    "pin",
+    "pins"
+  ],
+  [
+    "pipe",
+    "pipes"
+  ],
+  [
+    "prince",
+    "princes"
+  ],
+  [
+    "sandal",
+    "sandals"
+  ],
+  [
+    "servant",
+    "servants"
+  ],
+  [
+    "ship",
+    "ships"
+  ],
+  [
+    "suggestion",
+    "suggestions"
+  ],
+  [
+    "surfboard",
+    "surfboards"
+  ],
+  [
+    "tale",
+    "tales"
+  ],
+  [
+    "tide",
+    "tides"
+  ],
+  [
+    "tomb",
+    "tombs"
+  ],
+  [
+    "tray",
+    "trays"
+  ],
+  [
+    "trestle",
+    "trestles"
+  ],
+  [
+    "type",
+    "types"
+  ],
+  [
+    "watchtower",
+    "watchtowers"
+  ],
+  [
+    "gigolo",
+    "gigolos"
+  ],
+  [
+    "lemon",
+    "lemons"
+  ],
+  [
+    "captain",
+    "captains"
+  ],
+  [
+    "eclipse",
+    "eclipses"
+  ],
+  [
+    "sunset",
+    "sunsets"
   ]
 ]

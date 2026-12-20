@@ -1,5 +1,5 @@
-import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js?v=20261219-expert";
-import { dailySong, dateInZone, nextDailyTime } from "./game.js";
+import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js?v=1.0.0";
+import { normalize, dailySong, dateInZone, nextDailyTime } from "./game.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
@@ -122,7 +122,7 @@ function missingInfo(song) {
   const missing = ["id", ...SONG_TEXT_FIELDS].filter(
     (field) => typeof song[field] !== "string" || !song[field].trim(),
   );
-  if (emojiError(song)) missing.push("emoji hints");
+  if (song.emoji && song.emojiEasy && emojiError(song)) missing.push("emoji hints");
   if (!validYear(song.year)) {
     missing.push("year");
   }
@@ -144,9 +144,10 @@ function tableValues(song) {
 
 function showMissing(song) {
   const missing = missingInfo(song);
-  byId("missing-info").textContent = emojiError(song) || (missing.length
-    ? `Missing: ${missing.join(", ")}.`
-    : "All information is filled in.");
+  const error = song.emoji && song.emojiEasy && emojiError(song);
+  byId("missing-info").textContent = error || (missing.length
+    ? `${missing.length} field${missing.length === 1 ? "" : "s"} left to complete.`
+    : "All fields complete.");
 }
 
 function saveSong() {
@@ -155,8 +156,7 @@ function saveSong() {
   }
   dirty = true;
   const song = current;
-  const previousValues = tableValues(song);
-  const previousId = song.id;
+  if (!catalogue.includes(song)) catalogue.push(song);
   for (const name of fields) {
     const value = byId(`field-${name}`).value;
     if (PLATFORMS.includes(name)) {
@@ -169,9 +169,6 @@ function saveSong() {
   song.lyrics = byId("lyrics-editor").value;
   byId("song-editor-title").textContent = song.title || "Untitled";
   showMissing(song);
-  if (previousId !== song.id || tableValues(song).some((value, index) => value !== previousValues[index])) {
-    renderTable();
-  }
 }
 
 function renderSong() {
@@ -208,7 +205,12 @@ function editSong(song) {
 }
 
 songEditor.addEventListener("close", () => {
-  editButtons.get(current)?.focus();
+  // Refresh once after editing instead of rebuilding the catalogue on every keystroke.
+  if (catalogue.includes(current)) {
+    renderTable();
+    const edit = editButtons.get(current);
+    (edit?.closest("tr").hidden ? search : edit)?.focus();
+  }
   current = null;
 });
 
@@ -233,6 +235,26 @@ function renderDecades() {
   byId("catalogue-decades").replaceChildren(...items);
 }
 
+const search = byId("catalogue-search");
+const searchable = (text) => normalize(text).replace(/[^\p{L}\p{N}]+/gu, "");
+
+function filterCatalogue() {
+  const terms = search.value.trim().split(/\s+/).map(searchable).filter(Boolean);
+  let count = 0;
+  for (const row of byId("catalogue-rows").rows) {
+    row.hidden = !terms.every((term) => row.dataset.search.includes(term));
+    if (!row.hidden) count++;
+  }
+  byId("search-summary").textContent = terms.length
+    ? count ? `${count} matching song${count === 1 ? "" : "s"}` : "No matching songs."
+    : "";
+}
+
+search.oninput = () => {
+  filterCatalogue();
+  document.querySelector(".catalogue-scroll").scrollTop = 0;
+};
+
 function renderTable() {
   renderDecades();
   const count = catalogue.length;
@@ -241,6 +263,7 @@ function renderTable() {
     byId("catalogue-count").textContent = countLabel;
   }
   const complete = catalogue.filter((song) => missingInfo(song).length === 0).length;
+  byId("catalogue-missing").hidden = complete === count;
   const completenessLabel = `${complete} complete · ${count - complete} incomplete`;
   if (byId("catalogue-completeness").textContent !== completenessLabel) {
     byId("catalogue-completeness").textContent = completenessLabel;
@@ -255,6 +278,7 @@ function renderTable() {
   );
   for (const song of songs) {
     const row = template.content.firstElementChild.cloneNode(true);
+    row.dataset.search = [song.title, song.artist, song.year, song.id].map((value) => searchable(String(value ?? ""))).join(" ");
     tableValues(song).forEach((value, index) => {
       row.cells[index].textContent = value || "—";
     });
@@ -273,6 +297,7 @@ function renderTable() {
     rows.append(row);
   }
   byId("catalogue-rows").replaceChildren(rows);
+  filterCatalogue();
   refreshDailyCatalogue();
 }
 
@@ -293,7 +318,6 @@ function downloadJson(filename, data) {
 }
 
 byId("add").onclick = () => {
-  dirty = true;
   const ids = new Set(catalogue.map((song) => song.id));
   let id;
   do {
@@ -316,8 +340,6 @@ byId("add").onclick = () => {
     lyrics: "",
     links: {},
   });
-  catalogue.push(song);
-  renderTable();
   editSong(song);
 };
 byId("export").onclick = () => {
@@ -440,6 +462,9 @@ try {
   refreshAtMidnight();
 
   function showDay() {
+    const count = new Set(daily.rotation).size;
+    byId("daily-summary").textContent =
+      `${count} song${count === 1 ? "" : "s"} in rotation · ${daily.timezone}`;
     showUpcoming();
     const day = date.value;
     const valid = validDate(day);
@@ -524,7 +549,6 @@ try {
   date.value = dateInZone(daily.timezone);
   refreshDailyCatalogue();
   date.oninput();
-  byId("daily-timezone").textContent = `Time zone · ${daily.timezone}`;
   status.textContent = "";
   refresh.disabled = false;
   byId("daily-export").disabled = false;

@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>LyricsGuessr - A daily music guessing game</title>
-  <link rel="stylesheet" href="styles.css?v=20261220-controls" />
+  <link rel="stylesheet" href="styles.css?v=1.0.1" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/app.js?v=20261220-result"></script>
+  <script type="module" src="js/app.js?v=1.0.1"></script>
 </head>
 
 <body class="game-page">
@@ -68,7 +68,7 @@
         <a id="daily-link" class="tab" href="?daily=">
           <span>Daily</span>
           <svg aria-hidden="true">
-            <use href="assets/icons.svg#daily" />
+            <use href="assets/icons.svg?v=1.0.1#daily" />
           </svg>
         </a>
         <button id="random" class="tab" type="button">
@@ -81,9 +81,13 @@
       <span id="edition" class="eyebrow">A daily music guessing game</span>
     </div>
     <div id="random-filter" class="random-filter" hidden>
-      <label for="random-decade">Random decade</label>
+      <label class="sr-only" for="random-decade">Decade</label>
       <select id="random-decade" aria-label="Choose a decade and start a random track">
         <option value="all">All decades</option>
+      </select>
+      <label class="sr-only" for="random-difficulty">Difficulty</label>
+      <select id="random-difficulty" aria-label="Choose a difficulty and start a random track">
+        <option value="all">All levels</option>
       </select>
     </div>
     <p id="new-daily" class="notice" hidden>
@@ -97,12 +101,12 @@
           <div class="track-emoji">
             <span class="eyebrow"><span class="auto-hint-icon" role="img"
                 aria-label="Automatic hint">✦</span> Emoji #1</span>
-            <span id="emoji">Reveals at 50 guesses</span>
+            <span id="emoji"></span>
           </div>
           <div class="track-emoji">
             <span class="eyebrow"><span class="auto-hint-icon" role="img"
                 aria-label="Automatic hint">✦</span> Emoji #2</span>
-            <span id="emojiEasy">Reveals at 100 guesses</span>
+            <span id="emojiEasy"></span>
           </div>
           <p id="initial-hint" class="initial-hint" hidden>
             <span class="auto-hint-icon" aria-hidden="true">✦</span>
@@ -113,23 +117,19 @@
       <div class="track-metadata">
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Genre</span><span id="genre">Reveals at 20
-            guesses</span>
+              aria-label="Automatic hint">✦</span> Genre</span><span id="genre"></span>
         </div>
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Artist type</span><span id="artistType">Reveals
-            at 30 guesses</span>
+              aria-label="Automatic hint">✦</span> Artist type</span><span id="artistType"></span>
         </div>
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Release year</span><span id="year">Reveals at 40
-            guesses</span>
+              aria-label="Automatic hint">✦</span> Release year</span><span id="year"></span>
         </div>
         <div>
           <span class="eyebrow"><span class="auto-hint-icon" role="img"
-              aria-label="Automatic hint">✦</span> Album</span><span id="album">Reveals at 80
-            guesses</span>
+              aria-label="Automatic hint">✦</span> Album</span><span id="album"></span>
         </div>
       </div>
     </section>
@@ -137,20 +137,19 @@
       <aside>
         <section class="guess-panel">
           <div class="counter" id="guess-counter">
-            <strong id="count">0</strong><span>GUESSES</span><button id="give-up"
-              class="quiet give-up" type="button" disabled>
-              Give up
-            </button>
-            <button id="skip-hint" class="quiet skip-hint" type="button" disabled>Skip to next
-              hint</button>
+            <strong id="count">0</strong><span id="count-unit">Guesses</span>
+            <div class="guess-actions">
+              <button id="give-up" class="quiet" type="button" disabled>Give up</button>
+              <button id="skip-hint" class="quiet" type="button" disabled>Skip to next hint</button>
+            </div>
           </div>
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
             <div class="input-row">
-              <input id="guess" placeholder="One word at a time…" autocomplete="off"
-                autocapitalize="none" spellcheck="false" enterkeyhint="go"
-                aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
-                id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
+              <input id="guess" aria-keyshortcuts="/" placeholder="One word…" autocomplete="off" autocapitalize="none"
+                spellcheck="false" enterkeyhint="go" aria-describedby="feedback hint-status"
+                maxlength="160" required disabled /><button id="submit" class="primary"
+                type="submit" aria-label="Submit guess" disabled>
                 Guess
               </button>
             </div>
@@ -167,7 +166,8 @@
           </p>
           <div id="victory" hidden>
             <div class="result-banner">
-              <h2 id="victory-heading" tabindex="-1" aria-describedby="result result-title result-artist"></h2>
+              <h2 id="victory-heading" tabindex="-1"
+                aria-describedby="result result-title result-artist"></h2>
               <p id="result"><strong id="result-count"></strong> <span id="result-unit"></span></p>
             </div>
             <div class="result-track">
@@ -184,7 +184,8 @@
                 </svg>
               </button>
             </div>
-            <textarea id="share-output" rows="4" aria-label="Your result, ready to copy" readonly hidden></textarea>
+            <textarea id="share-output" rows="4" aria-label="Your result, ready to copy" readonly
+              hidden></textarea>
             <p id="share-status" class="share-status" role="status"></p>
             <p class="daily-countdown">
               <span id="daily-countdown-label">Next daily in</span>
@@ -192,13 +193,11 @@
               <a id="daily-countdown-link" href="./" hidden>Play today’s challenge</a>
             </p>
           </div>
-          <div class="history-heading">
+          <div class="history-heading" id="history-heading" hidden>
             <h2>Your guesses</h2>
             <span id="history-count">0</span>
           </div>
-          <ol id="history" class="history">
-            <li class="empty">Every song starts with a word.</li>
-          </ol>
+          <ol id="history" class="history" hidden></ol>
         </section>
         <p class="side-note">Lyrics belong to their respective owners. Please don’t sue me.</p>
       </aside>
@@ -209,15 +208,14 @@
         <progress id="lyric-progress" class="lyric-progress" value="0" max="1"
           aria-label="Lyric words found" aria-describedby="progress"></progress>
         <p id="title-words-hint" class="lyrics-hint"><span class="auto-hint-icon" role="img"
-            aria-label="Automatic hint">✦</span> <span id="title-words-text">Title words are
-            highlighted in the lyrics at 10 guesses.</span></p>
+            aria-label="Automatic hint">✦</span> <span id="title-words-text"></span></p>
         <p id="last-line-hint" class="lyrics-hint">
           <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span>
-          <span id="last-line-text">The last line reveals at 70 guesses.</span>
+          <span id="last-line-text"></span>
         </p>
         <p id="first-line-hint" class="lyrics-hint">
           <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span> <span
-            id="first-line-text">The first line reveals at 90 guesses</span>
+            id="first-line-text"></span>
         </p>
         <div id="lyrics" class="lyrics" tabindex="0" role="region"
           aria-label="Song lyrics. Scroll horizontally for long lines."></div>
@@ -250,32 +248,27 @@
     </a>
     <span class="footer-credit">(Heavily) inspired by
       <a href="https://pedantle.certitudes.org/" target="_blank"
-        rel="noopener noreferrer">Pedantle</a>. ·
+        rel="noopener noreferrer">Pedantle</a> ·
       <a href="https://github.com/ThomasPericoi/LyricsGuessr" target="_blank"
-        rel="noopener noreferrer">GitHub</a></span>
+        rel="noopener noreferrer">GitHub</a> ·
+      <a href="admin.html">Dead end</a></span>
   </footer>
+  <div id="matches" role="group" aria-label="Lyric matches" hidden>
+    <span id="match-count" role="status"></span>
+    <button id="match-next" type="button" class="primary">Next</button>
+    <button id="match-close" type="button" class="secondary" aria-label="Back to guesses">×</button>
+  </div>
   <dialog id="help-dialog" aria-labelledby="help-heading">
     <button class="close quiet" id="close-help" aria-label="Close instructions">
       ×</button>
     <span class="eyebrow">How to play</span>
     <h2 id="help-heading">Find the song title, one word at a time.</h2>
-    <p>
-      Guess one word at a time to uncover the lyrics, artist and title. Find
-      every word in the title to win.
-    </p>
-    <p>Look for ✦: hints unlock automatically as your guess count increases.</p>
-    <ul class="hint-list">
-      <li><strong>10:</strong> Exact title words highlighted in the lyrics.</li>
-      <li><strong>20:</strong> Genre.</li>
-      <li><strong>30:</strong> Artist type and country of origin.</li>
-      <li><strong>40:</strong> Release year.</li>
-      <li><strong>50:</strong> Emoji #1.</li>
-      <li><strong>60:</strong> First letter of the title.</li>
-      <li><strong>70:</strong> Last line of lyrics.</li>
-      <li><strong>80:</strong> Album name.</li>
-      <li><strong>90:</strong> First line of lyrics.</li>
-      <li><strong>100:</strong> Emoji #2.</li>
-    </ul>
+    <p>Each guess reveals matching words in the lyrics, artist and title.
+      Find every word in the title to win. Repeat guesses don’t count.</p>
+    <p>Tap a blank to see its length. Select a highlighted guess to find its matches in the lyrics.
+      Press <kbd>/</kbd> to focus the guess field.</p>
+    <p>Hints marked ✦ unlock as you play.</p>
+    <ul class="hint-list" id="hint-list"></ul>
     <p>“Skip to next hint” raises your guess count to the next hint threshold, including in your
       shared score. “Give up” reveals the answer and ends the game.</p>
     <p>

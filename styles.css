@@ -362,12 +362,16 @@ select {
 
 .random-filter {
   margin-top: 16px;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 155px));
   gap: 10px;
-  color: var(--muted);
-  font-size: 13px;
+
+  & select {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 10px 28px;
+    background-position: right 8px center;
+  }
 }
 
 .tab {
@@ -403,12 +407,10 @@ select {
   }
 }
 
-
 .tab svg {
   width: 16px;
   height: 16px;
 }
-
 
 .topline>.eyebrow {
   color: var(--muted);
@@ -443,7 +445,6 @@ select {
   }
 }
 
-
 .header-action svg {
   width: 24px;
   height: 24px;
@@ -473,7 +474,8 @@ select {
   }
 
   .topline {
-    gap: 12px;
+    margin-top: 18px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
@@ -510,16 +512,18 @@ main {
   }
 }
 
-.layout {
+.layout,
+.track-header {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
   gap: 24px;
   align-items: start;
 }
 
-.game {
+.game,
+.guess-panel,
+.editor-panel {
   padding: 30px;
-
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-panel);
   background: var(--surface);
@@ -528,11 +532,6 @@ main {
 
 .guess-panel {
   padding: 26px;
-
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  box-shadow: var(--shadow-panel);
 }
 
 .panel-heading {
@@ -663,49 +662,23 @@ main {
 
 /*____________________________________ TRACK METADATA ____________________________________*/
 
-.song-title {
-  margin: 32px 0 16px;
-  min-height: 36px;
-
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  align-items: center;
-
-  font: 600 27px var(--font-display);
-}
-
-.artist {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.artist .word {
-  margin: 0;
-}
-
 .track-header {
-  padding: 46px 0 42px;
-
-  display: flex;
+  padding: 38px 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 32px;
 }
 
 .track-identity {
   min-width: 0;
-
-  flex: 1;
 }
 
-.track-header .song-title {
+.song-title {
   margin: 0 0 20px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-weight: 600;
 
   gap: 10px;
 
@@ -714,20 +687,27 @@ main {
   letter-spacing: -1px;
 }
 
-.track-header .artist {
+.artist {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--muted);
   font-size: 18px;
   line-height: 1.8;
 }
 
+.artist .word {
+  margin: 0;
+}
+
 .track-metadata {
-  max-width: 40%;
+  margin-right: 6px;
   padding: 18px 20px;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-
-  text-align: right;
 
   border: 1px solid var(--panel-edge);
   border-radius: var(--radius-panel);
@@ -747,7 +727,6 @@ main {
 .track-metadata .eyebrow {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 6px;
 
   font-size: 10px;
@@ -816,41 +795,40 @@ main {
   line-height: 1.2;
 }
 
-
 @media (max-width: 760px) {
-  .song-title {
-    font-size: 24px;
+  .track-clues {
+    margin-top: 12px;
+    gap: 4px;
   }
 
   .track-header {
-    padding: 28px 0;
+    display: flex;
+    padding: 18px 0;
 
     align-items: flex-start;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
   }
 
-  .track-header .song-title {
+  .song-title {
+    margin-bottom: 10px;
     font-size: clamp(24px, 6vw, 36px);
     letter-spacing: normal;
   }
 
-  .track-header .artist {
+  .artist {
     font-size: 16px;
   }
 
   .track-metadata {
     width: 100%;
-    max-width: 100%;
-    padding: 16px;
-
-    gap: 18px;
-
-    text-align: left;
+    margin-right: 0;
+    padding: 12px 14px;
+    gap: 12px;
   }
 
-  .track-metadata .eyebrow {
-    justify-content: flex-start;
+  .track-metadata>div {
+    gap: 4px;
   }
 
   .track-header .word {
@@ -880,20 +858,6 @@ main {
   }
 }
 
-.masked {
-  height: 1.05em;
-  min-width: 12px;
-
-  vertical-align: middle;
-
-  color: transparent;
-
-  background: var(--mask);
-  border-radius: var(--radius-small);
-
-  user-select: none;
-}
-
 .revealed {
   padding: 0 3px;
   min-width: 24px;
@@ -904,6 +868,11 @@ main {
 }
 
 button.masked {
+  color: transparent;
+  background: var(--mask);
+  border-radius: var(--radius-small);
+  user-select: none;
+  vertical-align: middle;
   padding: 0;
   height: 1.4em;
   min-width: 24px;
@@ -947,7 +916,6 @@ button.masked {
   }
 }
 
-
 .title-word-legend::before {
   width: 18px;
   height: 12px;
@@ -971,7 +939,6 @@ button.masked {
 
   background: transparent;
 }
-
 
 @media (forced-colors: active) {
   button.masked {
@@ -1059,7 +1026,7 @@ button.masked {
 }
 
 .lyrics-hint {
-  margin: 0 0 18px;
+  margin: 0 0 8px;
 
   font-size: 14px;
   line-height: 1.6;
@@ -1097,13 +1064,13 @@ label[for="guess"] {
 }
 
 .counter strong {
-  font: 500 54px/1 var(--font-display);
+  font: 700 54px/1 var(--font-display);
   letter-spacing: -2px;
-  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .counter span {
+  text-transform: uppercase;
   font-size: 13px;
   letter-spacing: 1px;
   color: var(--ink);
@@ -1128,14 +1095,13 @@ label[for="guess"] {
   }
 }
 
-
 .input-row input:focus-visible {
   outline-offset: -2px;
 }
 
 .feedback {
-  min-height: 36px;
-  margin: 12px 0 24px;
+  min-height: 1.5em;
+  margin: 10px 0 0;
 
   line-height: 1.5;
   color: var(--muted);
@@ -1151,8 +1117,19 @@ label[for="guess"] {
   font-size: 14px;
 }
 
-.give-up {
-  margin: 0 0 0 auto;
+.guess-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 380px) {
+  .guess-panel .counter {
+    gap: 4px 10px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1176,6 +1153,7 @@ label[for="guess"] {
 /*____________________________________ GUESS HISTORY ____________________________________*/
 
 .history-heading {
+  margin-top: 20px;
   padding-top: 20px;
 
   display: flex;
@@ -1233,28 +1211,82 @@ label[for="guess"] {
   text-align: right;
 }
 
-.history .empty {
-  padding: 26px 0;
-
-  justify-content: center;
-
-  text-align: center;
-  line-height: 1.8;
-  color: var(--muted);
-
-  border: 0;
-}
-
-.history li>span {
+.history li > :first-child {
   min-width: 0;
 
   overflow-wrap: anywhere;
 }
 
+.history .miss {
+  color: var(--muted);
+}
+
+.history .hit > :first-child {
+  font-weight: 700;
+}
+
+.history button {
+  margin: -8px 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ink);
+  }
+}
+
+#matches {
+  position: fixed;
+  z-index: 10;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+
+  & button {
+    flex-shrink: 0;
+  }
+}
+
+#match-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#match-close {
+  width: 44px;
+  font-size: 20px;
+  padding: 0;
+}
+
+.lyrics .word.current-match {
+  color: var(--on-yellow);
+  background: var(--yellow);
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
 /*____________________________________ RESULTS AND SHARING ____________________________________*/
 
 #victory {
-  padding-bottom: 20px;
   overflow-wrap: anywhere;
 }
 
@@ -1287,7 +1319,20 @@ label[for="guess"] {
     border-radius: 50%;
     background:
       radial-gradient(circle, var(--on-yellow) 4%, var(--yellow-wash) 5% 23%, transparent 24%),
+      conic-gradient(from 25deg, transparent, #ffffff35 10%, transparent 22% 50%, #ffffff35 60%, transparent 72%),
       repeating-radial-gradient(circle, var(--on-yellow) 0 3px, #49433b 3px 4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .result-banner.celebrate::after {
+    animation: spin-record 2.4s cubic-bezier(0.15, 0.6, 0.25, 1);
+  }
+}
+
+@keyframes spin-record {
+  to {
+    transform: translateY(-50%) rotate(2turn);
   }
 }
 
@@ -1433,14 +1478,8 @@ dialog ol {
 
 .close {
   position: absolute;
-  right: 15px;
-  top: 10px;
-
   font-size: 26px;
   text-decoration: none;
-}
-
-dialog .close {
   width: 48px;
   height: 48px;
   padding: 0;
@@ -1461,7 +1500,6 @@ dialog .close {
   }
 }
 
-
 @media (max-width: 760px) {
   dialog .close {
     width: 56px;
@@ -1472,13 +1510,23 @@ dialog .close {
 }
 
 .hint-list {
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
 
-  line-height: 1.7;
-}
+  & li {
+    padding: 6px 0;
+    display: grid;
+    grid-template-columns: 4ch 1fr;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
 
-.hint-list li+li {
-  margin-top: 6px;
+  & strong {
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
 }
 
 /*____________________________________ FOOTER ____________________________________*/
@@ -1533,7 +1581,6 @@ footer {
   transform-origin: center;
   transition: transform var(--motion-enter) var(--ease-out);
 }
-
 
 .signature-tagline {
   transform: scaleY(1.75) skewX(5deg);
@@ -1599,15 +1646,6 @@ footer .footer-credit {
   letter-spacing: -1.5px;
 }
 
-.editor-panel {
-  padding: 30px;
-
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  box-shadow: var(--shadow-panel);
-}
-
 .editor-panel~.editor-panel {
   margin-top: 24px;
 }
@@ -1629,7 +1667,8 @@ footer .footer-credit {
 }
 
 #song-editor-title {
-  margin: 0 0 24px;
+  margin: 0 36px 20px 0;
+  overflow-wrap: anywhere;
 
   font-family: var(--font-display);
   font-size: 22px;
@@ -1729,6 +1768,10 @@ footer .footer-credit {
   }
 }
 
+#search-summary:empty {
+  margin: 0;
+}
+
 .catalogue-scroll {
   max-height: min(58vh, 550px);
   margin: 12px 0;
@@ -1773,6 +1816,71 @@ footer .footer-credit {
   min-height: 32px;
   padding: 5px 9px;
   font: inherit;
+}
+
+.mobile-sort {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .mobile-sort {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .catalogue-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .catalogue-table,
+  .catalogue-table tbody {
+    display: block;
+  }
+
+  .catalogue-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 8px;
+    padding: 12px 3px;
+    border-top: 1px solid var(--line);
+  }
+
+  .catalogue-table td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+
+    &:first-child {
+      font-weight: 700;
+    }
+
+    &:nth-child(2) {
+      grid-area: 2 / 1;
+    }
+
+    &:nth-child(3),
+    &:nth-child(4) {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+    }
+
+    &:last-child {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+    }
+  }
+
+  .catalogue-actions .secondary {
+    min-height: 44px;
+    flex: 1;
+  }
 }
 
 /*____________________________________ ACCESSIBILITY ____________________________________*/

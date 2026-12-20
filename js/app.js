@@ -9,34 +9,43 @@ import {
 } from "./game.js";
 import {
   DEFAULT_DIFFICULTY,
+  DIFFICULTIES,
   PLATFORMS,
   PLATFORM_LABELS,
   validateSongs,
   prepareGroups,
   validDate,
   validateDaily,
-} from "./catalogue.js?v=20261219-expert";
+} from "./catalogue.js?v=1.0.0";
 
 /*____________________________________ CONFIG ____________________________________*/
 
-const HINT_THRESHOLDS = { titleWords: 10, genre: 20, artistType: 30, year: 40, emoji: 50, initial: 60, lastLine: 70, album: 80, firstLine: 90, emojiEasy: 100 };
-const HINT_LABELS = {
-  titleWords: "Title words in the lyrics",
-  genre: "Genre",
-  artistType: "Artist type and origin",
-  year: "Release year",
-  emoji: "Emoji #1",
-  initial: "First letter of the title",
-  lastLine: "Last line",
-  album: "Album name",
-  firstLine: "First line",
-  emojiEasy: "Emoji #2",
-};
+const HINTS = [
+  ["titleWords", 10, "Exact title matches in the lyrics"],
+  ["genre", 20, "Genre"],
+  ["artistType", 30, "Artist type and country of origin"],
+  ["year", 40, "Release year"],
+  ["emoji", 50, "Emoji #1"],
+  ["initial", 60, "First letter of the title"],
+  ["lastLine", 70, "Last line of lyrics"],
+  ["album", 80, "Album name"],
+  ["firstLine", 90, "First line of lyrics"],
+  ["emojiEasy", 100, "Emoji #2"],
+];
+const HINT_THRESHOLDS = Object.fromEntries(HINTS);
 const TIMING = { dailyCheck: 30000, highlight: 5000 };
 
 const byId = (id) => document.getElementById(id);
 
 /*____________________________________ HELP DIALOG ____________________________________*/
+
+for (const [, threshold, label] of HINTS) {
+  const item = document.createElement("li");
+  const count = document.createElement("strong");
+  count.textContent = threshold;
+  item.append(count, label);
+  byId("hint-list").append(item);
+}
 
 const dialog = byId("help-dialog");
 byId("retry").onclick = () => location.reload();
@@ -117,12 +126,13 @@ async function start() {
 
   /*____________________________________ SAVED PROGRESS ____________________________________*/
 
-  const key = `lyricsguessr:v2:${randomMode ? "random" : date}:${id}`;
+  const progressKey = (mode, track) => `lyricsguessr:v2:${mode}:${track}`;
+  const key = progressKey(randomMode ? "random" : date, id);
   let entries = [];
   let gaveUp = false;
   let skippedGuesses = 0;
   const guessCount = () => entries.length + skippedGuesses;
-  const nextHint = () => Object.values(HINT_THRESHOLDS).find((threshold) => threshold > guessCount());
+  const nextHint = () => HINTS.find(([, threshold]) => threshold > guessCount())?.[1];
   let highlightBefore = null;
   let highlightTimer;
   let previousHintCount = null;
@@ -174,13 +184,33 @@ async function start() {
     const currentURL = new URL(location.href);
     currentURL.search = new URLSearchParams({ daily: date });
     history.replaceState(null, "", currentURL);
-    const checkDay = () => {
-      byId("new-daily").hidden = dateInZone(daily.timezone) === date;
-    };
-    checkDay();
-    setInterval(checkDay, TIMING.dailyCheck);
-    document.addEventListener("visibilitychange", checkDay);
   }
+
+  function updateDailyLink() {
+    const day = dateInZone(daily.timezone);
+    byId("new-daily").hidden = randomMode || day === date;
+    const track = songs.find((item) => item.id === dailySong(daily, day));
+    let finished = false;
+    if (!randomMode && date === day) {
+      finished = gaveUp || evaluate(song, entries, groups).won;
+    } else if (track) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(progressKey(day, track.id)));
+        const guesses = Array.isArray(saved) ? saved : saved?.entries;
+        finished = saved?.gaveUp || (Array.isArray(guesses) && evaluate(track, guesses, groups).won);
+      } catch {
+        // Keep the play icon if progress is unavailable.
+      }
+    }
+    const icon = finished ? "check" : "daily";
+    dailyLink.querySelector("use").setAttribute("href", `assets/icons.svg?v=1.0.1#${icon}`);
+    dailyLink.setAttribute("aria-label", finished ? "Daily, completed" : "Daily");
+  }
+  updateDailyLink();
+  setInterval(updateDailyLink, TIMING.dailyCheck);
+  document.addEventListener("visibilitychange", updateDailyLink);
+  window.addEventListener("pageshow", updateDailyLink);
+  window.addEventListener("storage", updateDailyLink);
   byId("daily-link").classList.toggle("active", !randomMode);
   byId("random").classList.toggle("active", randomMode);
   if (!randomMode) {
@@ -192,29 +222,39 @@ async function start() {
     : `Daily track / ${date}`;
   byId("edition").textContent = `${edition} / ${song.difficulty ?? DEFAULT_DIFFICULTY}`;
   const randomSongs = songs.filter((item) => words(item.lyrics).length > 0);
-  const decades = [...new Set(randomSongs.map((item) => String(Math.floor(item.year / 10) * 10)))].sort();
-  const decadeSelect = byId("random-decade");
-  const preferenceKey = "lyricsguessr:random-decade";
-  let selectedDecade = "all";
-  try {
-    selectedDecade = localStorage.getItem(preferenceKey) || "all";
-  } catch {
-    // Filtering still works when browser storage is unavailable.
+  const decadeOf = (item) => String(Math.floor(item.year / 10) * 10);
+  const levelOf = (item) => item.difficulty ?? DEFAULT_DIFFICULTY;
+  const decade = byId("random-decade");
+  const difficulty = byId("random-difficulty");
+  const filters = { decade, difficulty };
+  for (const value of [...new Set(randomSongs.map(decadeOf))].sort()) {
+    decade.add(new Option(`${value}s`, value));
   }
-  if (params.has("decade")) selectedDecade = params.get("decade");
-  if (!decades.includes(selectedDecade)) selectedDecade = "all";
-  for (const decade of decades) {
-    const option = document.createElement("option");
-    option.value = decade;
-    option.textContent = `${decade}s`;
-    decadeSelect?.append(option);
+  for (const level of DIFFICULTIES) difficulty.add(new Option(level, level));
+  for (const [name, select] of Object.entries(filters)) {
+    let value = params.get(name);
+    try {
+      value ??= localStorage.getItem(`lyricsguessr:random-${name}`);
+    } catch {
+      // The URL also carries the active filters.
+    }
+    select.value = value || "all";
+    if (!select.value) select.value = "all";
   }
-  if (decadeSelect) decadeSelect.value = selectedDecade;
-  const randomFilter = byId("random-filter");
-  if (randomFilter) randomFilter.hidden = !randomMode;
-  const pool = () => randomSongs.filter((item) => selectedDecade === "all" ||
-    Math.floor(item.year / 10) * 10 === Number(selectedDecade));
-  const historyKey = () => `lyricsguessr:random-history:${selectedDecade}`;
+  byId("random-filter").hidden = !randomMode;
+  const inDecade = (item) => decade.value === "all" || decadeOf(item) === decade.value;
+  const pool = () => randomSongs.filter((item) => inDecade(item) &&
+    (difficulty.value === "all" || levelOf(item) === difficulty.value));
+  function updateLevels() {
+    const levels = new Set(randomSongs.filter(inDecade).map(levelOf));
+    for (const option of difficulty.options) {
+      option.disabled = option.value !== "all" && !levels.has(option.value);
+      if (option.disabled && option.selected) difficulty.value = "all";
+    }
+  }
+  updateLevels();
+  const historyKey = () => `lyricsguessr:random-history:${decade.value}` +
+    (difficulty.value === "all" ? "" : `:${difficulty.value}`);
   const readHistory = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(historyKey()) || "[]");
@@ -248,20 +288,20 @@ async function start() {
     const next = choices.length ? choices[Math.floor(Math.random() * choices.length)] : available[0];
     // Record a track on arrival, not before a navigation that may fail.
     saveHistory(seen);
-    const query = new URLSearchParams({ song: next.id, decade: selectedDecade });
+    const query = new URLSearchParams({ song: next.id, decade: decade.value, difficulty: difficulty.value });
     location.href = `?${query}`;
   };
-  if (decadeSelect) {
-    decadeSelect.onchange = () => {
-      selectedDecade = decadeSelect.value;
-      try {
-        localStorage.setItem(preferenceKey, selectedDecade);
-      } catch {
-        // The URL preserves the choice for the next track.
+  decade.onchange = difficulty.onchange = () => {
+    updateLevels();
+    try {
+      for (const [name, select] of Object.entries(filters)) {
+        localStorage.setItem(`lyricsguessr:random-${name}`, select.value);
       }
-      openRandomSong();
-    };
-  }
+    } catch {
+      // The URL preserves the choice for the next track.
+    }
+    openRandomSong();
+  };
   byId("random").onclick = openRandomSong;
   byId("random").disabled = randomSongs.length === 0;
   byId("next-random").onclick = openRandomSong;
@@ -353,7 +393,54 @@ async function start() {
     });
     return fragment;
   }
+  /*____________________________________ LYRIC MATCHES ____________________________________*/
+
+  const matches = byId("matches");
+  let activeGuess;
+  let occurrences = [];
+  let position = -1;
+  function closeMatches(restoreFocus = false) {
+    occurrences[position]?.classList.remove("current-match");
+    matches.hidden = true;
+    if (restoreFocus) activeGuess?.focus();
+    activeGuess = null;
+    occurrences = [];
+    position = -1;
+  }
+  function nextMatch() {
+    occurrences[position]?.classList.remove("current-match");
+    position = (position + 1) % occurrences.length;
+    const target = occurrences[position];
+    target.classList.add("current-match");
+    target.scrollIntoView({ block: "center", inline: "center" });
+    byId("match-count").textContent = `${activeGuess.textContent} · ${position + 1} / ${occurrences.length}`;
+  }
+  function showMatches(button, indexes) {
+    if (button !== activeGuess) {
+      closeMatches();
+      const tokens = byId("lyrics").querySelectorAll(".word");
+      occurrences = indexes.map((index) => tokens[index]);
+      activeGuess = button;
+      matches.hidden = false;
+      byId("match-next").hidden = occurrences.length === 1;
+    }
+    nextMatch();
+    byId(occurrences.length > 1 ? "match-next" : "match-close").focus({ preventScroll: true });
+  }
+  byId("match-next").onclick = nextMatch;
+  byId("match-close").onclick = () => closeMatches(true);
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
+    if (event.key === "Escape" && !matches.hidden) closeMatches(true);
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target.closest("input, textarea, select, [contenteditable]") || byId("guess").disabled) return;
+    event.preventDefault();
+    closeMatches();
+    byId("guess").focus();
+  });
+
   function render() {
+    closeMatches();
     const state = evaluate(song, entries, groups);
     const isCovered = createCoverage(state.guesses, groups);
     const ended = state.won || gaveUp;
@@ -362,7 +449,11 @@ async function start() {
       : gaveUp
         ? "revealed"
         : "playing";
-    byId("count").textContent = guessCount();
+    const count = guessCount();
+    const unit = count === 1 ? "guess" : "guesses";
+    byId("count").textContent = count;
+    byId("count-unit").textContent = unit;
+    byId("history-heading").hidden = byId("history").hidden = !entries.length;
     byId("history-count").textContent = entries.length;
     byId("title").replaceChildren(
       mask(song.title, ended, isCovered, "Title", true),
@@ -378,7 +469,7 @@ async function start() {
       lyricLines.forEach((line, index) => {
         const div = document.createElement("div");
         const lineHint = lineHints.some((hint) =>
-          index === hint.index && guessCount() >= HINT_THRESHOLDS[hint.key],
+          index === hint.index && count >= HINT_THRESHOLDS[hint.key],
         );
         div.className = "lyric-line";
         if (lineHint) {
@@ -390,7 +481,7 @@ async function start() {
             ended || lineHint,
             isCovered,
             `Lyrics, line ${index + 1}`,
-            ended || guessCount() >= HINT_THRESHOLDS.titleWords,
+            ended || count >= HINT_THRESHOLDS.titleWords,
           ),
         );
         lines.append(div);
@@ -413,86 +504,109 @@ async function start() {
     byId("lyric-progress").max = Math.max(lyricWords.length, 1);
     byId("lyric-progress").value = found;
     byId("lyric-progress").hidden = lyricWords.length === 0;
-    const titleWordsUnlocked = ended || guessCount() >= HINT_THRESHOLDS.titleWords;
-    byId("title-words-hint").hidden = firstLineIndex < 0;
+    const titleWordsUnlocked = ended || count >= HINT_THRESHOLDS.titleWords;
+    byId("title-words-hint").hidden = ended || firstLineIndex < 0;
     byId("title-words-hint").classList.toggle("title-word-legend", titleWordsUnlocked);
     byId("title-words-text").textContent = titleWordsUnlocked
       ? "Lighter blanks also appear in the title."
       : `Title words are highlighted in the lyrics at ${HINT_THRESHOLDS.titleWords} guesses.`;
     for (const hint of lineHints) {
-      byId(`${hint.id}-hint`).hidden = hint.index < 0;
+      byId(`${hint.id}-hint`).hidden = ended || hint.index < 0;
       byId(`${hint.id}-text`).textContent =
-        ended || guessCount() >= HINT_THRESHOLDS[hint.key]
+        ended || count >= HINT_THRESHOLDS[hint.key]
           ? `${hint.label} line revealed.`
           : `The ${hint.label.toLowerCase()} line reveals at ${HINT_THRESHOLDS[hint.key]} guesses.`;
     }
-    const initialUnlocked = ended || guessCount() >= HINT_THRESHOLDS.initial;
-    byId("initial-hint").hidden = !initialUnlocked;
+    const initialUnlocked = ended || count >= HINT_THRESHOLDS.initial;
+    byId("initial-hint").hidden = ended || !initialUnlocked;
     byId("initial").textContent = initialUnlocked
       ? Array.from(words(song.title)[0].normalize("NFC"))[0].toLocaleUpperCase("en")
       : "";
-    const count = guessCount();
-    const upcoming = Object.entries(HINT_THRESHOLDS).find(([, threshold]) => threshold > count);
-    const unlockedHints = previousHintCount === null ? [] : Object.entries(HINT_THRESHOLDS)
-      .filter(([, threshold]) => threshold > previousHintCount && threshold <= count);
-    const hintMessages = unlockedHints.map(([name]) => `${HINT_LABELS[name]} unlocked.`);
-    if (!hintMessages.length) {
-      if (upcoming) {
-        const remaining = upcoming[1] - count;
-        hintMessages.push(`${remaining} guess${remaining === 1 ? "" : "es"} before next hint`);
-      } else {
-        hintMessages.push("All hints unlocked.");
-      }
-    }
+    const upcoming = nextHint();
+    const newHints = previousHintCount === null ? [] : HINTS.filter(
+      ([, threshold]) => threshold > previousHintCount && threshold <= count,
+    );
+    const remaining = (upcoming ?? count) - count;
+    const hintStatus = newHints.length
+      ? newHints.map(([, , label]) => `${label} unlocked.`).join(" ")
+      : upcoming
+        ? `${remaining} guess${remaining === 1 ? "" : "es"} before next hint`
+        : "All hints unlocked.";
     byId("hint-status").hidden = ended;
-    byId("hint-status-text").textContent = hintMessages.join(" ");
+    byId("hint-status-text").textContent = hintStatus;
+    if (newHints.length && !ended && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      byId("hint-status-text").animate([
+        { backgroundColor: "var(--yellow-wash)", color: "var(--on-yellow)" },
+        { backgroundColor: "transparent", color: "var(--muted)" },
+      ], { duration: 1200, easing: "ease-in" });
+    }
     previousHintCount = count;
-    for (const [name, threshold] of Object.entries(HINT_THRESHOLDS)) {
+    for (const [name, threshold] of HINTS) {
       if (name === "firstLine" || name === "lastLine" || name === "titleWords" || name === "initial") {
         continue;
       }
-      const unlocked = ended || guessCount() >= threshold;
+      const unlocked = ended || count >= threshold;
       byId(name).classList.toggle("hint-unlocked", unlocked);
       byId(name).textContent =
         unlocked
           ? name === "artistType"
             ? `${song.artistType} (${song.countries})`
             : song[name]
-          : `Reveals at ${threshold} guesses`;
+          : `At ${threshold} guesses`;
     }
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
     byId("guess-counter").hidden = ended;
     byId("guess-form").hidden = ended;
     byId("feedback").hidden = ended && storageAvailable;
-    byId("skip-hint").disabled = ended || nextHint() === undefined;
-    byId("skip-hint").title = nextHint() === undefined
+    byId("skip-hint").disabled = ended || upcoming === undefined;
+    byId("skip-hint").title = upcoming === undefined
       ? "All hints are unlocked"
-      : `Increase your score to ${nextHint()} guesses to unlock the next hint`;
+      : `Increase your score to ${upcoming} guesses to unlock the next hint`;
     byId("victory").hidden = !ended;
-    if (entries.length) {
+    const historyList = byId("history");
+    if (historyList.childElementCount < entries.length) {
       const history = document.createDocumentFragment();
-      for (let index = entries.length - 1; index >= 0; index--) {
+      for (let index = entries.length - 1; index >= historyList.childElementCount; index--) {
         const entry = entries[index];
         const li = document.createElement("li");
-        const name = document.createElement("span");
+        const indexes = [];
+        if (entry.hits) {
+          const covers = createCoverage([entry.text], groups);
+          lyricWords.forEach((word, i) => {
+            if (covers(word)) indexes.push(i);
+          });
+        }
+        li.className = entry.hits ? "hit" : "miss";
+        const name = document.createElement(indexes.length ? "button" : "span");
+        if (indexes.length) {
+          name.type = "button";
+          name.title = "Find in lyrics";
+          name.setAttribute("aria-label", `Find ${entry.text} in lyrics`);
+          name.onclick = () => showMatches(name, indexes);
+        }
         name.textContent = entry.text;
         const label = document.createElement("small");
         label.textContent = `${entry.label} · #${index + 1}`;
         li.append(name, label);
         history.append(li);
       }
-      byId("history").replaceChildren(history);
+      historyList.prepend(history);
+      historyList.scrollTop = 0;
     }
     if (ended) {
+      updateDailyLink();
       if (nextDaily === undefined) {
         nextDaily = nextDailyTime(daily.timezone);
         document.addEventListener("visibilitychange", updateDailyCountdown);
         updateDailyCountdown();
       }
+      const skipLink = document.querySelector(".skip-link");
+      skipLink.href = "#victory-heading";
+      skipLink.textContent = "Skip to result";
       byId("victory-heading").textContent = gaveUp ? "Not solved" : "You got it!";
       byId("result-count").textContent = count;
-      byId("result-unit").textContent = count === 1 ? "guess" : "guesses";
+      byId("result-unit").textContent = unit;
       byId("result-title").textContent = song.title;
       byId("result-artist").textContent = song.artist;
       byId("platforms").replaceChildren();
@@ -518,11 +632,11 @@ async function start() {
 
   const initial = render();
   byId("feedback").textContent = gaveUp
-    ? "You gave up on this track. Your result is saved as not solved."
+    ? "You gave up on this track."
     : initial.won
       ? "Welcome back. You found this track!"
       : storageAvailable
-        ? "You still have to find the song title. Good luck!"
+        ? "Tap a blank to see its length."
         : "Browser storage is unavailable. Progress won't be saved.";
   byId("guess-form").onsubmit = (event) => {
     event.preventDefault();
@@ -553,6 +667,7 @@ async function start() {
         : result.entry.label + ".") +
       (!storageAvailable ? " Progress could not be saved." : "");
     if (state.won) {
+      document.querySelector(".result-banner").classList.add("celebrate");
       byId("victory-heading").focus();
     } else {
       byId("guess").focus({ preventScroll: true });
@@ -568,7 +683,7 @@ async function start() {
     clearTimeout(highlightTimer);
     saveProgress();
     render();
-    byId("feedback").textContent = `Next hint unlocked. Your score is now ${guessCount()} guesses.` +
+    byId("feedback").textContent = `Score updated to ${guessCount()} guesses.` +
       (!storageAvailable ? " Progress could not be saved." : "");
     byId("guess").focus({ preventScroll: true });
   };

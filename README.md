@@ -25,7 +25,9 @@ JSON catalogue. No framework, database or build step required.
 
 ## How to play
 
-Enter a word to uncover matching words in the lyrics, title and artist name.
+Press `/` to focus the guess field. Enter a word to uncover matching words in the
+lyrics, title and artist name. Select an underlined guess to jump to a match,
+then choose **Next** to cycle through the lyrics. Press Escape to return.
 Find every word in the title to win.
 
 Each new valid submission counts as one guess, even when it misses. Repeated
@@ -141,7 +143,7 @@ Treat ratings as provisional until the lyrics have been added.
 
 ### Catalogue editor
 
-Open [`admin.html`](admin.html) to add or edit songs. An asterisk marks entries
+Open [`admin.html`](admin.html) to add or edit songs. Search by title, artist, year or ID. An asterisk marks entries
 with missing information, including lyrics or platform links. Use **Edit**
 in the catalogue table to open the form and see which fields are missing.
 Use **Link** to open the track's challenge.
@@ -298,9 +300,10 @@ Inspired by [Pedantle](https://pedantle.certitudes.org/).
 
 I don't own the rights of anything in this game.
 
-### Random decades
+### Random filters
 
-In random mode, choose **All decades** or a decade represented in the catalogue.
+Filter random tracks by decade and difficulty. Unavailable levels are disabled.
+Changing decades resets an unavailable level to **All levels**.
 Changing the selection starts a matching track. The choice is saved locally and
 used for the next random track. Each selection cycles through tracks without
 repeats before starting over; this history is stored in the browser. The daily
