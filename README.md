@@ -1,10 +1,10 @@
-# LyricsGuessr
+# Lyrics Guessr
 
 Can you name a song without hearing a note? Guess one word at a time to
 uncover the lyrics, the artist and the title. Find every word in the title
 to win.
 
-**[Play LyricsGuessr](https://lyrics-guessr.thomaspericoi.com/)**
+**[Play Lyrics Guessr](https://lyrics-guessr.thomaspericoi.com/)**
 
 ## How to play
 
@@ -30,7 +30,7 @@ and a link to the same challenge without revealing the answer.
 
 ## Run locally
 
-LyricsGuessr is a static site built with HTML, CSS and vanilla JavaScript.
+Lyrics Guessr is a static site built with HTML, CSS and vanilla JavaScript.
 There are no dependencies to install or build steps to run.
 
 From the project directory, start a local HTTP server so the browser can load

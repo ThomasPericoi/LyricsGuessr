@@ -433,7 +433,7 @@ async function start() {
     if (event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
     if (event.key === "Escape" && !matches.hidden) closeMatches(true);
     if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey ||
-        event.target.closest("input, textarea, select, [contenteditable]") || byId("guess").disabled) return;
+      event.target.closest("input, textarea, select, [contenteditable]") || byId("guess").disabled) return;
     event.preventDefault();
     closeMatches();
     byId("guess").focus();
@@ -717,7 +717,7 @@ async function start() {
     randomMode ? { song: song.id } : { daily: date },
   );
   const shareSummary = () =>
-    `LyricsGuessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
+    `Lyrics Guessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
   const share = byId("share");
   const shareArea = byId("share-output");
@@ -731,7 +731,7 @@ async function start() {
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "LyricsGuessr",
+            title: "Lyrics Guessr",
             text: shareSummary(),
             url: shareURL.href,
           });
@@ -755,7 +755,7 @@ async function start() {
   };
 }
 start().catch((error) => {
-  console.error("LyricsGuessr could not load:", error);
+  console.error("Lyrics Guessr could not load:", error);
   byId("feedback").textContent =
     `This challenge could not be loaded. ${error.message}`;
   byId("load-error").hidden = false;

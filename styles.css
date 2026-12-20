@@ -478,10 +478,16 @@ select {
     margin-top: 18px;
     gap: 8px;
     flex-wrap: wrap;
-  }
 
-  .tab {
-    padding: 10px 20px;
+    & nav {
+      width: 100%;
+    }
+
+    & .tab {
+      flex: 1;
+      justify-content: center;
+      padding-inline: 10px;
+    }
   }
 
   .topline>.eyebrow {
@@ -1740,16 +1746,6 @@ footer .footer-credit {
 @media (max-width: 760px) {
   .editor-heading {
     margin-bottom: 20px;
-
-    & nav {
-      width: 100%;
-    }
-
-    & .tab {
-      flex: 1;
-      justify-content: center;
-      padding-inline: 10px;
-    }
   }
 
   .editor-panel {

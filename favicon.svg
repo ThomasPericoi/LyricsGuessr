@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>LyricsGuessr</title>
+  <title>Lyrics Guessr</title>
   <rect x="6" y="6" width="58" height="58" rx="10" fill="#27231d"/>
   <rect x="2" y="2" width="58" height="58" rx="10" fill="#ffce37" stroke="#27231d" stroke-width="3"/>
   <path d="M16 15h9v29h13v9H16z" fill="#27231d"/>

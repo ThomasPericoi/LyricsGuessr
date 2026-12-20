@@ -10,8 +10,8 @@
     content="Guess the song one word at a time. Uncover hidden lyrics, find the title, and share your score. Play the daily challenge or a random track." />
   <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="LyricsGuessr" />
-  <meta property="og:title" content="LyricsGuessr - A daily music guessing game" />
+  <meta property="og:site_name" content="Lyrics Guessr" />
+  <meta property="og:title" content="Lyrics Guessr - A daily music guessing game" />
   <meta property="og:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
   <meta property="og:url" content="https://lyrics-guessr.thomaspericoi.com/" />
@@ -19,18 +19,18 @@
     content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png?v=d9a72fb0" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="LyricsGuessr logo" />
+  <meta property="og:image:alt" content="Lyrics Guessr logo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image"
     content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png?v=d9a72fb0" />
-  <meta name="twitter:image:alt" content="LyricsGuessr logo" />
-  <meta name="twitter:title" content="LyricsGuessr - A daily music guessing game" />
+  <meta name="twitter:image:alt" content="Lyrics Guessr logo" />
+  <meta name="twitter:title" content="Lyrics Guessr - A daily music guessing game" />
   <meta name="twitter:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <title>LyricsGuessr - A daily music guessing game</title>
+  <title>Lyrics Guessr - A daily music guessing game</title>
   <link rel="stylesheet" href="styles.css?v=1.0.2" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
@@ -41,12 +41,12 @@
   <a class="skip-link" href="#guess">Skip to guess input</a>
   <noscript>
     <p class="notice">
-      LyricsGuessr needs JavaScript to reveal words and save your progress.
+      Lyrics Guessr needs JavaScript to reveal words and save your progress.
       Please enable it to play.
     </p>
   </noscript>
   <header class="header">
-    <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
+    <a class="brand" href="./" aria-label="Lyrics Guessr home">Lyrics Guessr.</a>
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
         <svg aria-hidden="true">
@@ -62,7 +62,7 @@
     </div>
   </header>
   <main>
-    <h1 class="sr-only">LyricsGuessr - A daily music guessing game</h1>
+    <h1 class="sr-only">Lyrics Guessr - A daily music guessing game</h1>
     <div class="topline">
       <nav aria-label="Game mode">
         <a id="daily-link" class="tab" href="?daily=">
@@ -146,10 +146,10 @@
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
             <div class="input-row">
-              <input id="guess" aria-keyshortcuts="/" placeholder="One word…" autocomplete="off" autocapitalize="none"
-                spellcheck="false" enterkeyhint="go" aria-describedby="feedback hint-status"
-                maxlength="160" required disabled /><button id="submit" class="primary"
-                type="submit" aria-label="Submit guess" disabled>
+              <input id="guess" aria-keyshortcuts="/" placeholder="One word…" autocomplete="off"
+                autocapitalize="none" spellcheck="false" enterkeyhint="go"
+                aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
+                id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
                 <svg width="18" height="18" aria-hidden="true">
                   <use href="assets/icons.svg?v=1.0.2#arrow-right" />
                 </svg>
@@ -207,7 +207,8 @@
           </div>
           <ol id="history" class="history" hidden></ol>
         </section>
-        <p class="side-note">Lyrics belong to their respective owners. Please don’t sue me.</p>
+        <p class="side-note">Lyrics belong to their respective owners. <br />Please don’t sue me.
+        </p>
       </aside>
       <section class="game" aria-label="Song puzzle">
         <div class="panel-heading">
@@ -231,7 +232,7 @@
     </div>
   </main>
   <footer>
-    <span>LyricsGuessr - A daily music guessing game.</span><a class="signature"
+    <span>Lyrics Guessr - A daily music guessing game.</span><a class="signature"
       href="https://thomaspericoi.com/" target="_blank" rel="noopener noreferrer"
       aria-label="Thomas was here - Visit thomaspericoi.com">
       <svg class="signature-logo" width="32" height="32" viewBox="0 0 1080 1080" aria-hidden="true"
@@ -259,7 +260,7 @@
         rel="noopener noreferrer">Pedantle</a> ·
       <a href="https://github.com/ThomasPericoi/LyricsGuessr" target="_blank"
         rel="noopener noreferrer">GitHub</a> ·
-      <a href="admin.html">Dead end</a></span>
+      <a href="admin.html">Don't click</a></span>
   </footer>
   <div id="matches" role="group" aria-label="Lyric matches" hidden>
     <span id="match-count" role="status"></span>

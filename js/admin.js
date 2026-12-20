@@ -19,7 +19,7 @@ function showSection() {
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  document.title = `${daily ? "Daily" : "Catalogue"} · LyricsGuessr Admin`;
+  document.title = `${daily ? "Daily" : "Catalogue"} · Lyrics Guessr Admin`;
 }
 
 function markPending(section, pending) {
