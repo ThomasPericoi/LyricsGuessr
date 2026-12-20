@@ -462,8 +462,9 @@ async function start() {
     }
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
-    byId("give-up").hidden = ended;
-    byId("skip-hint").hidden = ended;
+    byId("guess-counter").hidden = ended;
+    byId("guess-form").hidden = ended;
+    byId("feedback").hidden = ended && storageAvailable;
     byId("skip-hint").disabled = ended || nextHint() === undefined;
     byId("skip-hint").title = nextHint() === undefined
       ? "All hints are unlocked"
@@ -489,11 +490,11 @@ async function start() {
         document.addEventListener("visibilitychange", updateDailyCountdown);
         updateDailyCountdown();
       }
-      byId("victory-heading").textContent = gaveUp
-        ? "The song is revealed."
-        : "You found the song.";
-      byId("result").textContent =
-        `${song.title} - ${song.artist}. ${gaveUp ? "Not solved. Gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
+      byId("victory-heading").textContent = gaveUp ? "Not solved" : "You got it!";
+      byId("result-count").textContent = count;
+      byId("result-unit").textContent = count === 1 ? "guess" : "guesses";
+      byId("result-title").textContent = song.title;
+      byId("result-artist").textContent = song.artist;
       byId("platforms").replaceChildren();
       for (const name of PLATFORMS) {
         const target = song.links?.[name]?.trim();
@@ -603,84 +604,39 @@ async function start() {
   const shareSummary = () =>
     `LyricsGuessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${guessCount()} guess${guessCount() === 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
-  const sharePanel = document.createElement("div");
-  sharePanel.className = "share-panel";
-  sharePanel.id = "share-panel";
-  sharePanel.hidden = true;
-  const shareArea = document.createElement("textarea");
-  shareArea.className = "share-output";
-  shareArea.readOnly = true;
-  shareArea.rows = 5;
-  shareArea.spellcheck = false;
-  shareArea.setAttribute("aria-label", "Your result, ready to copy");
-  const shareActions = document.createElement("div");
-  shareActions.className = "share-actions";
-  const copy = document.createElement("button");
-  copy.type = "button";
-  copy.className = "primary";
-  copy.textContent = "Copy result";
-  const shareStatus = document.createElement("p");
-  shareStatus.className = "share-status";
-  shareStatus.setAttribute("role", "status");
-  copy.onclick = async () => {
-    copy.disabled = true;
-    shareArea.value = shareText();
+  const share = byId("share");
+  const shareArea = byId("share-output");
+  const shareStatus = byId("share-status");
+  share.onclick = async () => {
+    if (!gaveUp && !evaluate(song, entries, groups).won) return;
+    shareArea.hidden = true;
+    shareStatus.textContent = "";
+    share.disabled = true;
     try {
-      if (!navigator.clipboard?.writeText) {
-        throw Error("Clipboard unavailable");
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "LyricsGuessr",
+            text: shareSummary(),
+            url: shareURL.href,
+          });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
       }
       await navigator.clipboard.writeText(shareText());
-      shareStatus.textContent = "Copied! Paste your result wherever you like.";
+      shareStatus.textContent = "Result copied to clipboard!";
     } catch {
+      shareArea.value = shareText();
+      shareArea.hidden = false;
       shareArea.focus();
       shareArea.select();
       shareArea.setSelectionRange(0, shareArea.value.length);
-      shareStatus.textContent =
-        "Copy the selected text using your device's Copy command.";
+      shareStatus.textContent = "Copy the selected text to share your result.";
     } finally {
-      copy.disabled = false;
+      share.disabled = false;
     }
-  };
-  shareActions.append(copy);
-  if (typeof navigator.share === "function") {
-    const nativeShare = document.createElement("button");
-    nativeShare.type = "button";
-    nativeShare.className = "primary";
-    nativeShare.textContent = "More sharing options";
-    nativeShare.onclick = async () => {
-      nativeShare.disabled = true;
-      try {
-        await navigator.share({
-          title: "LyricsGuessr",
-          text: shareSummary(),
-          url: shareURL.href,
-        });
-        shareStatus.textContent = "Result sent to your sharing app.";
-      } catch (error) {
-        shareStatus.textContent =
-          error.name === "AbortError"
-            ? "Sharing cancelled. You can still copy your result."
-            : "Sharing is unavailable here. Use Copy result instead.";
-      } finally {
-        nativeShare.disabled = false;
-      }
-    };
-    shareActions.append(nativeShare);
-  }
-  sharePanel.append(shareArea, shareActions, shareStatus);
-  byId("share").after(sharePanel);
-  byId("share").setAttribute("aria-controls", sharePanel.id);
-  byId("share").setAttribute("aria-expanded", "false");
-  byId("share").onclick = () => {
-    if (!gaveUp && !evaluate(song, entries, groups).won) {
-      return;
-    }
-    shareArea.value = shareText();
-    shareStatus.textContent = "";
-    sharePanel.hidden = false;
-    byId("share").setAttribute("aria-expanded", "true");
-    copy.focus({ preventScroll: true });
-    sharePanel.scrollIntoView({ block: "nearest" });
   };
 }
 start().catch((error) => {

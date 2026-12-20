@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>LyricsGuessr - A daily music guessing game</title>
-  <link rel="stylesheet" href="styles.css?v=20261209-decades" />
+  <link rel="stylesheet" href="styles.css?v=20261220-controls" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/app.js?v=20261219-expert"></script>
+  <script type="module" src="js/app.js?v=20261220-result"></script>
 </head>
 
 <body class="game-page">
@@ -136,7 +136,7 @@
     <div class="layout">
       <aside>
         <section class="guess-panel">
-          <div class="counter">
+          <div class="counter" id="guess-counter">
             <strong id="count">0</strong><span>GUESSES</span><button id="give-up"
               class="quiet give-up" type="button" disabled>
               Give up
@@ -166,16 +166,31 @@
             <button id="retry" class="quiet" type="button">Try again</button>
           </p>
           <div id="victory" hidden>
-            <h2 id="victory-heading" tabindex="-1">You found the song.</h2>
-            <p id="result"></p>
+            <div class="result-banner">
+              <h2 id="victory-heading" tabindex="-1" aria-describedby="result result-title result-artist"></h2>
+              <p id="result"><strong id="result-count"></strong> <span id="result-unit"></span></p>
+            </div>
+            <div class="result-track">
+              <strong id="result-title"></strong>
+              <span id="result-artist"></span>
+              <nav id="platforms" class="platforms" aria-label="Listen on"></nav>
+            </div>
+            <div class="actions result-actions">
+              <button id="share" class="secondary" type="button">Share result</button>
+              <button id="next-random" class="primary" type="button">
+                Next random song
+                <svg width="18" height="18" aria-hidden="true">
+                  <use href="assets/icons.svg#arrow-right" />
+                </svg>
+              </button>
+            </div>
+            <textarea id="share-output" rows="4" aria-label="Your result, ready to copy" readonly hidden></textarea>
+            <p id="share-status" class="share-status" role="status"></p>
             <p class="daily-countdown">
               <span id="daily-countdown-label">Next daily in</span>
               <time id="daily-countdown-time"></time>
               <a id="daily-countdown-link" href="./" hidden>Play today’s challenge</a>
             </p>
-            <button id="share" class="primary">Share result</button>
-            <div id="platforms" class="platforms"></div>
-            <button id="next-random" class="primary" type="button">Next random song</button>
           </div>
           <div class="history-heading">
             <h2>Your guesses</h2>
@@ -278,7 +293,7 @@
       result will be marked as not solved, which is fine, this is just for fun. You can always try
       again with a new track.
     </p>
-    <div class="share-actions">
+    <div class="actions">
       <button id="cancel-give-up" class="primary" autofocus>
         Keep playing</button><button id="confirm-give-up" class="quiet">Give up and reveal</button>
     </div>

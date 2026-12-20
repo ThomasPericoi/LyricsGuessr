@@ -11,7 +11,7 @@
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261209-decades" />
+  <link rel="stylesheet" href="styles.css?v=20261220-controls" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
   <script type="module" src="js/admin.js?v=20261219-upcoming"></script>
@@ -37,14 +37,14 @@
   <main class="editor">
     <header class="editor-heading">
       <h1>Administration</h1>
-      <nav class="editor-toolbar" aria-label="Administration">
-        <a href="#catalogue-title">Catalogue</a>
-        <a href="#daily-editor-title">Daily</a>
+      <nav class="actions" aria-label="Administration">
+        <a class="secondary" href="#catalogue-title">Catalogue</a>
+        <a class="secondary" href="#daily-editor-title">Daily</a>
       </nav>
     </header>
 
     <section class="editor-panel" aria-labelledby="catalogue-title">
-      <div class="editor-panel-header">
+      <div class="actions editor-panel-header">
         <div>
           <h2 id="catalogue-title" tabindex="-1">Songs catalogue</h2>
           <p class="editor-hint" role="status">
@@ -52,9 +52,9 @@
             <span id="catalogue-completeness"></span>
           </p>
         </div>
-        <div class="editor-toolbar">
+        <div class="actions">
           <button id="add" class="primary" type="button" disabled>Add song</button>
-          <button id="export" class="quiet" type="button" disabled>Export songs.json</button>
+          <button id="export" class="secondary" type="button" disabled>Export songs.json</button>
         </div>
       </div>
       <dl id="catalogue-decades" class="catalogue-decades" aria-label="Songs by decade"></dl>
@@ -82,8 +82,8 @@
           <td></td>
           <td>
             <div class="catalogue-actions">
-              <a target="_blank" rel="noopener noreferrer">Link</a>
-              <button type="button">Edit</button>
+              <a class="secondary" target="_blank" rel="noopener noreferrer">Link</a>
+              <button class="secondary" type="button">Edit</button>
             </div>
           </td>
         </tr>
@@ -104,7 +104,7 @@
       <textarea id="lyrics-editor" aria-describedby="lyrics-help" spellcheck="false"></textarea>
       <h3>Game settings</h3>
       <div class="fields" id="game-fields"></div>
-      <div class="editor-actions">
+      <div class="actions editor-actions">
         <form method="dialog">
           <button class="primary" type="submit">Done</button>
         </form>
@@ -112,12 +112,12 @@
     </dialog>
 
     <section class="editor-panel" aria-labelledby="daily-editor-title">
-      <div class="editor-panel-header">
+      <div class="actions editor-panel-header">
         <div>
           <h2 id="daily-editor-title">Daily challenge</h2>
           <p class="editor-hint" id="daily-timezone"></p>
         </div>
-        <button id="daily-export" type="button" class="quiet" disabled>Export daily.json</button>
+        <button id="daily-export" type="button" class="secondary" disabled>Export daily.json</button>
       </div>
       <section id="upcoming-section" aria-labelledby="upcoming-title" hidden>
         <h3 id="upcoming-title">Next 5 days</h3>
@@ -151,20 +151,20 @@
             </div>
           </div>
           <p id="daily-preview" class="editor-hint" role="status"></p>
-          <div class="editor-toolbar">
+          <div class="actions">
             <button type="submit" class="primary">Schedule track</button>
-            <button id="daily-clear" type="button" class="quiet" disabled>Use rotation for this
+            <button id="daily-clear" type="button" class="secondary" disabled>Use rotation for this
               date</button>
           </div>
         </fieldset>
       </form>
-      <div class="editor-actions">
+      <div class="actions editor-actions">
         <div>
           <h3>Rotation</h3>
           <p class="editor-hint">Shuffling can change past challenges. Scheduled tracks stay
             assigned to their dates.</p>
         </div>
-        <button id="daily-refresh" type="button" class="quiet" disabled>Shuffle rotation</button>
+        <button id="daily-refresh" type="button" class="secondary" disabled>Shuffle rotation</button>
       </div>
       <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply
         your changes.</p>
