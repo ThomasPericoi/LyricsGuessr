@@ -8,12 +8,40 @@ let catalogue = [];
 let current = null;
 const editButtons = new Map();
 const songEditor = byId("song-editor");
-let dirty = false;
-let dailyDirty = false;
+const sections = [...document.querySelectorAll("#editor-navigation a")];
+
+function showSection() {
+  const daily = ["#daily", "#daily-editor-title"].includes(location.hash);
+  for (const link of sections) {
+    const active = link.hash === (daily ? "#daily" : "#catalogue");
+    byId(link.getAttribute("aria-controls")).hidden = !active;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = `${daily ? "Daily" : "Catalogue"} · LyricsGuessr Admin`;
+}
+
+function markPending(section, pending) {
+  const link = sections.find((item) => item.hash === `#${section}`);
+  if (pending === link.classList.contains("pending")) return;
+  link.classList.toggle("pending", pending);
+  if (pending) {
+    link.title = "Changes to export";
+    link.setAttribute("aria-label", `${link.textContent.trim()}, changes to export`);
+  } else {
+    link.removeAttribute("title");
+    link.removeAttribute("aria-label");
+  }
+}
+
+window.addEventListener("hashchange", showSection);
+showSection();
+
 let refreshDailyCatalogue = () => {};
 byId("add").disabled = byId("export").disabled = true;
 window.addEventListener("beforeunload", (event) => {
-  if (dirty || dailyDirty) {
+  if (sections.some((link) => link.classList.contains("pending"))) {
     event.preventDefault();
     event.returnValue = "";
   }
@@ -154,7 +182,7 @@ function saveSong() {
   if (current === null) {
     return;
   }
-  dirty = true;
+  markPending("catalogue", true);
   const song = current;
   if (!catalogue.includes(song)) catalogue.push(song);
   for (const name of fields) {
@@ -349,7 +377,7 @@ byId("export").onclick = () => {
     if (invalid) throw Error(`${invalid.title} — ${emojiError(invalid)}`);
     validateSongs(data);
     downloadJson("songs.json", data);
-    dirty = false;
+    markPending("catalogue", false);
     byId("status").textContent = "Exported songs.json. Upload it to data/ to apply your changes.";
   } catch (error) {
     byId("status").textContent = error.message;
@@ -486,7 +514,7 @@ try {
       return;
     }
     schedule[date.value] = track.value;
-    dailyDirty = true;
+    markPending("daily", true);
     showDay();
     status.textContent = "Track scheduled. Export daily.json to apply the change.";
   };
@@ -494,7 +522,7 @@ try {
     if (clear.disabled) return;
     delete schedule[date.value];
     track.value = "";
-    dailyDirty = true;
+    markPending("daily", true);
     showDay();
     status.textContent = "Scheduled track removed. Export daily.json to apply the change.";
   };
@@ -513,7 +541,7 @@ try {
     const todayId = dailySong(daily, today);
     if (rotation.includes(todayId)) schedule[today] = todayId;
     daily.rotation = rotation;
-    dailyDirty = true;
+    markPending("daily", true);
     showDay();
     status.textContent = `Shuffled ${rotation.length} tracks. Export daily.json to apply the change.`;
   };
@@ -539,7 +567,7 @@ try {
       for (const day of Object.keys(schedule)) delete schedule[day];
       Object.assign(schedule, data.schedule);
       date.oninput();
-      dailyDirty = false;
+      markPending("daily", false);
       status.textContent = `Exported daily.json with ${data.rotation.length} complete tracks in rotation. Incomplete songs were excluded from the rotation and scheduled dates.`;
     } catch (error) {
       status.textContent = error.message;

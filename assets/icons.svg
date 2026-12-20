@@ -27,4 +27,20 @@
   <symbol id="check" viewBox="0 0 24 24">
     <polyline points="20 6 9 17 4 12"/>
   </symbol>
+  <symbol id="share" viewBox="0 0 24 24">
+    <path d="M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4M17 8l-5-5-5 5M12 4.2v10.3"/>
+  </symbol>
+  <symbol id="add" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="8" x2="12" y2="16"/>
+    <line x1="8" y1="12" x2="16" y2="12"/>
+  </symbol>
+  <symbol id="catalogue" viewBox="0 0 24 24">
+    <path d="M3 5h12M3 11h8M3 17h5M18 17V4l4 2"/>
+    <ellipse cx="14.5" cy="17.5" rx="3.5" ry="3"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M7 3v4M17 3v4M3 10h18M8 15h2"/>
+  </symbol>
 </svg>

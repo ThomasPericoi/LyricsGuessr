@@ -5,45 +5,55 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7f3eb" />
-  <script src="js/theme.js"></script>
+  <script src="js/theme.js?v=1.0.2"></script>
   <meta name="robots" content="noindex,nofollow" />
   <title>LyricsGuessr - Editor</title>
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=1.0.1" />
+  <link rel="stylesheet" href="styles.css?v=1.0.2" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
-  <script type="module" src="js/admin.js?v=1.0.1"></script>
+  <script type="module" src="js/admin.js?v=1.0.2"></script>
 </head>
 
 <body class="admin-page">
-  <a class="skip-link" href="#catalogue-title">Skip to song catalogue</a>
+  <a class="skip-link" href="#editor-navigation">Skip to administration menu</a>
   <header class="header">
     <a class="brand" href="./" aria-label="LyricsGuessr home">LyricsGuessr.</a>
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#dark" />
+          <use href="assets/icons.svg?v=1.0.2#dark" />
         </svg>
       </button>
       <a class="header-action" href="./" aria-label="Back to the game" title="Back to the game">
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#back" />
+          <use href="assets/icons.svg?v=1.0.2#back" />
         </svg>
       </a>
     </div>
   </header>
   <main class="editor">
-    <header class="editor-heading">
+    <header class="topline editor-heading">
       <h1>Administration</h1>
-      <nav class="actions" aria-label="Administration">
-        <a class="secondary" href="#catalogue-title">Catalogue</a>
-        <a class="secondary" href="#daily-editor-title">Daily</a>
+      <nav id="editor-navigation" tabindex="-1" aria-label="Administration">
+        <a class="tab" href="#catalogue" aria-controls="catalogue-panel">
+          <span>Catalogue</span>
+          <svg aria-hidden="true">
+            <use href="assets/icons.svg?v=1.0.2#catalogue" />
+          </svg>
+        </a>
+        <a class="tab" href="#daily" aria-controls="daily-panel">
+          <span>Daily</span>
+          <svg aria-hidden="true">
+            <use href="assets/icons.svg?v=1.0.2#calendar" />
+          </svg>
+        </a>
       </nav>
     </header>
 
-    <section class="editor-panel" aria-labelledby="catalogue-title">
+    <section id="catalogue-panel" class="editor-panel" aria-labelledby="catalogue-title">
       <div class="actions editor-panel-header">
         <div>
           <h2 id="catalogue-title" tabindex="-1">Song catalogue</h2>
@@ -53,8 +63,18 @@
           </p>
         </div>
         <div class="actions">
-          <button id="add" class="primary" type="button" disabled>Add song</button>
-          <button id="export" class="secondary" type="button" disabled>Export songs.json</button>
+          <button id="add" class="primary" type="button" disabled>
+            <svg width="18" height="18" aria-hidden="true">
+              <use href="assets/icons.svg?v=1.0.2#add" />
+            </svg>
+            Add song
+          </button>
+          <button id="export" class="secondary" type="button" disabled>
+            <svg width="18" height="18" aria-hidden="true">
+              <use href="assets/icons.svg?v=1.0.2#share" />
+            </svg>
+            Export songs.json
+          </button>
         </div>
       </div>
       <dl id="catalogue-decades" class="catalogue-decades" aria-label="Songs by decade"></dl>
@@ -112,21 +132,30 @@
       <textarea id="lyrics-editor" aria-describedby="lyrics-help" spellcheck="false"></textarea>
       <h3>Game settings</h3>
       <div class="fields" id="game-fields"></div>
-      <div class="actions editor-actions">
+      <div class="actions editor-actions editor-divider">
         <form method="dialog">
-          <button class="primary" type="submit">Done</button>
+          <button class="primary" type="submit">
+            <svg width="18" height="18" aria-hidden="true">
+              <use href="assets/icons.svg?v=1.0.2#arrow-right" />
+            </svg>
+            Done
+          </button>
         </form>
       </div>
     </dialog>
 
-    <section class="editor-panel" aria-labelledby="daily-editor-title">
+    <section id="daily-panel" class="editor-panel" aria-labelledby="daily-editor-title">
       <div class="actions editor-panel-header">
         <div>
-          <h2 id="daily-editor-title">Daily challenge</h2>
+          <h2 id="daily-editor-title" tabindex="-1">Daily challenge</h2>
           <p class="editor-hint" id="daily-summary"></p>
         </div>
-        <button id="daily-export" type="button" class="secondary" disabled>Export
-          daily.json</button>
+        <button id="daily-export" type="button" class="secondary" disabled>
+          <svg width="18" height="18" aria-hidden="true">
+            <use href="assets/icons.svg?v=1.0.2#share" />
+          </svg>
+          Export daily.json
+        </button>
       </div>
       <section id="upcoming-section" aria-labelledby="upcoming-title" hidden>
         <h3 id="upcoming-title">Next 5 days</h3>
@@ -144,7 +173,7 @@
           </table>
         </div>
       </section>
-      <form id="daily-form">
+      <form id="daily-form" class="editor-divider">
         <fieldset id="daily-controls" disabled>
           <legend>Schedule a date</legend>
           <div class="fields">
@@ -161,20 +190,33 @@
           </div>
           <p id="daily-preview" class="editor-hint" role="status"></p>
           <div class="actions">
-            <button type="submit" class="primary">Schedule track</button>
-            <button id="daily-clear" type="button" class="secondary" disabled>Use rotation for this
-              date</button>
+            <button type="submit" class="primary">
+              <svg width="18" height="18" aria-hidden="true">
+                <use href="assets/icons.svg?v=1.0.2#arrow-right" />
+              </svg>
+              Schedule track
+            </button>
+            <button id="daily-clear" type="button" class="secondary" disabled>
+              <svg width="18" height="18" aria-hidden="true">
+                <use href="assets/icons.svg?v=1.0.2#random" />
+              </svg>
+              Use rotation for this date
+            </button>
           </div>
         </fieldset>
       </form>
-      <div class="actions editor-actions">
+      <div class="actions editor-actions editor-divider">
         <div>
           <h3>Rotation</h3>
           <p class="editor-hint">Shuffling can change past challenges. Scheduled tracks stay
             assigned to their dates.</p>
         </div>
-        <button id="daily-refresh" type="button" class="secondary" disabled>Shuffle
-          rotation</button>
+        <button id="daily-refresh" type="button" class="secondary" disabled>
+          <svg width="18" height="18" aria-hidden="true">
+            <use href="assets/icons.svg?v=1.0.2#random" />
+          </svg>
+          Shuffle rotation
+        </button>
       </div>
       <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply
         your changes.</p>
