@@ -2,38 +2,76 @@
 <html lang="en">
 
 <head>
+  <!-- Basics -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f3eb" />
-  <script src="js/theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
+
+  <!-- For robots & browsers -->
+  <meta name="robots" content="index,follow" />
+  <meta name="googlebot" content="index,follow" />
+  <meta name="google" content="notranslate" />
+  <meta name="application-name" content="Lyrics Guessr" />
+  <link rel="sitemap" type="application/xml" href="https://lyrics-guessr.thomaspericoi.com/sitemap.xml" />
+
+  <!-- Content -->
+  <title>Lyrics Guessr - A daily music guessing game</title>
+  <meta name="author" content="Thomas Pericoi" />
   <meta name="description"
     content="Guess the song one word at a time. Uncover hidden lyrics, find the title, and share your score. Play the daily challenge or a random track." />
-  <link rel="canonical" href="https://lyrics-guessr.thomaspericoi.com/" />
+
+  <!-- Open Graph Protocol -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lyrics Guessr" />
   <meta property="og:title" content="Lyrics Guessr - A daily music guessing game" />
+  <meta property="og:url" content="https://lyrics-guessr.thomaspericoi.com/" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
-  <meta property="og:url" content="https://lyrics-guessr.thomaspericoi.com/" />
   <meta property="og:image"
     content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Lyrics Guessr logo" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image"
-    content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
-  <meta name="twitter:image:alt" content="Lyrics Guessr logo" />
   <meta name="twitter:title" content="Lyrics Guessr - A daily music guessing game" />
   <meta name="twitter:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <title>Lyrics Guessr - A daily music guessing game</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DynaPuff:wght@400..700&amp;display=swap" />
+  <meta name="twitter:image"
+    content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
+  <meta name="twitter:image:alt" content="Lyrics Guessr logo" />
+
+  <!-- Chrome Theme -->
+  <meta name="theme-color" content="#f7f3eb" />
+  <script src="js/theme.js"></script>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Lyrics Guessr",
+      "url": "https://lyrics-guessr.thomaspericoi.com/",
+      "description": "Guess the song title by revealing the lyrics one word at a time. Play the daily challenge or choose a random track.",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Thomas Pericoi",
+        "url": "https://thomaspericoi.com/"
+      }
+    }
+  </script>
+
+  <!-- Scripts -->
   <script type="module" src="js/app.js"></script>
   <script defer src="js/ascii-printer.min.js"></script>
   <script defer src="js/console.js"></script>
