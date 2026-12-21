@@ -1348,9 +1348,8 @@ label[for="guess"] {
   text-transform: uppercase;
   letter-spacing: 0.06em;
 
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
+  &:focus:not(:target) {
+    outline: none;
   }
 }
 
