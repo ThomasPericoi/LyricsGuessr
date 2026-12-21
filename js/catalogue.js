@@ -1,5 +1,16 @@
 import { normalize, words } from "./game.js";
 
+export async function loadData(name) {
+  const cache = name === "daily" ? "no-store" : "no-cache";
+  const response = await fetch(`data/${name}.json`, { cache });
+  if (!response.ok) throw Error(`${name}.json returned HTTP ${response.status}.`);
+  try {
+    return await response.json();
+  } catch {
+    throw Error(`${name}.json is not valid JSON.`);
+  }
+}
+
 /*____________________________________ SHARED CATALOGUE FIELDS ____________________________________*/
 
 export const PLATFORM_LABELS = { spotify: "Spotify", appleMusic: "Apple Music", deezer: "Deezer" };
@@ -111,27 +122,34 @@ export function validDate(date) {
 }
 
 export function validateDaily(daily, songs) {
-  if (
-    !daily ||
-    !validDate(daily.startDate) ||
-    typeof daily.timezone !== "string" ||
-    !daily.timezone.trim() ||
-    !Array.isArray(daily.rotation) ||
-    !daily.rotation.length ||
-    (daily.schedule != null &&
-      (typeof daily.schedule !== "object" || Array.isArray(daily.schedule)))
-  ) {
-    throw Error("Invalid daily schedule.");
+  if (!daily || typeof daily !== "object" || Array.isArray(daily)) {
+    throw Error("daily.json must contain a schedule object.");
   }
-  new Intl.DateTimeFormat("en", { timeZone: daily.timezone }).format();
+  if (!validDate(daily.startDate)) {
+    throw Error("daily.json needs a valid startDate in YYYY-MM-DD format.");
+  }
+  if (typeof daily.timezone !== "string" || !daily.timezone.trim()) {
+    throw Error("daily.json is missing its timezone.");
+  }
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: daily.timezone });
+  } catch {
+    throw Error("daily.json contains an unsupported timezone.");
+  }
+  if (!Array.isArray(daily.rotation) || !daily.rotation.length) {
+    throw Error("daily.json needs a non-empty rotation of song IDs.");
+  }
+  if (daily.schedule != null &&
+      (typeof daily.schedule !== "object" || Array.isArray(daily.schedule))) {
+    throw Error("daily.json expects schedule to map dates to song IDs.");
+  }
   const songIds = new Set(songs.map((song) => song.id));
-  if (
-    Object.keys(daily.schedule || {}).some((date) => !validDate(date)) ||
-    [
-      ...daily.rotation,
-      ...Object.values(daily.schedule || {}).filter((id) => id !== "" && id != null),
-    ].some((id) => !songIds.has(id))
-  ) {
-    throw Error("The daily schedule references an invalid date or song.");
+  const unknown = daily.rotation.findIndex((id) => !songIds.has(id));
+  if (unknown !== -1) throw Error(`Unknown song ID in daily.json at rotation[${unknown}].`);
+  for (const [date, id] of Object.entries(daily.schedule ?? {})) {
+    if (!validDate(date)) throw Error(`Invalid date in daily.json schedule: ${date}.`);
+    if (id != null && id !== "" && !songIds.has(id)) {
+      throw Error(`Unknown song ID in daily.json for ${date}.`);
+    }
   }
 }

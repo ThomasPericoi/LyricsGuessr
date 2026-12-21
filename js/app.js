@@ -15,8 +15,9 @@ import {
   validateSongs,
   prepareGroups,
   validDate,
+  loadData,
   validateDaily,
-} from "./catalogue.js?v=1.0.0";
+} from "./catalogue.js";
 
 /*____________________________________ CONFIG ____________________________________*/
 
@@ -69,15 +70,11 @@ dialog.addEventListener("click", (event) => {
 
 let storageAvailable = true;
 async function start() {
-  const [songs, equivalences, daily] = await Promise.all(
-    ["songs", "equivalences", "daily"].map(async (name) => {
-      const response = await fetch(`data/${name}.json`, { cache: "no-cache" });
-      if (!response.ok) {
-        throw new Error(name);
-      }
-      return response.json();
-    }),
-  );
+  const [songs, equivalences, daily] = await Promise.all([
+    loadData("songs"),
+    loadData("equivalences"),
+    loadData("daily"),
+  ]);
   validateSongs(songs);
   validateDaily(daily, songs);
   const params = new URLSearchParams(location.search);
@@ -203,7 +200,7 @@ async function start() {
       }
     }
     const icon = finished ? "check" : "daily";
-    dailyLink.querySelector("use").setAttribute("href", `assets/icons.svg?v=1.0.2#${icon}`);
+    dailyLink.querySelector("use").setAttribute("href", `assets/icons.svg#${icon}`);
     dailyLink.setAttribute("aria-label", finished ? "Daily, completed" : "Daily");
   }
   updateDailyLink();

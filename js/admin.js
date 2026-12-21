@@ -1,4 +1,4 @@
-import { validateSongs, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js?v=1.0.0";
+import { validateSongs, loadData, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js";
 import { normalize, dailySong, dateInZone, nextDailyTime } from "./game.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
@@ -387,11 +387,7 @@ byId("export").onclick = () => {
 /*____________________________________ CATALOGUE LOADING ____________________________________*/
 
 try {
-  const response = await fetch("data/songs.json", { cache: "no-cache" });
-  if (!response.ok) {
-    throw Error("Cannot load songs.");
-  }
-  const songs = await response.json();
+  const songs = await loadData("songs");
   if (
     !Array.isArray(songs) ||
     !songs.length ||
@@ -417,11 +413,7 @@ try {
   if (!tracks.length) {
     throw Error("Load the song catalogue before editing the daily challenge.");
   }
-  const response = await fetch("data/daily.json", { cache: "no-cache" });
-  if (!response.ok) {
-    throw Error("Cannot load the daily challenge.");
-  }
-  const daily = await response.json();
+  const daily = await loadData("daily");
   validateDaily(daily, tracks);
   const schedule = daily.schedule ??= {};
   const titles = new Map(tracks.map(({ id, title, artist }) => [id, `${title} - ${artist}`]));

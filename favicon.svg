@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Lyrics Guessr</title>
-  <rect x="6" y="6" width="58" height="58" rx="10" fill="#27231d"/>
-  <rect x="2" y="2" width="58" height="58" rx="10" fill="#ffce37" stroke="#27231d" stroke-width="3"/>
-  <path d="M16 15h9v29h13v9H16z" fill="#27231d"/>
-  <circle cx="47" cy="48.5" r="4.5" fill="#27231d"/>
+  <title>LyricsGuessr</title>
+  <rect width="64" height="64" rx="14" fill="#ffce37"/>
+  <circle cx="32" cy="32" r="27" fill="#27231d"/>
+  <g fill="none" stroke="#fffcf6" stroke-linecap="round">
+    <path d="M11 29a22 22 0 0 1 17-18M53 35a22 22 0 0 1-17 18" stroke-width="3"/>
+    <path d="M17 29a16 16 0 0 1 11-12M47 35a16 16 0 0 1-11 12" stroke-width="2"/>
+  </g>
+  <circle cx="32" cy="32" r="11" fill="#ffce37"/>
+  <circle cx="32" cy="32" r="4" fill="#27231d"/>
 </svg>
