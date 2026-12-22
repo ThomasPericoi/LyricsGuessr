@@ -39,14 +39,14 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Lyrics Guessr logo" />
+  <meta property="og:image:alt" content="LyricsGuessr logo on yellow with a vinyl record in the bottom right corner" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lyrics Guessr - A daily music guessing game" />
   <meta name="twitter:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
   <meta name="twitter:image"
     content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
-  <meta name="twitter:image:alt" content="Lyrics Guessr logo" />
+  <meta name="twitter:image:alt" content="LyricsGuessr logo on yellow with a vinyl record in the bottom right corner" />
 
   <!-- Chrome Theme -->
   <meta name="theme-color" content="#f7f3eb" />
@@ -77,7 +77,7 @@
   <script defer src="js/console.js"></script>
 </head>
 
-<body class="game-page">
+<body>
   <a class="skip-link" href="#guess">Skip to guess input</a>
   <noscript>
     <p class="notice">
@@ -102,8 +102,7 @@
     </div>
   </header>
   <main>
-    <h1 class="sr-only">Lyrics Guessr - A daily music guessing game</h1>
-    <div class="topline">
+    <div class="topline game-heading">
       <nav aria-label="Game mode">
         <a id="daily-link" class="tab" href="?daily=">
           <span>Daily</span>
@@ -118,17 +117,18 @@
           </svg>
         </button>
       </nav>
+      <h1><span class="sr-only">Lyrics Guessr — </span>What’s the song?</h1>
       <span id="edition" class="eyebrow">A daily music guessing game</span>
-    </div>
-    <div id="random-filter" class="random-filter" hidden>
-      <label class="sr-only" for="random-decade">Decade</label>
-      <select id="random-decade" aria-label="Choose a decade and start a random track">
-        <option value="all">All decades</option>
-      </select>
-      <label class="sr-only" for="random-difficulty">Difficulty</label>
-      <select id="random-difficulty" aria-label="Choose a difficulty and start a random track">
-        <option value="all">All levels</option>
-      </select>
+      <div id="random-filter" class="random-filter" hidden>
+        <label class="sr-only" for="random-decade">Decade</label>
+        <select id="random-decade" aria-label="Choose a decade and start a random track">
+          <option value="all">All decades</option>
+        </select>
+        <label class="sr-only" for="random-difficulty">Difficulty</label>
+        <select id="random-difficulty" aria-label="Choose a difficulty and start a random track">
+          <option value="all">All levels</option>
+        </select>
+      </div>
     </div>
     <p id="new-daily" class="notice" hidden>
       A new daily track is available. <a href="./">Play today's game</a>.
@@ -176,12 +176,18 @@
     <div class="layout">
       <aside>
         <section class="guess-panel">
-          <div class="counter" id="guess-counter">
-            <strong id="count">0</strong><span id="count-unit">Guesses</span>
-            <div class="guess-actions">
-              <button id="give-up" class="quiet" type="button" disabled>Give up</button>
-              <button id="skip-hint" class="quiet" type="button" disabled>Skip to next hint</button>
-            </div>
+          <div class="result-banner">
+            <h2 id="victory-heading" tabindex="-1" hidden
+              aria-describedby="result result-title result-artist"></h2>
+            <p id="result"><strong id="count">0</strong> <span id="count-unit">Guesses</span></p>
+            <svg id="vinyl" viewBox="5 5 54 54" aria-hidden="true">
+              <use href="favicon.svg#vinyl" />
+            </svg>
+            <button type="button" id="toggle-vinyl" aria-label="Pause record" hidden></button>
+          </div>
+          <div class="guess-actions" id="guess-actions">
+            <button id="give-up" class="quiet" type="button" disabled>Give up</button>
+            <button id="skip-hint" class="quiet" type="button" disabled>Skip to next hint</button>
           </div>
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
@@ -208,12 +214,10 @@
             <button id="retry" class="quiet" type="button">Try again</button>
           </p>
           <div id="victory" hidden>
-            <div class="result-banner">
-              <h2 id="victory-heading" tabindex="-1"
-                aria-describedby="result result-title result-artist"></h2>
-              <p id="result"><strong id="result-count"></strong> <span id="result-unit"></span></p>
-            </div>
             <div class="result-track">
+              <svg width="30" height="30" aria-hidden="true">
+                <use href="assets/icons.svg#music" />
+              </svg>
               <strong id="result-title"></strong>
               <span id="result-artist"></span>
               <nav id="platforms" class="platforms" aria-label="Listen on"></nav>

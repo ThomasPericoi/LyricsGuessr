@@ -436,6 +436,28 @@ async function start() {
     byId("guess").focus();
   });
 
+  const vinyl = byId("vinyl");
+  const toggleVinyl = byId("toggle-vinyl");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let spin;
+  function updateRecord() {
+    spin?.cancel();
+    const playing = document.body.dataset.gameState === "won" && !reducedMotion.matches;
+    toggleVinyl.hidden = !playing;
+    if (playing) {
+      spin = vinyl.animate({ transform: ["rotate(0turn)", "rotate(1turn)"] },
+        { duration: 3600, iterations: Infinity });
+      toggleVinyl.setAttribute("aria-label", "Pause record");
+    }
+  }
+  reducedMotion.addEventListener("change", updateRecord);
+  toggleVinyl.onclick = () => {
+    const paused = spin.playState === "paused";
+    if (paused) spin.play();
+    else spin.pause();
+    toggleVinyl.setAttribute("aria-label", paused ? "Pause record" : "Play record");
+  };
+
   function render() {
     closeMatches();
     const state = evaluate(song, entries, groups);
@@ -469,9 +491,6 @@ async function start() {
           index === hint.index && count >= HINT_THRESHOLDS[hint.key],
         );
         div.className = "lyric-line";
-        if (lineHint) {
-          div.classList.add("hint-revealed");
-        }
         div.append(
           mask(
             line,
@@ -531,7 +550,7 @@ async function start() {
         : "All hints unlocked.";
     byId("hint-status").hidden = ended;
     byId("hint-status-text").textContent = hintStatus;
-    if (newHints.length && !ended && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (newHints.length && !ended && !reducedMotion.matches) {
       byId("hint-status-text").animate([
         { backgroundColor: "var(--yellow-wash)", color: "var(--on-yellow)" },
         { backgroundColor: "transparent", color: "var(--muted)" },
@@ -553,7 +572,9 @@ async function start() {
     }
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
-    byId("guess-counter").hidden = ended;
+    byId("guess-actions").hidden = ended;
+    byId("victory-heading").hidden = !ended;
+    updateRecord();
     byId("guess-form").hidden = ended;
     byId("feedback").hidden = ended && storageAvailable;
     byId("skip-hint").disabled = ended || upcoming === undefined;
@@ -602,8 +623,6 @@ async function start() {
       skipLink.href = "#victory-heading";
       skipLink.textContent = "Skip to result";
       byId("victory-heading").textContent = gaveUp ? "Not solved" : "You got it!";
-      byId("result-count").textContent = count;
-      byId("result-unit").textContent = unit;
       byId("result-title").textContent = song.title;
       byId("result-artist").textContent = song.artist;
       byId("platforms").replaceChildren();
@@ -627,14 +646,10 @@ async function start() {
 
   /*____________________________________ GUESSES AND GIVE UP ____________________________________*/
 
-  const initial = render();
-  byId("feedback").textContent = gaveUp
-    ? "You gave up on this track."
-    : initial.won
-      ? "Welcome back. You found this track!"
-      : storageAvailable
-        ? "Tap a blank to see its length."
-        : "Browser storage is unavailable. Progress won't be saved.";
+  render();
+  byId("feedback").textContent = storageAvailable
+    ? "Tap a blank to see its length."
+    : "Browser storage is unavailable. Progress won't be saved.";
   byId("guess-form").onsubmit = (event) => {
     event.preventDefault();
     if (gaveUp || evaluate(song, entries, groups).won) {
@@ -664,9 +679,12 @@ async function start() {
         : result.entry.label + ".") +
       (!storageAvailable ? " Progress could not be saved." : "");
     if (state.won) {
-      document.querySelector(".result-banner").classList.add("celebrate");
       byId("victory-heading").focus();
     } else {
+      if (result.entry.hits && !reducedMotion.matches) {
+        spin = vinyl.animate({ transform: ["rotate(0turn)", "rotate(0.5turn)"] },
+          { duration: 650, easing: "cubic-bezier(.2,.65,.3,1)" });
+      }
       byId("guess").focus({ preventScroll: true });
     }
   };
