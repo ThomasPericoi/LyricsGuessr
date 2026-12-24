@@ -1,8 +1,7 @@
 # Lyrics Guessr
 
 Can you name a song without hearing a note? Guess one word at a time to
-uncover the lyrics, the artist and the title. Find every word in the title
-to win.
+uncover the lyrics, the artist and most importantly, the title. Find every word in the title to win.
 
 **[Play Lyrics Guessr](https://lyrics-guessr.thomaspericoi.com/)**
 
@@ -10,17 +9,15 @@ to win.
 
 **Daily** gives everyone the same song. A new challenge starts at midnight
 in Paris. **Random** lets you choose a decade and a difficulty level, or
-leave both open to explore the whole catalogue.
+leave both open to explore the whole catalogue (300 songs).
 
-Each guess reveals every matching word. A miss costs one guess. Repeating
-a word or entering a variation you’ve already uncovered costs nothing.
+Each guess reveals every matching word. Repeating a word or entering a variation you’ve already uncovered costs nothing.
 
 - Select a blank to see how many characters it hides.
 - Select an underlined word in your guess history to find it in the lyrics.
-  Use **Next** to cycle through matches and **Esc** to return.
 - Press `/` to jump back to the guess field.
 
-A hint unlocks every ten guesses. The first highlights words in the lyrics
+A hint unlocks every ten guesses. The first one highlights words in the lyrics
 that also appear in the title. Later hints reveal details about the recording,
 the first letter of the title and entire lines of lyrics. **Skip to next hint**
 advances your guess count to the next milestone, which counts toward your score.
@@ -76,6 +73,8 @@ incomplete songs from both the rotation and date overrides. When a schedule
 uses new song IDs, publish the updated catalogue alongside it.
 
 ### Word matching
+
+To make the game a bit easier, an equivalences catalogue was created.
 
 Edit [`data/equivalences.json`](data/equivalences.json) to group word forms
 that should reveal one another across lyrics, titles and artist names.
