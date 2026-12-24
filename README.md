@@ -107,3 +107,9 @@ script in `index.html` to avoid sending visits to the original site’s analytic
 Inspired by [Pedantle](https://pedantle.certitudes.org/).
 
 Songs and lyrics belong to their respective rights holders.
+
+## License
+
+The source code of Lyrics Guessr is licensed under the [MIT License](LICENSE).
+
+Music, lyrics, artwork, and other third-party content are excluded from this license. See [NOTICE.md](NOTICE.md) for more information.
