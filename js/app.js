@@ -18,6 +18,13 @@ import {
   loadData,
   validateDaily,
 } from "./catalogue.js";
+import {
+  loadProgress,
+  progressKey,
+  saveProgress as persistProgress,
+} from "./progress.js";
+
+globalThis.AsciiPrinter?.printRandom("music");
 
 /*____________________________________ CONFIG ____________________________________*/
 
@@ -68,7 +75,6 @@ dialog.addEventListener("click", (event) => {
 
 /*____________________________________ GAME BOOT ____________________________________*/
 
-let storageAvailable = true;
 async function start() {
   const [songs, equivalences, daily] = await Promise.all([
     loadData("songs"),
@@ -123,54 +129,19 @@ async function start() {
 
   /*____________________________________ SAVED PROGRESS ____________________________________*/
 
-  const progressKey = (mode, track) => `lyricsguessr:v2:${mode}:${track}`;
   const key = progressKey(randomMode ? "random" : date, id);
-  let entries = [];
-  let gaveUp = false;
-  let skippedGuesses = 0;
+  const savedProgress = loadProgress(key, song, groups);
+  let entries = savedProgress.entries;
+  let gaveUp = savedProgress.gaveUp;
+  let skippedGuesses = savedProgress.skippedGuesses;
+  let storageAvailable = savedProgress.storageAvailable;
   const guessCount = () => entries.length + skippedGuesses;
   const nextHint = () => HINTS.find(([, threshold]) => threshold > guessCount())?.[1];
   let highlightBefore = null;
   let highlightTimer;
   let previousHintCount = null;
-  try {
-    const raw = localStorage.getItem(key);
-    let saved = [];
-    try {
-      saved = JSON.parse(raw || "[]");
-    } catch {
-      localStorage.removeItem(key);
-    }
-    const savedEntries = Array.isArray(saved) ? saved : saved?.entries;
-    if (Number.isInteger(saved?.skippedGuesses) && saved.skippedGuesses >= 0 && saved.skippedGuesses <= 100) {
-      skippedGuesses = saved.skippedGuesses;
-    }
-    gaveUp = !Array.isArray(saved) && saved?.gaveUp === true;
-    if (Array.isArray(savedEntries)) {
-      for (const entry of savedEntries) {
-        if (
-          !entry ||
-          typeof entry.text !== "string" ||
-          evaluate(song, entries, groups).won
-        ) {
-          continue;
-        }
-        const result = submit(song, entries, entry.text, groups);
-        if (result.entry) {
-          entries.push(result.entry);
-        }
-      }
-    }
-  } catch {
-    storageAvailable = false;
-  }
-  if (evaluate(song, entries, groups).won) {
-    gaveUp = false;
-  }
   function saveProgress() {
-    try {
-      localStorage.setItem(key, JSON.stringify({ entries, gaveUp, skippedGuesses }));
-    } catch {
+    if (!persistProgress(key, { entries, gaveUp, skippedGuesses })) {
       storageAvailable = false;
     }
   }

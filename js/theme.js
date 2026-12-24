@@ -1,4 +1,6 @@
 (() => {
+  /*____________________________________ THEME PREFERENCE ____________________________________*/
+
   const key = "lyricsguessr:theme";
   const system = window.matchMedia("(prefers-color-scheme: dark)");
   const savedTheme = (value) => value === "dark" || value === "light" ? value : null;

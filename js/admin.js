@@ -1,6 +1,8 @@
 import { validateSongs, loadData, validateDaily, validDate, PLATFORMS, PLATFORM_LABELS, SONG_TEXT_FIELDS, validSongId, validYear, compareTitles, DIFFICULTIES, DEFAULT_DIFFICULTY } from "./catalogue.js";
 import { normalize, dailySong, dateInZone, nextDailyTime } from "./game.js";
 
+globalThis.AsciiPrinter?.printRandom("music");
+
 /*____________________________________ EDITOR STATE ____________________________________*/
 
 const byId = (id) => document.getElementById(id);
