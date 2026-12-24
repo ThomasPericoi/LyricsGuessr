@@ -38,7 +38,7 @@ function markPending(section, pending) {
 window.addEventListener("hashchange", showSection);
 showSection();
 
-let refreshDailyCatalogue = () => {};
+let refreshDailyCatalogue = () => { };
 byId("add").disabled = byId("export").disabled = true;
 window.addEventListener("beforeunload", (event) => {
   if (sections.some((link) => link.classList.contains("pending"))) {
