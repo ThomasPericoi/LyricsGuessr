@@ -36,7 +36,7 @@
   <meta property="og:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
   <meta property="og:image"
-    content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
+    content="https://lyrics-guessr.thomaspericoi.com/assets/medias/share-logo.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -47,13 +47,13 @@
   <meta name="twitter:description"
     content="Uncover the lyrics, find the song, and share your score. One word at a time." />
   <meta name="twitter:image"
-    content="https://lyrics-guessr.thomaspericoi.com/assets/share-logo.png" />
+    content="https://lyrics-guessr.thomaspericoi.com/assets/medias/share-logo.png" />
   <meta name="twitter:image:alt"
     content="LyricsGuessr logo on yellow with a vinyl record in the bottom right corner" />
 
   <!-- Chrome Theme -->
   <meta name="theme-color" content="#f7f3eb" />
-  <script src="js/theme.js"></script>
+  <script src="assets/js/theme.js"></script>
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -75,8 +75,8 @@
   </script>
 
   <!-- Scripts -->
-  <script defer src="js/ascii-printer.min.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <script defer src="assets/js/ascii-printer.min.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
 </head>
 
 <body>
@@ -93,13 +93,13 @@
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#dark" />
+          <use href="assets/medias/icon.svg#dark" />
         </svg>
       </button>
       <button id="help" class="header-action" type="button" aria-label="How to play"
         title="How to play" aria-haspopup="dialog" aria-controls="help-dialog">
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#help" />
+          <use href="assets/medias/icon.svg#help" />
         </svg>
       </button>
     </div>
@@ -111,13 +111,13 @@
         <a id="daily-link" class="tab" href="?daily=">
           <span>Daily</span>
           <svg aria-hidden="true">
-            <use href="assets/icons.svg#daily" />
+            <use href="assets/medias/icon.svg#daily" />
           </svg>
         </a>
         <button id="random" class="tab" type="button">
           <span>Random</span>
           <svg aria-hidden="true">
-            <use href="assets/icons.svg#random" />
+            <use href="assets/medias/icon.svg#random" />
           </svg>
         </button>
       </nav>
@@ -201,7 +201,7 @@
                 aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
                 id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
                 <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/icons.svg#arrow-right" />
+                  <use href="assets/medias/icon.svg#arrow-right" />
                 </svg>
                 Guess
               </button>
@@ -220,7 +220,7 @@
           <div id="victory" hidden>
             <div class="result-track">
               <svg width="30" height="30" aria-hidden="true">
-                <use href="assets/icons.svg#music" />
+                <use href="assets/medias/icon.svg#music" />
               </svg>
               <strong id="result-title"></strong>
               <span id="result-artist"></span>
@@ -229,13 +229,13 @@
             <div class="actions result-actions">
               <button id="share" class="secondary" type="button">
                 <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/icons.svg#share" />
+                  <use href="assets/medias/icon.svg#share" />
                 </svg>
                 Share result
               </button>
               <button id="next-random" class="primary" type="button">
                 <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/icons.svg#arrow-right" />
+                  <use href="assets/medias/icon.svg#arrow-right" />
                 </svg>
                 Next random song
               </button>
@@ -338,7 +338,7 @@
     </p>
     <button id="play" class="primary">
       <svg width="18" height="18" aria-hidden="true">
-        <use href="assets/icons.svg#arrow-right" />
+        <use href="assets/medias/icon.svg#arrow-right" />
       </svg>
       Let's play!
     </button>
@@ -355,7 +355,7 @@
     <div class="actions">
       <button id="cancel-give-up" class="primary" autofocus>
         <svg width="18" height="18" aria-hidden="true">
-          <use href="assets/icons.svg#arrow-right" />
+          <use href="assets/medias/icon.svg#arrow-right" />
         </svg>
         Keep playing
       </button>

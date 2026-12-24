@@ -43,13 +43,13 @@ Open the [game](http://localhost:8080/) or the [catalogue editor](http://localho
 
 The editor keeps changes in memory while you switch between **Catalogue** and
 **Daily**. A dot marks each section with changes to export. Before closing the
-page, export each modified file and replace its counterpart in [`data/`](data/).
+page, export each modified file and replace its counterpart in [`assets/data/`](assets/data/).
 
 ### Song catalogue
 
 In **Catalogue**, search by title, artist, year or ID.
 Use **Add song** or **Edit**, then **Export songs.json** to download the
-updated [catalogue](data/songs.json).
+updated [catalogue](assets/data/songs.json).
 
 Keep a song’s ID stable. Challenge links, saved progress and the daily
 schedule all use it. The **Link** action opens the puzzle for that song.
@@ -68,7 +68,7 @@ To include newly added songs, choose **Shuffle rotation**. This rebuilds
 the rotation from all complete songs and can change past challenges.
 Today’s song is preserved if it’s still complete.
 
-**Export daily.json** downloads the [schedule](data/daily.json), excluding
+**Export daily.json** downloads the [schedule](assets/data/daily.json), excluding
 incomplete songs from both the rotation and date overrides. When a schedule
 uses new song IDs, publish the updated catalogue alongside it.
 
@@ -76,7 +76,7 @@ uses new song IDs, publish the updated catalogue alongside it.
 
 To make the game a bit easier, an equivalences catalogue was created.
 
-Edit [`data/equivalences.json`](data/equivalences.json) to group word forms
+Edit [`assets/data/equivalences.json`](assets/data/equivalences.json) to group word forms
 that should reveal one another across lyrics, titles and artist names.
 
 ```json

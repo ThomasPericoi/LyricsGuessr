@@ -171,7 +171,7 @@ async function start() {
       }
     }
     const icon = finished ? "check" : "daily";
-    dailyLink.querySelector("use").setAttribute("href", `assets/icons.svg#${icon}`);
+    dailyLink.querySelector("use").setAttribute("href", `assets/medias/icon.svg#${icon}`);
     dailyLink.setAttribute("aria-label", finished ? "Daily, completed" : "Daily");
   }
   updateDailyLink();

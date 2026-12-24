@@ -23,11 +23,11 @@
 
   <!-- Chrome Theme -->
   <meta name="theme-color" content="#f7f3eb" />
-  <script src="js/theme.js"></script>
+  <script src="assets/js/theme.js"></script>
 
   <!-- Scripts -->
-  <script defer src="js/ascii-printer.min.js"></script>
-  <script type="module" src="js/admin.js"></script>
+  <script defer src="assets/js/ascii-printer.min.js"></script>
+  <script type="module" src="assets/js/admin.js"></script>
 </head>
 
 <body>
@@ -38,12 +38,12 @@
     <div class="header-actions">
       <button id="theme-toggle" class="header-action" type="button" hidden>
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#dark" />
+          <use href="assets/medias/icon.svg#dark" />
         </svg>
       </button>
       <a class="header-action" href="./" aria-label="Back to the game" title="Back to the game">
         <svg aria-hidden="true">
-          <use href="assets/icons.svg#back" />
+          <use href="assets/medias/icon.svg#back" />
         </svg>
       </a>
     </div>
@@ -56,13 +56,13 @@
         <a class="tab" href="#catalogue" aria-controls="catalogue-panel">
           <span>Catalogue</span>
           <svg aria-hidden="true">
-            <use href="assets/icons.svg#catalogue" />
+            <use href="assets/medias/icon.svg#catalogue" />
           </svg>
         </a>
         <a class="tab" href="#daily" aria-controls="daily-panel">
           <span>Daily</span>
           <svg aria-hidden="true">
-            <use href="assets/icons.svg#calendar" />
+            <use href="assets/medias/icon.svg#calendar" />
           </svg>
         </a>
       </nav>
@@ -80,13 +80,13 @@
         <div class="actions">
           <button id="add" class="primary" type="button" disabled>
             <svg width="18" height="18" aria-hidden="true">
-              <use href="assets/icons.svg#add" />
+              <use href="assets/medias/icon.svg#add" />
             </svg>
             Add song
           </button>
           <button id="export" class="secondary" type="button" disabled>
             <svg width="18" height="18" aria-hidden="true">
-              <use href="assets/icons.svg#share" />
+              <use href="assets/medias/icon.svg#share" />
             </svg>
             Export songs.json
           </button>
@@ -122,21 +122,22 @@
           <td></td>
           <td>
             <div class="catalogue-actions">
-              <a class="secondary" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/icons.svg#link" />
-                </svg>
-              </a>
               <button class="secondary" type="button">
                 <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/icons.svg#edit" />
+                  <use href="assets/medias/icon.svg#edit" />
                 </svg>
               </button>
+              <a class="secondary" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" aria-hidden="true">
+                  <use href="assets/medias/icon.svg#link" />
+                </svg>
+              </a>
             </div>
           </td>
         </tr>
       </template>
-      <p class="editor-hint">Replace <code>data/songs.json</code> with the exported file to apply
+      <p class="editor-hint">Replace <code>assets/data/songs.json</code> with the exported file to
+        apply
         your changes.</p>
       <p id="status" class="editor-hint" role="status">Loading your catalogue…</p>
     </section>
@@ -159,7 +160,7 @@
         <form method="dialog">
           <button class="primary" type="submit">
             <svg width="18" height="18" aria-hidden="true">
-              <use href="assets/icons.svg#arrow-right" />
+              <use href="assets/medias/icon.svg#arrow-right" />
             </svg>
             Done
           </button>
@@ -175,7 +176,7 @@
         </div>
         <button id="daily-export" type="button" class="secondary" disabled>
           <svg width="18" height="18" aria-hidden="true">
-            <use href="assets/icons.svg#share" />
+            <use href="assets/medias/icon.svg#share" />
           </svg>
           Export daily.json
         </button>
@@ -215,13 +216,13 @@
           <div class="actions">
             <button type="submit" class="primary">
               <svg width="18" height="18" aria-hidden="true">
-                <use href="assets/icons.svg#arrow-right" />
+                <use href="assets/medias/icon.svg#arrow-right" />
               </svg>
               Schedule track
             </button>
             <button id="daily-clear" type="button" class="secondary" disabled>
               <svg width="18" height="18" aria-hidden="true">
-                <use href="assets/icons.svg#random" />
+                <use href="assets/medias/icon.svg#random" />
               </svg>
               Use rotation for this date
             </button>
@@ -236,12 +237,13 @@
         </div>
         <button id="daily-refresh" type="button" class="secondary" disabled>
           <svg width="18" height="18" aria-hidden="true">
-            <use href="assets/icons.svg#random" />
+            <use href="assets/medias/icon.svg#random" />
           </svg>
           Shuffle rotation
         </button>
       </div>
-      <p class="editor-hint">Replace <code>data/daily.json</code> with the exported file to apply
+      <p class="editor-hint">Replace <code>assets/data/daily.json</code> with the exported file to
+        apply
         your changes.</p>
       <p id="daily-status" class="editor-hint" role="status">Loading the daily challenge…</p>
     </section>

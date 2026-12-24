@@ -16,7 +16,7 @@
     if (button) {
       const next = oppositeTheme(theme);
       const label = `Switch to ${next} mode`;
-      button.querySelector("use").setAttribute("href", `assets/icons.svg#${next}`);
+      button.querySelector("use").setAttribute("href", `assets/medias/icon.svg#${next}`);
       button.setAttribute("aria-label", label);
       button.title = label;
     }

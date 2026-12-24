@@ -380,7 +380,7 @@ byId("export").onclick = () => {
     validateSongs(data);
     downloadJson("songs.json", data);
     markPending("catalogue", false);
-    byId("status").textContent = "Exported songs.json. Upload it to data/ to apply your changes.";
+    byId("status").textContent = "Exported songs.json. Upload it to assets/data/ to apply your changes.";
   } catch (error) {
     byId("status").textContent = error.message;
   }

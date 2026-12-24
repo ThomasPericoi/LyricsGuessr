@@ -2,7 +2,7 @@ import { normalize, words } from "./game.js";
 
 export async function loadData(name) {
   const cache = name === "daily" ? "no-store" : "no-cache";
-  const response = await fetch(`data/${name}.json`, { cache });
+  const response = await fetch(`assets/data/${name}.json`, { cache });
   if (!response.ok) throw Error(`${name}.json returned HTTP ${response.status}.`);
   try {
     return await response.json();
