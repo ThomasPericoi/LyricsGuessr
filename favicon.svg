@@ -7,7 +7,7 @@
       <path d="M11 29a22 22 0 0 1 17-18M53 35a22 22 0 0 1-17 18" stroke-width="3"/>
       <path d="M17 29a16 16 0 0 1 11-12M47 35a16 16 0 0 1-11 12" stroke-width="2"/>
     </g>
-    <circle cx="32" cy="32" r="11" fill="currentColor"/>
+    <circle cx="32" cy="32" r="11" fill="#ffce37"/>
     <circle cx="32" cy="32" r="4" fill="#27231d"/>
   </g>
 </svg>
