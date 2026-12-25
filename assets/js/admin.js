@@ -456,7 +456,7 @@ try {
     // Advance calendar dates independently of daylight saving time.
     const cursor = new Date(dateInZone(daily.timezone) + "T00:00:00Z");
     const rows = document.createDocumentFragment();
-    for (let offset = 1; offset <= 5; offset++) {
+    for (let offset = 1; offset <= 7; offset++) {
       cursor.setUTCDate(cursor.getUTCDate() + 1);
       const day = cursor.toISOString().slice(0, 10);
       const id = dailySong(daily, day);
