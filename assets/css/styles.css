@@ -485,8 +485,8 @@ select {
 .header-action {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid var(--ink);
   border-radius: 50%;
@@ -503,8 +503,8 @@ select {
 }
 
 .header-action svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
 .header-action svg,
@@ -1964,6 +1964,7 @@ footer .footer-credit {
 }
 
 #daily-upcoming tr {
+
   & td:nth-child(2),
   & td:nth-child(3) {
     grid-column: 1 / -1;
