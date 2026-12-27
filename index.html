@@ -134,6 +134,18 @@
         </select>
       </div>
     </div>
+    <div id="random-exhausted" class="notice" tabindex="-1" hidden>
+      You’ve finished every song matching these filters.
+      <div class="actions">
+        <button id="clear-random-filters" type="button" class="quiet">Play from all songs</button>
+        <button id="reset-random" type="button" class="quiet" aria-haspopup="dialog">
+          <svg width="16" height="16" aria-hidden="true">
+            <use href="assets/medias/icons.svg#trash" />
+          </svg>
+          Reset your entire progress
+        </button>
+      </div>
+    </div>
     <p id="new-daily" class="notice" hidden>
       A new daily track is available. <a href="./">Play today's game</a>.
     </p>
@@ -359,6 +371,23 @@
       </svg>
       Let's play!
     </button>
+  </dialog>
+
+  <dialog id="reset-random-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
+    <h2 id="reset-heading">Reset all Random games?</h2>
+    <p id="reset-description">
+      This permanently clears your Random history and saved games across all filters.
+      Your Daily progress and current filters will stay intact.
+    </p>
+    <form method="dialog" class="actions">
+      <button class="primary" autofocus>Cancel</button>
+      <button id="confirm-reset-random" class="quiet">
+        <svg width="16" height="16" aria-hidden="true">
+          <use href="assets/medias/icons.svg#trash" />
+        </svg>
+        Reset Random games
+      </button>
+    </form>
   </dialog>
 
   <dialog id="give-up-dialog" aria-labelledby="give-up-heading"

@@ -1,5 +1,29 @@
 import { evaluate, submit } from "./game.js";
-export const progressKey = (mode, track) => `lyricsguessr:v2:${mode}:${track}`;
+const randomPrefix = "lyricsguessr:v2:random:";
+export const randomKey = (id) => randomPrefix + id;
+export const dailyKey = (date, id) => `lyricsguessr:v2:${date}:${id}`;
+export const historyPrefix = "lyricsguessr:random-history:";
+
+// Read old array saves as well as current saves without replaying every guess.
+export function isFinished(key, song, groups) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    const entries = Array.isArray(saved) ? saved : saved?.entries;
+    return saved?.gaveUp === true || (Array.isArray(entries) && evaluate(song, entries, groups).won);
+  } catch {
+    return false;
+  }
+}
+
+// Clear Random games and draw history while keeping filters and Daily saves.
+export function resetRandomProgress() {
+  const keys = Object.keys(localStorage);
+  for (const key of keys) {
+    if (key.startsWith(randomPrefix) || key.startsWith(historyPrefix)) {
+      localStorage.removeItem(key);
+    }
+  }
+}
 
 /*____________________________________ RESTORE PROGRESS ____________________________________*/
 

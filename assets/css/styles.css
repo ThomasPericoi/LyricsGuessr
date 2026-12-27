@@ -38,6 +38,26 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-signature: "DynaPuff", system-ui;
+
+  --text-micro: 0.625rem;
+  --text-small: 0.6875rem;
+  --text-label: 0.75rem;
+  --text-caption: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-base: 1rem;
+  --text-lyrics: 1.0625rem;
+  --text-lead: 1.125rem;
+  --text-title: 1.375rem;
+  --text-heading: 1.5rem;
+  --text-brand: 1.75rem;
+  --text-dialog: 2rem;
+  --text-page: clamp(var(--text-brand), 3.5vw, 2.375rem);
+  --text-track: clamp(var(--text-heading), 6vw, 2.25rem);
+  --text-score: clamp(2.375rem, 5vw, 3.25rem);
+
+  @media (min-width: 761px) {
+    --text-track: clamp(1.875rem, 4vw, 3.25rem);
+  }
 }
 
 :root[data-theme="dark"] {
@@ -61,7 +81,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  font: 16px var(--font-primary);
+  font: var(--text-base) var(--font-primary);
   background-color: var(--paper);
   background-image: radial-gradient(var(--dots) 0.7px, transparent 0.7px);
   background-size: 16px 16px;
@@ -81,7 +101,7 @@ input {
   padding: 10px 7px;
   color: inherit;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-body);
   border: 0;
   background: transparent;
   -webkit-tap-highlight-color: transparent;
@@ -123,7 +143,7 @@ button:disabled {
 
 .quiet {
   padding: 10px 0;
-  font-size: 12px;
+  font-size: var(--text-label);
   text-decoration: underline;
   text-underline-offset: 3px;
   border: 0;
@@ -137,7 +157,7 @@ button:disabled {
   }
 
   @media (min-width: 761px) {
-    font-size: 14px;
+    font-size: var(--text-body);
   }
 
   &:not(:disabled):hover,
@@ -147,7 +167,7 @@ button:disabled {
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: var(--text-label);
   text-transform: uppercase;
   letter-spacing: 1.6px;
   font-weight: 600;
@@ -156,7 +176,7 @@ button:disabled {
 label {
   display: block;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .editor input,
@@ -166,7 +186,7 @@ textarea {
   padding: 12px;
   display: block;
   color: var(--ink);
-  font: 400 16px var(--font-primary);
+  font: 400 var(--text-base) var(--font-primary);
   border: 1px solid var(--control-edge);
   border-radius: var(--radius-control);
   background: var(--paper);
@@ -231,7 +251,7 @@ select {
   text-align: center;
   text-decoration: none;
   color: var(--surface);
-  font-size: 14px;
+  font-size: var(--text-body);
   font-weight: 600;
   background: var(--ink);
   border: 1px solid var(--ink);
@@ -297,12 +317,12 @@ select {
   gap: 12px;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 23px;
+  font-size: var(--text-heading);
   font-weight: 700;
   letter-spacing: -1.7px;
 
   @media (min-width: 761px) {
-    font-size: 28px;
+    font-size: var(--text-brand);
   }
 }
 
@@ -365,7 +385,7 @@ select {
     margin-top: 8px;
     order: 1;
     text-align: center;
-    font: 700 22px/1.2 var(--font-display);
+    font: 700 var(--text-title)/1.2 var(--font-display);
 
     @media (min-width: 761px) {
       margin-top: 0;
@@ -410,7 +430,7 @@ select {
   gap: 8px;
   flex-direction: row-reverse;
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--text-body);
   font-weight: 600;
   border: 0;
   background: transparent;
@@ -439,11 +459,11 @@ select {
 
 .topline>.eyebrow {
   color: var(--muted);
-  font-size: 10px;
+  font-size: var(--text-micro);
   line-height: 1.6;
 
   @media (min-width: 761px) {
-    font-size: 11px;
+    font-size: var(--text-small);
     line-height: normal;
   }
 }
@@ -584,10 +604,10 @@ main {
   }
 
   & .eyebrow {
-    font-size: 10px;
+    font-size: var(--text-micro);
 
     @media (min-width: 761px) {
-      font-size: 12px;
+      font-size: var(--text-label);
     }
   }
 }
@@ -595,7 +615,7 @@ main {
 .panel-heading>span:last-child {
   padding: 6px 9px;
   color: var(--ink);
-  font-size: 12px;
+  font-size: var(--text-label);
   font-family: var(--font-mono);
   background: var(--paper);
   border-radius: var(--radius-badge);
@@ -655,7 +675,7 @@ main {
 .auto-hint-icon {
   display: inline-block;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--text-body);
   line-height: 1;
   vertical-align: middle;
 }
@@ -700,13 +720,12 @@ main {
   gap: 10px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 6vw, 36px);
+  font-size: var(--text-track);
   line-height: 1.2;
   letter-spacing: normal;
 
   @media (min-width: 761px) {
     margin-bottom: 20px;
-    font-size: clamp(30px, 4vw, 52px);
     letter-spacing: -1px;
   }
 }
@@ -717,11 +736,11 @@ main {
   flex-wrap: wrap;
   gap: 6px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 1.8;
 
   @media (min-width: 761px) {
-    font-size: 18px;
+    font-size: var(--text-lead);
   }
 }
 
@@ -764,13 +783,13 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: var(--text-micro);
   line-height: 1.4;
 }
 
 .track-metadata>div>span:last-child {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
   font-weight: 400;
 }
@@ -799,7 +818,7 @@ main {
 .initial-hint {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
 
   & strong {
@@ -814,7 +833,7 @@ main {
   align-items: center;
   gap: 6px 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
 }
 
@@ -823,11 +842,11 @@ main {
   align-items: center;
   gap: 6px;
   color: var(--ink);
-  font-size: 10px;
+  font-size: var(--text-micro);
 }
 
 .track-emoji :is(#emoji, #emojiEasy).hint-unlocked {
-  font-size: 24px;
+  font-size: var(--text-heading);
   line-height: 1.2;
 }
 
@@ -944,7 +963,7 @@ button.masked {
 .lyrics {
   min-height: 150px;
   padding: 6px;
-  font-size: 16px;
+  font-size: var(--text-base);
   line-height: 2.1;
   scrollbar-gutter: stable;
   overscroll-behavior-x: contain;
@@ -953,7 +972,7 @@ button.masked {
 
   @media (min-width: 761px) {
     min-height: 230px;
-    font-size: 17px;
+    font-size: var(--text-lyrics);
   }
 }
 
@@ -995,20 +1014,20 @@ button.masked {
 }
 
 .empty-lyrics strong {
-  font: 500 24px var(--font-display);
+  font: 500 var(--text-heading) var(--font-display);
 }
 
 .empty-lyrics p {
   max-width: 290px;
   margin-bottom: 0;
-  font-size: 14px;
+  font-size: var(--text-body);
   color: var(--muted);
   line-height: 1.6;
 }
 
 .lyrics-hint {
   margin: 0 0 8px;
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -1049,7 +1068,7 @@ label[for="guess"] {
   margin: 10px 0 0;
   line-height: 1.5;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .side-note {
@@ -1057,7 +1076,7 @@ label[for="guess"] {
   text-align: center;
   line-height: 1.7;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .guess-actions {
@@ -1069,17 +1088,17 @@ label[for="guess"] {
 }
 
 #guess {
-  font-size: 16px;
+  font-size: var(--text-base);
 
   @media (min-width: 761px) {
-    font-size: 14px;
+    font-size: var(--text-body);
   }
 }
 
 .hint-status {
   margin: 8px 0 16px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-caption);
   line-height: 1.5;
 }
 
@@ -1096,7 +1115,7 @@ label[for="guess"] {
 
 .history-heading h2 {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .history-heading span {
@@ -1105,7 +1124,7 @@ label[for="guess"] {
   text-align: center;
   font-family: var(--font-mono);
   color: var(--surface);
-  font-size: 12px;
+  font-size: var(--text-label);
   background: var(--ink);
   border-radius: var(--radius-badge);
 }
@@ -1123,7 +1142,7 @@ label[for="guess"] {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 14px;
+  font-size: var(--text-body);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1187,7 +1206,7 @@ label[for="guess"] {
 #match-count {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 14px;
+  font-size: var(--text-body);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1260,7 +1279,7 @@ label[for="guess"] {
 
 #victory-heading {
   margin: 0;
-  font: 700 16px/1.2 var(--font-display);
+  font: 700 var(--text-base)/1.2 var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 
@@ -1275,10 +1294,10 @@ label[for="guess"] {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px 10px;
-  font: 700 16px/1 var(--font-display);
+  font: 700 var(--text-base)/1 var(--font-display);
 
   & strong {
-    font-size: clamp(38px, 5vw, 52px);
+    font-size: var(--text-score);
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.05em;
   }
@@ -1309,7 +1328,7 @@ label[for="guess"] {
     display: block;
     margin-bottom: 3px;
     color: var(--ink);
-    font: 700 22px/1.15 var(--font-display);
+    font: 700 var(--text-title)/1.15 var(--font-display);
   }
 }
 
@@ -1324,7 +1343,7 @@ label[for="guess"] {
     display: inline-flex;
     align-items: center;
     color: var(--ink);
-    font-size: 14px;
+    font-size: var(--text-body);
     font-weight: 700;
     text-underline-offset: 4px;
 
@@ -1352,7 +1371,7 @@ label[for="guess"] {
 .daily-countdown {
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
   text-align: center;
 
   & time {
@@ -1368,7 +1387,7 @@ label[for="guess"] {
 }
 
 .share-status {
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -1401,7 +1420,7 @@ dialog {
 }
 
 dialog h2 {
-  font: 500 32px var(--font-display);
+  font: 500 var(--text-dialog) var(--font-display);
   letter-spacing: -1px;
 }
 
@@ -1410,7 +1429,7 @@ dialog ul,
 dialog ol {
   line-height: 1.65;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--text-body);
 }
 
 .close {
@@ -1467,7 +1486,7 @@ footer {
   align-items: center;
   gap: 24px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--text-label);
   line-height: 1.6;
   text-align: center;
   border-top: 1px solid var(--line);
@@ -1486,7 +1505,7 @@ footer {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-signature);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "wdth" 100;
@@ -1494,7 +1513,7 @@ footer {
   text-decoration: none;
 
   @media (min-width: 575px) {
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
 
   &:hover .signature-logo-pupil,
@@ -1533,7 +1552,7 @@ footer .signature {
 
 footer .footer-credit {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--text-label);
   letter-spacing: normal;
   line-height: 1.6;
 
@@ -1563,7 +1582,7 @@ footer .footer-credit {
 
   & h1 {
     margin: 0;
-    font: 600 clamp(28px, 3.5vw, 38px)/1.15 var(--font-display);
+    font: 600 var(--text-page)/1.15 var(--font-display);
     letter-spacing: -1.5px;
   }
 
@@ -1598,6 +1617,14 @@ footer .footer-credit {
   font-family: var(--font-display);
 }
 
+.editor-panel h2 {
+  font-size: var(--text-heading);
+}
+
+.editor-panel h3 {
+  font-size: var(--text-lead);
+}
+
 .editor-dialog {
   max-width: 760px;
   padding: clamp(20px, 4vw, 36px);
@@ -1606,7 +1633,7 @@ footer .footer-credit {
 #song-editor-title {
   margin: 0 36px 20px 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: var(--text-title);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -1631,7 +1658,7 @@ footer .footer-credit {
 
 #daily-controls legend {
   padding: 0;
-  font: 700 18px var(--font-display);
+  font: 700 var(--text-lead) var(--font-display);
 }
 
 #daily-controls .fields {
@@ -1649,7 +1676,7 @@ footer .footer-credit {
 .editor-hint {
   margin: 6px 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 
@@ -1681,7 +1708,7 @@ footer .footer-credit {
     align-items: baseline;
     gap: 8px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--text-caption);
     border: 1px solid var(--panel-edge);
     border-radius: var(--radius-badge);
     background: var(--paper);
@@ -1713,7 +1740,7 @@ footer .footer-credit {
 .catalogue-table {
   width: 100%;
   text-align: left;
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.5;
   display: block;
   border-collapse: collapse;
@@ -1788,12 +1815,12 @@ footer .footer-credit {
     &:nth-child(3),
     &:nth-child(4) {
       color: var(--muted);
-      font-size: 13px;
+      font-size: var(--text-caption);
       text-align: right;
 
       @media (min-width: 761px) {
         color: inherit;
-        font-size: 14px;
+        font-size: var(--text-body);
         text-align: left;
       }
     }
@@ -1845,7 +1872,7 @@ footer .footer-credit {
 
 .mobile-sort {
   display: block;
-  font-size: 13px;
+  font-size: var(--text-caption);
   color: var(--muted);
 
   @media (min-width: 761px) {

@@ -20,7 +20,11 @@ import {
 } from "./catalogue.js";
 import {
   loadProgress,
-  progressKey,
+  dailyKey,
+  randomKey,
+  historyPrefix,
+  isFinished,
+  resetRandomProgress,
   saveProgress as persistProgress,
 } from "./progress.js";
 
@@ -84,7 +88,7 @@ async function start() {
   validateSongs(songs);
   validateDaily(daily, songs);
   const params = new URLSearchParams(location.search);
-  const randomMode = params.has("song");
+  const randomMode = params.has("song") && !params.has("daily");
   const today = dateInZone(daily.timezone);
   const dailyURL = () => {
     const url = new URL(location.href);
@@ -129,7 +133,7 @@ async function start() {
 
   /*____________________________________ SAVED PROGRESS ____________________________________*/
 
-  const key = progressKey(randomMode ? "random" : date, id);
+  const key = randomMode ? randomKey(id) : dailyKey(date, id);
   const savedProgress = loadProgress(key, song, groups);
   let entries = savedProgress.entries;
   let gaveUp = savedProgress.gaveUp;
@@ -158,18 +162,9 @@ async function start() {
     const day = dateInZone(daily.timezone);
     byId("new-daily").hidden = randomMode || day === date;
     const track = songs.find((item) => item.id === dailySong(daily, day));
-    let finished = false;
-    if (!randomMode && date === day) {
-      finished = gaveUp || evaluate(song, entries, groups).won;
-    } else if (track) {
-      try {
-        const saved = JSON.parse(localStorage.getItem(progressKey(day, track.id)));
-        const guesses = Array.isArray(saved) ? saved : saved?.entries;
-        finished = saved?.gaveUp || (Array.isArray(guesses) && evaluate(track, guesses, groups).won);
-      } catch {
-        // Keep the play icon if progress is unavailable.
-      }
-    }
+    const finished = !randomMode && date === day
+      ? gaveUp || evaluate(song, entries, groups).won
+      : track && isFinished(dailyKey(day, track.id), track, groups);
     const icon = finished ? "check" : "daily";
     dailyLink.querySelector("use").setAttribute("href", `assets/medias/icons.svg#${icon}`);
     dailyLink.setAttribute("aria-label", finished ? "Daily, completed" : "Daily");
@@ -177,7 +172,11 @@ async function start() {
   updateDailyLink();
   setInterval(updateDailyLink, TIMING.dailyCheck);
   document.addEventListener("visibilitychange", updateDailyLink);
-  window.addEventListener("pageshow", updateDailyLink);
+  window.addEventListener("pageshow", (event) => {
+    // A previous random round may have ended while this page was cached.
+    if (event.persisted && randomMode) location.reload();
+    else updateDailyLink();
+  });
   window.addEventListener("storage", updateDailyLink);
   byId("daily-link").classList.toggle("active", !randomMode);
   byId("random").classList.toggle("active", randomMode);
@@ -221,7 +220,7 @@ async function start() {
     }
   }
   updateLevels();
-  const historyKey = () => `lyricsguessr:random-history:${decade.value}` +
+  const historyKey = () => `${historyPrefix}${decade.value}` +
     (difficulty.value === "all" ? "" : `:${difficulty.value}`);
   const readHistory = () => {
     try {
@@ -247,19 +246,30 @@ async function start() {
   const openRandomSong = () => {
     const available = pool();
     if (!available.length) return;
-    let seen = readHistory();
-    let choices = available.filter((item) => item.id !== song.id && !seen.has(item.id));
-    if (!choices.length) {
-      seen = new Set();
-      choices = available.filter((item) => item.id !== song.id);
+    const unfinished = (track) => !isFinished(randomKey(track.id), track, groups);
+    let remaining = available.filter(unfinished);
+    if (!remaining.length) {
+      if (randomSongs.some(unfinished)) {
+        const notice = byId("random-exhausted");
+        notice.hidden = false;
+        notice.focus();
+        return;
+      }
+      resetRandomProgress();
+      remaining = available;
     }
-    const next = choices.length ? choices[Math.floor(Math.random() * choices.length)] : available[0];
-    // Record a track on arrival, not before a navigation that may fail.
-    saveHistory(seen);
+
+    const others = remaining.filter((item) => item.id !== song.id);
+    const candidates = others.length ? others : remaining;
+    const seen = readHistory();
+    const unseen = candidates.filter((item) => !seen.has(item.id));
+    if (!unseen.length) saveHistory(new Set());
+    const choices = unseen.length ? unseen : candidates;
+    const next = choices[Math.floor(Math.random() * choices.length)];
     const query = new URLSearchParams({ song: next.id, decade: decade.value, difficulty: difficulty.value });
     location.href = `?${query}`;
   };
-  decade.onchange = difficulty.onchange = () => {
+  function applyFilters() {
     updateLevels();
     try {
       for (const [name, select] of Object.entries(filters)) {
@@ -269,11 +279,21 @@ async function start() {
       // The URL preserves the choice for the next track.
     }
     openRandomSong();
+  }
+  decade.onchange = difficulty.onchange = applyFilters;
+  byId("clear-random-filters").onclick = () => {
+    decade.value = difficulty.value = "all";
+    applyFilters();
+  };
+  byId("reset-random").onclick = () => byId("reset-random-dialog").showModal();
+  byId("confirm-reset-random").onclick = () => {
+    resetRandomProgress();
+    openRandomSong();
   };
   byId("random").onclick = openRandomSong;
   byId("random").disabled = randomSongs.length === 0;
   byId("next-random").onclick = openRandomSong;
-  byId("next-random").hidden = !pool().some((item) => item.id !== song.id);
+  byId("next-random").hidden = !randomSongs.length;
 
   let nextDaily;
   let countdownTimer;
