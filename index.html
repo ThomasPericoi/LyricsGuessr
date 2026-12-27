@@ -190,8 +190,18 @@
             <button type="button" id="toggle-vinyl" aria-label="Pause record" hidden></button>
           </div>
           <div class="guess-actions" id="guess-actions">
-            <button id="give-up" class="quiet" type="button" disabled>Give up</button>
-            <button id="skip-hint" class="quiet" type="button" disabled>Skip to next hint</button>
+            <button id="give-up" class="quiet" type="button" disabled>
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="assets/medias/icons.svg#flag" />
+              </svg>
+              Give up
+            </button>
+            <button id="skip-hint" class="quiet" type="button" disabled>
+              <svg width="16" height="16" aria-hidden="true">
+                <use href="assets/medias/icons.svg#skip" />
+              </svg>
+              Skip to next hint
+            </button>
           </div>
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
@@ -315,12 +325,19 @@
   <div id="matches" role="group" aria-label="Lyric matches" hidden>
     <span id="match-count" role="status"></span>
     <button id="match-next" type="button" class="primary">Next</button>
-    <button id="match-close" type="button" class="secondary" aria-label="Back to guesses">×</button>
+    <button id="match-close" type="button" class="secondary" aria-label="Back to guesses">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="assets/medias/icons.svg#close" />
+      </svg>
+    </button>
   </div>
 
   <dialog id="help-dialog" aria-labelledby="help-heading">
     <button class="close quiet" id="close-help" aria-label="Close instructions">
-      ×</button>
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="assets/medias/icons.svg#close" />
+      </svg>
+    </button>
     <span class="eyebrow">How to play</span>
     <h2 id="help-heading">Find the song title, one word at a time.</h2>
     <p>Each guess reveals matching words in the lyrics, artist and title.
@@ -359,7 +376,12 @@
         </svg>
         Keep playing
       </button>
-      <button id="confirm-give-up" class="quiet">Give up and reveal</button>
+      <button id="confirm-give-up" class="quiet">
+        <svg width="16" height="16" aria-hidden="true">
+          <use href="assets/medias/icons.svg#flag" />
+        </svg>
+        Give up and reveal
+      </button>
     </div>
   </dialog>
 

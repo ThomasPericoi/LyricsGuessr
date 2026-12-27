@@ -144,7 +144,11 @@
 
     <dialog id="song-editor" class="editor-dialog" aria-labelledby="song-editor-title">
       <form method="dialog">
-        <button class="close quiet" aria-label="Close song editor">×</button>
+        <button class="close quiet" aria-label="Close song editor">
+          <svg width="24" height="24" aria-hidden="true">
+            <use href="assets/medias/icons.svg#close" />
+          </svg>
+        </button>
       </form>
       <h2 id="song-editor-title" tabindex="-1">Edit song</h2>
       <p id="missing-info" class="editor-hint" role="status"></p>

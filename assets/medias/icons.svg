@@ -22,6 +22,10 @@
   <symbol id="check" viewBox="0 0 24 24">
     <polyline points="20 6 9 17 4 12"/>
   </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <line x1="18" y1="6" x2="6" y2="18"/>
+    <line x1="6" y1="6" x2="18" y2="18"/>
+  </symbol>
   <symbol id="daily" viewBox="0 0 24 24">
     <polygon points="5 3 19 12 5 21 5 3"/>
   </symbol>
@@ -50,11 +54,19 @@
     <circle cx="17.5" cy="15.5" r="2.5"/>
     <path d="M8 17V5l12-2v12"/>
   </symbol>
+  <symbol id="flag" viewBox="0 0 24 24">
+    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+    <line x1="4" y1="22" x2="4" y2="15"/>
+  </symbol>
   <symbol id="random" viewBox="0 0 24 24">
     <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
   </symbol>
   <symbol id="share" viewBox="0 0 24 24">
     <path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8c0-1.1.9-2 2-2h5"/>
     <path d="M15 3h6v6M10 14 20.2 3.8"/>
+  </symbol>
+  <symbol id="skip" viewBox="0 0 24 24">
+    <polygon points="5 4 15 12 5 20 5 4"/>
+    <line x1="19" y1="5" x2="19" y2="19"/>
   </symbol>
 </svg>

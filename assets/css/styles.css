@@ -130,6 +130,12 @@ button:disabled {
   background: transparent;
   transition: background-color var(--motion-fast) ease;
 
+  &:has(svg) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
   @media (min-width: 761px) {
     font-size: 14px;
   }
@@ -211,7 +217,7 @@ select {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
 }
 
 .primary,
@@ -479,12 +485,19 @@ select {
 .result-track svg,
 .primary svg,
 .secondary svg,
+.quiet svg,
 .tab svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.primary svg,
+.secondary svg,
+.game-heading .tab svg {
+  stroke-width: 3;
 }
 
 /*____________________________________ LAYOUT ____________________________________*/
@@ -1182,7 +1195,6 @@ label[for="guess"] {
 #match-close {
   width: 44px;
   padding: 0;
-  font-size: 20px;
 }
 
 .lyrics .word.current-match {
@@ -1402,17 +1414,13 @@ dialog ol {
 }
 
 .close {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   position: absolute;
   right: 8px;
   top: 8px;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  text-decoration: none;
-  line-height: 1;
+  justify-content: center;
   border-radius: var(--radius-control);
 
   &:hover,
@@ -1420,16 +1428,9 @@ dialog ol {
     background: var(--paper);
   }
 
-  dialog & {
-    width: 56px;
-    height: 56px;
-    font-size: 30px;
-
-    @media (min-width: 761px) {
-      width: 48px;
-      height: 48px;
-      font-size: 26px;
-    }
+  @media (min-width: 761px) {
+    width: 48px;
+    height: 48px;
   }
 }
 
