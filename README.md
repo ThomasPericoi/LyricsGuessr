@@ -22,8 +22,9 @@ that also appear in the title. Later hints reveal details about the recording,
 the first letter of the title and entire lines of lyrics. **Skip to next hint**
 advances your guess count to the next milestone, which counts toward your score.
 
-Progress is saved in your browser. When you finish, you can share your score
-and a link to the same challenge without revealing the answer.
+Your browser saves Daily and Random progress separately, even when both modes
+pick the same song. When you finish, you can share your score and a link to
+the same challenge without revealing the answer.
 
 ## Run locally
 
@@ -90,6 +91,58 @@ that should reveal one another across lyrics, titles and artist names.
 Matching ignores case and accents and treats straight and curly apostrophes
 alike. Overlapping groups merge when the game loads, so a word shared by two
 groups connects every variation in both.
+
+## Project structure
+
+```bash
+index.html
+admin.html
+assets/css/styles.css
+favicon.svg
+assets/js/
+  app.js
+  game.js
+  catalogue.js
+  progress.js
+  random.js
+  dom.js
+  theme.js
+  admin.js
+  admin/
+    daily.js
+    shared.js
+  components/
+    hints.js
+    history.js
+    puzzle.js
+    record.js
+    result.js
+  vendor/
+    ascii-printer.min.js
+assets/data/
+  songs.json
+  daily.json
+  equivalences.json
+assets/medias/
+  icons.svg
+  social-preview.png
+```
+
+- [`assets/js/app.js`](assets/js/app.js) manages the current challenge and coordinates guesses, hints, saved progress and navigation.
+- [`assets/js/game.js`](assets/js/game.js) matches words, evaluates guesses, checks for a win and selects the daily song.
+- [`assets/js/catalogue.js`](assets/js/catalogue.js) loads the JSON files, validates songs and schedules, and merges overlapping word groups.
+- [`assets/js/progress.js`](assets/js/progress.js) saves and restores Daily and Random games separately in local storage.
+- [`assets/js/random.js`](assets/js/random.js) applies decade and difficulty filters and uses play history to choose the next song.
+- [`assets/js/components/`](assets/js/components/) handles the masked lyrics, hints, guess history, vinyl animation and result sharing.
+- [`assets/js/dom.js`](assets/js/dom.js) provides a shared element lookup function and tracks the browser’s reduced motion preference.
+- [`assets/js/theme.js`](assets/js/theme.js) applies the theme before either page renders.
+- [`assets/js/admin.js`](assets/js/admin.js) manages the catalogue table and song editor. [`assets/js/admin/`](assets/js/admin/) handles daily scheduling, completeness checks and JSON exports.
+- [`assets/js/vendor/`](assets/js/vendor/) contains ASCII Printer, which prints music-themed ASCII art in the browser console.
+- [`assets/data/songs.json`](assets/data/songs.json) contains song IDs, recording details, lyrics, difficulty levels, emoji hints and streaming links.
+- [`assets/data/daily.json`](assets/data/daily.json) defines the time zone, start date, song rotation and overrides for specific dates.
+- [`assets/data/equivalences.json`](assets/data/equivalences.json) groups word forms that a single guess can reveal together.
+- [`assets/css/styles.css`](assets/css/styles.css) styles both the game and the editor.
+- [`assets/medias/`](assets/medias/) contains the SVG icons and social preview image.
 
 ## Deployment
 
