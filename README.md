@@ -155,6 +155,22 @@ For a different domain, update the canonical URL and social preview tags in
 Shared challenge links use the canonical URL. Remove or replace the GoatCounter
 script in `index.html` to avoid sending visits to the original site’s analytics.
 
+> [!NOTE]
+> **Reset local progress**
+>
+> Open the browser console on Lyrics Guessr and run:
+>
+> ```js
+> Object.keys(localStorage)
+>   .filter((key) => key.startsWith("lyricsguessr:"))
+>   .forEach((key) => localStorage.removeItem(key));
+>
+> location.reload();
+> ```
+>
+> This clears Lyrics Guessr's saved progress on the current site and browser,
+> then reloads the page. Other localStorage entries are left untouched.
+
 ## Credits
 
 Inspired by [Pedantle](https://pedantle.certitudes.org/).
