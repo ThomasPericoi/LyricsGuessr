@@ -159,6 +159,10 @@ script in `index.html` to avoid sending visits to the original site’s analytic
 
 Inspired by [Pedantle](https://pedantle.certitudes.org/).
 
+Icons from [IconSVG](https://iconsvg.xyz/).
+
+Web analytics by [GoatCounter](https://www.goatcounter.com/).
+
 Songs and lyrics belong to their respective rights holders.
 
 ## License
