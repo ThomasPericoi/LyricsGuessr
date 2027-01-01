@@ -17,6 +17,12 @@ export const HINT_THRESHOLDS = Object.fromEntries(HINTS);
 
 export function createHints(song) {
   let previousHintCount = null;
+  const status = byId("hint-status-text");
+  const icon = document.createElement("span");
+  icon.className = "auto-hint-icon";
+  icon.setAttribute("role", "img");
+  icon.setAttribute("aria-label", "hint");
+  icon.textContent = "✦";
 
   return function renderHints(count, ended, upcoming) {
     const initialUnlocked = ended || count >= HINT_THRESHOLDS.initial;
@@ -29,15 +35,17 @@ export function createHints(song) {
       ([, threshold]) => threshold > previousHintCount && threshold <= count,
     );
     const remaining = (upcoming ?? count) - count;
-    const hintStatus = newHints.length
-      ? newHints.map(([, , label]) => `${label} unlocked.`).join(" ")
-      : upcoming
-        ? `${remaining} guess${remaining === 1 ? "" : "es"} before next hint`
-        : "All hints unlocked.";
     byId("hint-status").hidden = ended;
-    byId("hint-status-text").textContent = hintStatus;
+    if (newHints.length) {
+      const labels = newHints.map(([, , label]) => label).join(", ");
+      status.replaceChildren(icon, ` unlocked: ${labels}.`);
+    } else if (upcoming) {
+      status.replaceChildren("Next ", icon, `: ${remaining} guess${remaining === 1 ? "" : "es"}`);
+    } else {
+      status.textContent = "All hints unlocked.";
+    }
     if (newHints.length && !ended && !reducedMotion.matches) {
-      byId("hint-status-text").animate([
+      status.animate([
         { backgroundColor: "var(--yellow-wash)", color: "var(--on-yellow)" },
         { backgroundColor: "transparent", color: "var(--muted)" },
       ], { duration: 1200, easing: "ease-in" });

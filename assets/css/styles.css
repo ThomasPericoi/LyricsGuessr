@@ -526,6 +526,7 @@ main {
   max-width: 1280px;
   padding: 0 20px;
   margin: auto;
+
   &[aria-busy="true"] {
     visibility: hidden;
   }
@@ -1027,9 +1028,6 @@ button.masked {
 
 .lyrics-hint {
   margin: 0 0 8px;
-  font-size: var(--text-body);
-  line-height: 1.6;
-  color: var(--muted);
 }
 
 /*____________________________________ GUESS INPUT ____________________________________*/
@@ -1689,7 +1687,7 @@ footer .footer-credit {
 #daily-controls .fields {
   margin: 16px 0;
 
-  & > div {
+  &>div {
     min-width: 0;
   }
 }
@@ -1709,7 +1707,7 @@ footer .footer-credit {
 }
 
 .editor-hint {
-  margin: 6px 0;
+  margin: 10px 0;
   color: var(--muted);
   font-size: var(--text-body);
   line-height: 1.6;

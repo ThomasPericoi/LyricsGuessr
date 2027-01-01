@@ -8,8 +8,8 @@ export function createPuzzle(song, lyricWords) {
   const lastLineOffset = [...lyricLines].reverse().findIndex((line) => words(line).length > 0);
   const lastLineIndex = lastLineOffset < 0 ? -1 : lyricLines.length - 1 - lastLineOffset;
   const lineHints = [
-    { key: "lastLine", id: "last-line", index: lastLineIndex, label: "Last" },
-    { key: "firstLine", id: "first-line", index: firstLineIndex, label: "First" },
+    { key: "lastLine", id: "last-line", index: lastLineIndex },
+    { key: "firstLine", id: "first-line", index: firstLineIndex },
   ];
   // Match literal title words, ignoring case only; equivalences do not apply.
   const titleWords = new Set(words(song.title).map((word) => word.normalize("NFC").toLowerCase()));
@@ -126,16 +126,16 @@ export function createPuzzle(song, lyricWords) {
     byId("lyric-progress").hidden = lyricWords.length === 0;
     const titleWordsUnlocked = ended || count >= HINT_THRESHOLDS.titleWords;
     byId("title-words-hint").hidden = ended || firstLineIndex < 0;
-    byId("title-words-hint").classList.toggle("title-word-legend", titleWordsUnlocked);
+    byId("title-words-text").classList.toggle("title-word-legend", titleWordsUnlocked);
     byId("title-words-text").textContent = titleWordsUnlocked
       ? "Lighter blanks also appear in the title."
-      : `Title words are highlighted in the lyrics at ${HINT_THRESHOLDS.titleWords} guesses.`;
+      : `At ${HINT_THRESHOLDS.titleWords} guesses`;
     for (const hint of lineHints) {
       byId(`${hint.id}-hint`).hidden = ended || hint.index < 0;
       byId(`${hint.id}-text`).textContent =
         ended || count >= HINT_THRESHOLDS[hint.key]
-          ? `${hint.label} line revealed.`
-          : `The ${hint.label.toLowerCase()} line reveals at ${HINT_THRESHOLDS[hint.key]} guesses.`;
+          ? "Revealed"
+          : `At ${HINT_THRESHOLDS[hint.key]} guesses`;
     }
   };
 }

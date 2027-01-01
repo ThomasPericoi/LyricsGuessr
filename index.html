@@ -288,15 +288,20 @@
         </div>
         <progress id="lyric-progress" class="lyric-progress" value="0" max="1"
           aria-label="Lyric words found" aria-describedby="progress"></progress>
-        <p id="title-words-hint" class="lyrics-hint"><span class="auto-hint-icon" role="img"
-            aria-label="Automatic hint">✦</span> <span id="title-words-text"></span></p>
-        <p id="last-line-hint" class="lyrics-hint">
-          <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span>
+        <p id="title-words-hint" class="track-clue lyrics-hint">
+          <span class="eyebrow"><span class="auto-hint-icon" role="img"
+              aria-label="Automatic hint">✦</span> Exact title matches in the lyrics</span>
+          <span id="title-words-text"></span>
+        </p>
+        <p id="last-line-hint" class="track-clue lyrics-hint">
+          <span class="eyebrow"><span class="auto-hint-icon" role="img"
+              aria-label="Automatic hint">✦</span> Last line</span>
           <span id="last-line-text"></span>
         </p>
-        <p id="first-line-hint" class="lyrics-hint">
-          <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span> <span
-            id="first-line-text"></span>
+        <p id="first-line-hint" class="track-clue lyrics-hint">
+          <span class="eyebrow"><span class="auto-hint-icon" role="img"
+              aria-label="Automatic hint">✦</span> First line</span>
+          <span id="first-line-text"></span>
         </p>
         <div id="lyrics" class="lyrics" tabindex="0" role="region"
           aria-label="Song lyrics. Scroll horizontally for long lines."></div>
