@@ -15,8 +15,45 @@ export const HINTS = [
 ];
 export const HINT_THRESHOLDS = Object.fromEntries(HINTS);
 
+const FLAGS = {
+  "Australia": "🇦🇺",
+  "Bahamas": "🇧🇸",
+  "Barbados": "🇧🇧",
+  "Belgium": "🇧🇪",
+  "Canada": "🇨🇦",
+  "Colombia": "🇨🇴",
+  "Denmark": "🇩🇰",
+  "France": "🇫🇷",
+  "Germany": "🇩🇪",
+  "Ireland": "🇮🇪",
+  "Italy": "🇮🇹",
+  "Jamaica": "🇯🇲",
+  "New Zealand": "🇳🇿",
+  "Norway": "🇳🇴",
+  "Senegal": "🇸🇳",
+  "South Korea": "🇰🇷",
+  "Sweden": "🇸🇪",
+  "Trinidad and Tobago": "🇹🇹",
+  "United Kingdom": "🇬🇧",
+  "United States": "🇺🇸",
+};
+
+function countryFlags(countries) {
+  return countries.split(/[,/]/).map((value) => {
+    const name = value.trim();
+    if (!Object.hasOwn(FLAGS, name)) return name;
+    const flag = document.createElement("span");
+    flag.title = name;
+    flag.setAttribute("role", "img");
+    flag.setAttribute("aria-label", name);
+    flag.textContent = FLAGS[name];
+    return flag;
+  });
+}
+
 export function createHints(song) {
   let previousHintCount = null;
+  const flags = countryFlags(song.countries || "");
   const status = byId("hint-status-text");
   const icon = document.createElement("span");
   icon.className = "auto-hint-icon";
@@ -56,13 +93,10 @@ export function createHints(song) {
         continue;
       }
       const unlocked = ended || count >= threshold;
-      byId(name).classList.toggle("hint-unlocked", unlocked);
-      byId(name).textContent =
-        unlocked
-          ? name === "artistType"
-            ? `${song.artistType} (${song.countries})`
-            : song[name]
-          : `At ${threshold} guesses`;
+      const value = byId(name);
+      value.classList.toggle("hint-unlocked", unlocked);
+      value.textContent = unlocked ? song[name] : `At ${threshold} guesses`;
+      if (unlocked && name === "artistType") value.append(" ", ...flags);
     }
   };
 }

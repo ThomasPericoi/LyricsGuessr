@@ -35,6 +35,7 @@ export function showResult({ song, timezone, gaveUp, count, randomMode, date, on
   skipLink.href = "#victory-heading";
   skipLink.textContent = "Skip to result";
   byId("victory-heading").textContent = gaveUp ? "Not solved" : "You got it!";
+  document.querySelector(".result-track").hidden = false;
   byId("result-title").textContent = song.title;
   byId("result-artist").textContent = song.artist;
   byId("platforms").replaceChildren();

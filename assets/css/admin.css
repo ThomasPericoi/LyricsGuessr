@@ -75,10 +75,6 @@
   overflow-wrap: anywhere;
 }
 
-.editor select {
-  width: 100%;
-}
-
 .editor .fields {
   margin-bottom: 28px;
   display: grid;
