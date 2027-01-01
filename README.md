@@ -155,6 +155,12 @@ For a different domain, update the canonical URL and social preview tags in
 Shared challenge links use the canonical URL. Remove or replace the GoatCounter
 script in `index.html` to avoid sending visits to the original site’s analytics.
 
+GoatCounter events use a `daily-` or `random-` prefix. `started` records the
+first valid guess, hint skip or confirmed surrender. `won`, `gave-up` and
+`hint-skipped` record those actions as they happen. `shared` records a
+successful native share or clipboard copy. Restoring a saved game does
+not replay events. Event names and titles contain no guesses or song IDs.
+
 > [!NOTE]
 > **Reset local progress**
 >

@@ -21,7 +21,7 @@ import {
   isFinished,
   saveProgress as persistProgress,
 } from "./progress.js";
-import { byId, reducedMotion } from "./dom.js";
+import { byId, reducedMotion, revealPage } from "./dom.js";
 import { setupRandom } from "./random.js";
 import { HINTS, createHints } from "./components/hints.js";
 import { createHistory } from "./components/history.js";
@@ -93,7 +93,7 @@ async function start() {
     throw new Error("Invalid challenge date.");
   }
   if (!randomMode && date > today) {
-    byId("feedback").textContent = "This daily challenge isn’t available yet.";
+    byId("load-message").textContent = "This daily challenge isn’t available yet.";
     byId("load-error").hidden = false;
     byId("retry").hidden = true;
     byId("lyrics").textContent = "Come back on the day of the challenge.";
@@ -118,6 +118,19 @@ async function start() {
   const guessCount = () => entries.length + skippedGuesses;
   const nextHint = () => HINTS.find(([, threshold]) => threshold > guessCount())?.[1];
   let highlightTimer;
+
+  function track(action) {
+    const mode = randomMode ? "random" : "daily";
+    try {
+      globalThis.goatcounter?.count?.({
+        path: `${mode}-${action}`,
+        title: `${randomMode ? "Random" : "Daily"} · ${action.replaceAll("-", " ")}`,
+        event: true,
+      });
+    } catch {
+      // Analytics must never interrupt a game.
+    }
+  }
 
   function saveProgress() {
     if (!persistProgress(key, { entries, gaveUp, skippedGuesses })) {
@@ -177,7 +190,7 @@ async function start() {
 
   function renderCount(count, entry) {
     counter.textContent = count;
-    byId("count-unit").textContent = count === 1 ? "guess" : "guesses";
+    byId("count-unit").textContent = count <= 1 ? "guess" : "guesses";
     counterPop?.cancel();
     if (!entry || reducedMotion.matches) return;
 
@@ -201,9 +214,10 @@ async function start() {
     const count = guessCount();
     renderCount(count, entry);
     const upcoming = nextHint();
+    const hintUnlocked = HINTS.some(([, threshold]) => threshold === count);
 
     // A miss only changes the puzzle if it unlocks a hint.
-    if (!entry || entry.hits || ended || HINTS.some(([, threshold]) => threshold === count)) {
+    if (!entry || entry.hits || ended || hintUnlocked) {
       renderPuzzle({
         artistFound: state.artistFound,
         ended,
@@ -220,14 +234,14 @@ async function start() {
     }
     renderHints(count, ended, upcoming);
     renderHistory(entries);
-    renderRecord(!ended && entry?.hits);
+    renderRecord({ entry, hintUnlocked });
 
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
     byId("guess-actions").hidden = ended;
     byId("victory-heading").hidden = !ended;
     byId("guess-form").hidden = ended;
-    byId("feedback").hidden = ended && storageAvailable;
+    byId("storage-warning").hidden = storageAvailable;
     byId("skip-hint").disabled = ended || upcoming === undefined;
     byId("skip-hint").title = upcoming === undefined
       ? "All hints are unlocked"
@@ -235,42 +249,42 @@ async function start() {
     byId("victory").hidden = !ended;
     if (ended) {
       updateDailyLink();
-      showResult({ song, timezone: daily.timezone, gaveUp, count, randomMode, date });
+      showResult({ song, timezone: daily.timezone, gaveUp, count, randomMode, date, onShare: () => track("shared") });
     }
     return state;
   }
 
   /*____________________________________ GUESSES AND GIVE UP ____________________________________*/
 
+  const feedback = byId("feedback");
+  const guess = byId("guess");
+  guess.oninput = () => {
+    feedback.textContent = "";
+  };
+
   render();
-  byId("feedback").textContent = storageAvailable
-    ? ""
-    : "Browser storage is unavailable. Progress won't be saved.";
   byId("guess-form").onsubmit = (event) => {
     event.preventDefault();
     if (gaveUp || evaluate(song, entries, groups).won) {
       return;
     }
-    const result = submit(song, entries, byId("guess").value, groups);
+    const result = submit(song, entries, guess.value, groups);
+    feedback.textContent = result.error || "";
     if (result.error) {
-      byId("feedback").textContent = result.error;
-      byId("guess").focus({ preventScroll: true });
-      byId("guess").select();
+      guess.focus({ preventScroll: true });
+      guess.select();
       return;
     }
+    if (!guessCount()) track("started");
     entries.push(result.entry);
     saveProgress();
-    byId("guess").value = "";
+    guess.value = "";
     const state = render(result.entry);
-    byId("feedback").textContent =
-      (state.won
-        ? "That's the one. Nicely played!"
-        : result.entry.label + ".") +
-      (!storageAvailable ? " Progress could not be saved." : "");
     if (state.won) {
+      track("won");
       byId("victory-heading").focus();
     } else {
-      byId("guess").focus({ preventScroll: true });
+      guess.focus({ preventScroll: true });
     }
   };
   byId("skip-hint").onclick = () => {
@@ -278,12 +292,13 @@ async function start() {
     if (threshold === undefined || gaveUp || evaluate(song, entries, groups).won) {
       return;
     }
+    if (!guessCount()) track("started");
     skippedGuesses += threshold - guessCount();
+    track("hint-skipped");
     saveProgress();
     render();
-    byId("feedback").textContent = `Score updated to ${guessCount()} guesses.` +
-      (!storageAvailable ? " Progress could not be saved." : "");
-    byId("guess").focus({ preventScroll: true });
+    feedback.textContent = "";
+    guess.focus({ preventScroll: true });
   };
   const giveUpDialog = byId("give-up-dialog");
   byId("give-up").onclick = () => giveUpDialog.showModal();
@@ -293,21 +308,20 @@ async function start() {
       giveUpDialog.close();
       return;
     }
+    if (!guessCount()) track("started");
     gaveUp = true;
+    track("gave-up");
     saveProgress();
     giveUpDialog.close();
     render();
-    byId("feedback").textContent =
-      "Song revealed. Your result is marked as not solved." +
-      (!storageAvailable ? " Progress could not be saved." : "");
     byId("victory-heading").focus();
   };
 }
 
 start().catch((error) => {
   console.error("Lyrics Guessr could not load:", error);
-  byId("feedback").textContent =
+  byId("load-message").textContent =
     `This challenge could not be loaded. ${error.message}`;
   byId("load-error").hidden = false;
   byId("lyrics").textContent = "The track is unavailable.";
-});
+}).finally(revealPage);

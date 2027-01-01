@@ -21,12 +21,10 @@ export function createHints(song) {
   return function renderHints(count, ended, upcoming) {
     const initialUnlocked = ended || count >= HINT_THRESHOLDS.initial;
     byId("initial-hint").hidden = ended;
-    byId("initial-label").textContent = initialUnlocked
-      ? "Title starts with"
-      : `First letter at ${HINT_THRESHOLDS.initial} guesses`;
+    byId("initial").classList.toggle("hint-unlocked", initialUnlocked);
     byId("initial").textContent = initialUnlocked
       ? Array.from(words(song.title)[0].normalize("NFC"))[0].toLocaleUpperCase("en")
-      : "";
+      : `At ${HINT_THRESHOLDS.initial} guesses`;
     const newHints = previousHintCount === null ? [] : HINTS.filter(
       ([, threshold]) => threshold > previousHintCount && threshold <= count,
     );

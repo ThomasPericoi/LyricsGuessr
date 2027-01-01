@@ -31,7 +31,7 @@
   --shadow-control: 2px 2px 0 var(--panel-edge);
   --motion-fast: 140ms;
   --motion-enter: 220ms;
-  --motion-page: 360ms;
+  --motion-page: 220ms;
   --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
 
   --font-primary: "DM Sans", Arial, sans-serif;
@@ -526,7 +526,13 @@ main {
   max-width: 1280px;
   padding: 0 20px;
   margin: auto;
-  animation: fade-in var(--motion-page) var(--ease-out);
+  &[aria-busy="true"] {
+    visibility: hidden;
+  }
+
+  &:not([aria-busy="true"]) {
+    animation: fade-in var(--motion-page) var(--ease-out);
+  }
 
   @media (min-width: 761px) {
     padding: 0 48px;
@@ -815,19 +821,13 @@ main {
   }
 }
 
-.initial-hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-body);
-  line-height: 1.5;
-
-  & strong {
-    color: var(--ink);
-    font-family: var(--font-mono);
-  }
+#initial.hint-unlocked {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
 
-.track-emoji {
+.track-clue {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -837,7 +837,7 @@ main {
   line-height: 1.5;
 }
 
-.track-emoji .eyebrow {
+.track-clue .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -845,7 +845,7 @@ main {
   font-size: var(--text-micro);
 }
 
-.track-emoji :is(#emoji, #emojiEasy).hint-unlocked {
+.track-clue :is(#emoji, #emojiEasy).hint-unlocked {
   font-size: var(--text-heading);
   line-height: 1.2;
 }
@@ -1063,18 +1063,6 @@ label[for="guess"] {
   outline-offset: -2px;
 }
 
-.feedback {
-  &:empty {
-    display: none;
-  }
-
-  min-height: 1.5em;
-  margin: 10px 0 0;
-  line-height: 1.5;
-  color: var(--muted);
-  font-size: var(--text-body);
-}
-
 .side-note {
   margin: 20px 0 0;
   text-align: center;
@@ -1085,6 +1073,20 @@ label[for="guess"] {
 
 #guess-form {
   margin-top: 20px;
+}
+
+.feedback {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.4;
+
+  &:not(:empty) {
+    margin-top: 10px;
+    padding-left: 9px;
+    border-left: 3px solid var(--control-edge);
+  }
 }
 
 .guess-actions {
@@ -1113,6 +1115,8 @@ label[for="guess"] {
 /*____________________________________ GUESS HISTORY ____________________________________*/
 
 .history-heading {
+  flex-wrap: wrap;
+  row-gap: 8px;
   margin-top: 20px;
   padding-top: 20px;
   display: flex;
@@ -1251,7 +1255,7 @@ label[for="guess"] {
 }
 
 .result-banner {
-  padding: 14px 32% 14px 16px;
+  padding: 19px 32% 19px 16px;
   position: relative;
   background: var(--paper);
   border-radius: var(--radius-control);
@@ -1268,7 +1272,7 @@ label[for="guess"] {
 }
 
 #vinyl,
-#toggle-vinyl {
+#scratch-vinyl {
   width: 36%;
   aspect-ratio: 1;
   position: absolute;
@@ -1280,6 +1284,7 @@ label[for="guess"] {
 
 #vinyl {
   color: var(--yellow);
+  transition: filter 900ms ease-out;
 
   [data-game-state="revealed"] & {
     color: var(--panel-edge);
@@ -1287,14 +1292,13 @@ label[for="guess"] {
   }
 }
 
-#toggle-vinyl {
-  padding: 0;
-  border: 0;
-  background: transparent;
+#scratch-vinyl {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 
-  &:focus-visible {
-    outline: 3px solid var(--on-yellow);
-    outline-offset: -6px;
+  &:active {
+    cursor: grabbing;
   }
 }
 

@@ -9,7 +9,7 @@ import {
   validSongId,
   validYear,
 } from "./catalogue.js";
-import { byId } from "./dom.js";
+import { byId, revealPage } from "./dom.js";
 import { normalize } from "./game.js";
 import { setupDailyEditor } from "./admin/daily.js";
 import { downloadJson, emojiError, missingInfo } from "./admin/shared.js";
@@ -386,4 +386,6 @@ try {
   refreshDailyCatalogue = await setupDailyEditor(catalogue, markPending);
 } catch (error) {
   byId("daily-status").textContent = error.message;
+} finally {
+  revealPage();
 }

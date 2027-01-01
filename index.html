@@ -105,7 +105,7 @@
     </div>
   </header>
 
-  <main>
+  <main aria-busy="true">
     <div class="topline game-heading">
       <nav aria-label="Game mode">
         <a id="daily-link" class="tab" href="?daily=">
@@ -154,20 +154,21 @@
         <h2 id="title" class="song-title"></h2>
         <div id="artist" class="artist"></div>
         <div class="track-clues" role="group" aria-label="Extra clues">
-          <div class="track-emoji">
+          <div class="track-clue">
             <span class="eyebrow"><span class="auto-hint-icon" role="img"
                 aria-label="Automatic hint">✦</span> Emoji #1</span>
             <span id="emoji"></span>
           </div>
-          <div class="track-emoji">
+          <div class="track-clue">
             <span class="eyebrow"><span class="auto-hint-icon" role="img"
                 aria-label="Automatic hint">✦</span> Emoji #2</span>
             <span id="emojiEasy"></span>
           </div>
-          <p id="initial-hint" class="initial-hint" hidden>
-            <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span>
-            <span id="initial-label"></span> <strong id="initial"></strong>
-          </p>
+          <div id="initial-hint" class="track-clue" hidden>
+            <span class="eyebrow"><span class="auto-hint-icon" role="img"
+                aria-label="Automatic hint">✦</span> First letter</span>
+            <span id="initial"></span>
+          </div>
         </div>
       </div>
       <div class="track-metadata">
@@ -195,11 +196,11 @@
           <div class="result-banner">
             <h2 id="victory-heading" tabindex="-1" hidden
               aria-describedby="result result-title result-artist"></h2>
-            <p id="result"><strong id="count">0</strong> <span id="count-unit">Guesses</span></p>
+            <p id="result"><strong id="count">0</strong> <span id="count-unit">Guess</span></p>
             <svg id="vinyl" viewBox="5 5 54 54" aria-hidden="true">
               <use href="favicon.svg#vinyl" />
             </svg>
-            <button type="button" id="toggle-vinyl" aria-label="Pause record" hidden></button>
+            <span id="scratch-vinyl" aria-hidden="true" title="Drag to scratch" hidden></span>
           </div>
           <form id="guess-form">
             <label for="guess">What's your next word?</label>
@@ -214,6 +215,7 @@
                 Guess
               </button>
             </div>
+            <p id="feedback" class="feedback" role="status"></p>
           </form>
           <div class="guess-actions" id="guess-actions">
             <button id="give-up" class="quiet" type="button" disabled>
@@ -232,10 +234,10 @@
           <p id="hint-status" class="hint-status" role="status" aria-live="polite">
             <span id="hint-status-text"></span>
           </p>
-          <p id="feedback" class="feedback" role="status" aria-live="polite">
-            Loading your track…
+          <p id="storage-warning" role="alert" hidden>Progress could not be saved in this browser.
           </p>
-          <p id="load-error" hidden>
+          <p id="load-error" role="alert" hidden>
+            <span id="load-message"></span>
             <a href="./">Open today's game</a> ·
             <button id="retry" class="quiet" type="button">Try again</button>
           </p>
@@ -273,7 +275,8 @@
           </div>
           <div class="history-heading" id="history-heading" hidden>
             <h2>Your guesses</h2>
-            <button type="button" class="quiet" id="hits-only" aria-pressed="false" hidden>Hits only</button>
+            <button type="button" class="quiet" id="hits-only" aria-pressed="false" hidden>Matching
+              words only</button>
             <span id="history-count">0</span>
           </div>
           <ol id="history" class="history" hidden></ol>
@@ -332,17 +335,21 @@
         rel="noopener noreferrer">Pedantle</a> ·
       <a href="https://github.com/ThomasPericoi/LyricsGuessr" target="_blank"
         rel="noopener noreferrer">GitHub</a> ·
-      <a href="admin.html">Don't click</a></span>
+      <a href="https://lyrics-guessr.goatcounter.com/" target="_blank"
+        rel="noopener noreferrer">Analytics</a> ·
+      <a href="admin">Admin</a></span>
   </footer>
 
   <div id="matches" role="group" aria-label="Lyric matches" hidden>
     <span id="match-count" role="status"></span>
-    <button id="match-prev" type="button" class="secondary" aria-label="Previous match" aria-keyshortcuts="ArrowLeft">
+    <button id="match-prev" type="button" class="secondary" aria-label="Previous match"
+      aria-keyshortcuts="ArrowLeft">
       <svg width="18" height="18" aria-hidden="true">
         <use href="assets/medias/icons.svg#arrow-right" />
       </svg>
     </button>
-    <button id="match-next" type="button" class="primary" aria-label="Next match" aria-keyshortcuts="ArrowRight">
+    <button id="match-next" type="button" class="primary" aria-label="Next match"
+      aria-keyshortcuts="ArrowRight">
       <svg width="18" height="18" aria-hidden="true">
         <use href="assets/medias/icons.svg#arrow-right" />
       </svg>
@@ -384,7 +391,8 @@
     </button>
   </dialog>
 
-  <dialog id="reset-random-dialog" aria-labelledby="reset-heading" aria-describedby="reset-description">
+  <dialog id="reset-random-dialog" aria-labelledby="reset-heading"
+    aria-describedby="reset-description">
     <h2 id="reset-heading">Reset all Random games?</h2>
     <p id="reset-description">
       This permanently clears your Random history and saved games across all filters.

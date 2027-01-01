@@ -29,7 +29,7 @@ function startCountdown(timezone) {
   updateDailyCountdown();
 }
 
-export function showResult({ song, timezone, gaveUp, count, randomMode, date }) {
+export function showResult({ song, timezone, gaveUp, count, randomMode, date, onShare }) {
   startCountdown(timezone);
   const skipLink = document.querySelector(".skip-link");
   skipLink.href = "#victory-heading";
@@ -63,7 +63,7 @@ export function showResult({ song, timezone, gaveUp, count, randomMode, date }) 
     randomMode ? { song: song.id } : { daily: date },
   );
   const shareSummary = () =>
-    `Lyrics Guessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${count} guess${count === 1 ? "" : "es"}.`;
+    `Lyrics Guessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${count} guess${count <= 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
   const share = byId("share");
   const shareArea = byId("share-output");
@@ -80,12 +80,14 @@ export function showResult({ song, timezone, gaveUp, count, randomMode, date }) 
             text: shareSummary(),
             url: shareURL.href,
           });
+          onShare();
           return;
         } catch (error) {
           if (error.name === "AbortError") return;
         }
       }
       await navigator.clipboard.writeText(shareText());
+      onShare();
       shareStatus.textContent = "Result copied to clipboard!";
     } catch {
       shareArea.value = shareText();
