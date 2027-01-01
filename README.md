@@ -98,6 +98,7 @@ groups connects every variation in both.
 index.html
 admin.html
 assets/css/styles.css
+assets/css/admin.css
 favicon.svg
 assets/js/
   app.js
@@ -141,7 +142,8 @@ assets/medias/
 - [`assets/data/songs.json`](assets/data/songs.json) contains song IDs, recording details, lyrics, difficulty levels, emoji hints and streaming links.
 - [`assets/data/daily.json`](assets/data/daily.json) defines the time zone, start date, song rotation and overrides for specific dates.
 - [`assets/data/equivalences.json`](assets/data/equivalences.json) groups word forms that a single guess can reveal together.
-- [`assets/css/styles.css`](assets/css/styles.css) styles both the game and the editor.
+- [`assets/css/styles.css`](assets/css/styles.css) contains the game styles and shared components.
+- [`assets/css/admin.css`](assets/css/admin.css) contains styles specific to the catalogue and daily editors.
 - [`assets/medias/`](assets/medias/) contains the SVG icons and social preview image.
 
 ## Deployment
