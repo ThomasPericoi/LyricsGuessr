@@ -165,8 +165,8 @@
             <span id="emojiEasy"></span>
           </div>
           <p id="initial-hint" class="initial-hint" hidden>
-            <span class="auto-hint-icon" aria-hidden="true">✦</span>
-            Title starts with <strong id="initial"></strong>
+            <span class="auto-hint-icon" role="img" aria-label="Automatic hint">✦</span>
+            <span id="initial-label"></span> <strong id="initial"></strong>
           </p>
         </div>
       </div>
@@ -201,6 +201,20 @@
             </svg>
             <button type="button" id="toggle-vinyl" aria-label="Pause record" hidden></button>
           </div>
+          <form id="guess-form">
+            <label for="guess">What's your next word?</label>
+            <div class="input-row">
+              <input id="guess" aria-keyshortcuts="/" placeholder="One word…" autocomplete="off"
+                autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"
+                aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
+                id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
+                <svg width="18" height="18" aria-hidden="true">
+                  <use href="assets/medias/icons.svg#arrow-right" />
+                </svg>
+                Guess
+              </button>
+            </div>
+          </form>
           <div class="guess-actions" id="guess-actions">
             <button id="give-up" class="quiet" type="button" disabled>
               <svg width="16" height="16" aria-hidden="true">
@@ -215,20 +229,6 @@
               Skip to next hint
             </button>
           </div>
-          <form id="guess-form">
-            <label for="guess">What's your next word?</label>
-            <div class="input-row">
-              <input id="guess" aria-keyshortcuts="/" placeholder="One word…" autocomplete="off"
-                autocapitalize="none" spellcheck="false" enterkeyhint="go"
-                aria-describedby="feedback hint-status" maxlength="160" required disabled /><button
-                id="submit" class="primary" type="submit" aria-label="Submit guess" disabled>
-                <svg width="18" height="18" aria-hidden="true">
-                  <use href="assets/medias/icons.svg#arrow-right" />
-                </svg>
-                Guess
-              </button>
-            </div>
-          </form>
           <p id="hint-status" class="hint-status" role="status" aria-live="polite">
             <span id="hint-status-text"></span>
           </p>
@@ -273,12 +273,11 @@
           </div>
           <div class="history-heading" id="history-heading" hidden>
             <h2>Your guesses</h2>
+            <button type="button" class="quiet" id="hits-only" aria-pressed="false" hidden>Hits only</button>
             <span id="history-count">0</span>
           </div>
           <ol id="history" class="history" hidden></ol>
         </section>
-        <p class="side-note">Lyrics belong to their respective owners. <br />Please don’t sue me.
-        </p>
       </aside>
       <section class="game" aria-label="Song puzzle">
         <div class="panel-heading">
@@ -298,6 +297,8 @@
         </p>
         <div id="lyrics" class="lyrics" tabindex="0" role="region"
           aria-label="Song lyrics. Scroll horizontally for long lines."></div>
+        <p class="side-note">Lyrics belong to their respective owners. <br />Please don’t sue me.
+        </p>
       </section>
     </div>
   </main>
@@ -336,7 +337,16 @@
 
   <div id="matches" role="group" aria-label="Lyric matches" hidden>
     <span id="match-count" role="status"></span>
-    <button id="match-next" type="button" class="primary">Next</button>
+    <button id="match-prev" type="button" class="secondary" aria-label="Previous match" aria-keyshortcuts="ArrowLeft">
+      <svg width="18" height="18" aria-hidden="true">
+        <use href="assets/medias/icons.svg#arrow-right" />
+      </svg>
+    </button>
+    <button id="match-next" type="button" class="primary" aria-label="Next match" aria-keyshortcuts="ArrowRight">
+      <svg width="18" height="18" aria-hidden="true">
+        <use href="assets/medias/icons.svg#arrow-right" />
+      </svg>
+    </button>
     <button id="match-close" type="button" class="secondary" aria-label="Back to guesses">
       <svg width="24" height="24" aria-hidden="true">
         <use href="assets/medias/icons.svg#close" />
@@ -355,6 +365,7 @@
     <p>Each guess reveals matching words in the lyrics, artist and title.
       Find every word in the title to win. Repeat guesses don’t count.</p>
     <p>Tap a blank to see its length. Select a highlighted guess to find its matches in the lyrics.
+      Use <kbd>←</kbd> and <kbd>→</kbd> to move between matches and <kbd>Esc</kbd> to return.
       Press <kbd>/</kbd> to focus the guess field.</p>
     <p>Hints marked ✦ unlock as you play.</p>
     <ul class="hint-list" id="hint-list"></ul>
@@ -392,6 +403,11 @@
 
   <dialog id="give-up-dialog" aria-labelledby="give-up-heading"
     aria-describedby="give-up-description">
+    <button class="close quiet" id="close-give-up" aria-label="Close and keep playing">
+      <svg width="24" height="24" aria-hidden="true">
+        <use href="assets/medias/icons.svg#close" />
+      </svg>
+    </button>
     <h2 id="give-up-heading">Reveal the song?</h2>
     <p id="give-up-description">
       This ends your game and reveals the title, artist and all lyrics. Your

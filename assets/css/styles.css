@@ -1064,6 +1064,10 @@ label[for="guess"] {
 }
 
 .feedback {
+  &:empty {
+    display: none;
+  }
+
   min-height: 1.5em;
   margin: 10px 0 0;
   line-height: 1.5;
@@ -1072,15 +1076,19 @@ label[for="guess"] {
 }
 
 .side-note {
-  margin: 20px 0;
+  margin: 20px 0 0;
   text-align: center;
   line-height: 1.7;
   color: var(--muted);
   font-size: var(--text-body);
 }
 
+#guess-form {
+  margin-top: 20px;
+}
+
 .guess-actions {
-  margin: 4px 0 14px;
+  margin-top: 4px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -1114,8 +1122,21 @@ label[for="guess"] {
 }
 
 .history-heading h2 {
-  margin: 0;
+  margin: 0 auto 0 0;
   font-size: var(--text-body);
+}
+
+#hits-only {
+  margin: -8px 10px -8px 4px;
+  min-height: 36px;
+  font-size: var(--text-label);
+
+  &[aria-pressed="true"] {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--yellow);
+  }
 }
 
 .history-heading span {
@@ -1199,7 +1220,8 @@ label[for="guess"] {
   transform: translateX(-50%);
 
   & button {
-    flex-shrink: 0;
+    flex: 0 0 44px;
+    padding: 0;
   }
 }
 
@@ -1211,9 +1233,8 @@ label[for="guess"] {
   font-variant-numeric: tabular-nums;
 }
 
-#match-close {
-  width: 44px;
-  padding: 0;
+#match-prev svg {
+  transform: rotate(180deg);
 }
 
 .lyrics .word.current-match {

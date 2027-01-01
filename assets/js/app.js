@@ -21,7 +21,7 @@ import {
   isFinished,
   saveProgress as persistProgress,
 } from "./progress.js";
-import { byId } from "./dom.js";
+import { byId, reducedMotion } from "./dom.js";
 import { setupRandom } from "./random.js";
 import { HINTS, createHints } from "./components/hints.js";
 import { createHistory } from "./components/history.js";
@@ -117,7 +117,6 @@ async function start() {
   let storageAvailable = savedProgress.storageAvailable;
   const guessCount = () => entries.length + skippedGuesses;
   const nextHint = () => HINTS.find(([, threshold]) => threshold > guessCount())?.[1];
-  let highlightBefore = null;
   let highlightTimer;
 
   function saveProgress() {
@@ -173,9 +172,26 @@ async function start() {
   const renderHints = createHints(song);
   const renderRecord = createRecord();
 
-  function render(hit = false) {
+  const counter = byId("count");
+  let counterPop;
+
+  function renderCount(count, entry) {
+    counter.textContent = count;
+    byId("count-unit").textContent = count === 1 ? "guess" : "guesses";
+    counterPop?.cancel();
+    if (!entry || reducedMotion.matches) return;
+
+    const angle = (entries.length % 2 ? -1 : 1) * (5 + Math.random() * 5);
+    counterPop = counter.animate([
+      { transform: "none" },
+      { transform: `scale(1.18) rotate(${angle}deg)`, offset: 0.32 },
+      { transform: `scale(0.97) rotate(${-angle / 4}deg)`, offset: 0.72 },
+      { transform: "none" },
+    ], { duration: 300, easing: "ease-out" });
+  }
+
+  function render(entry) {
     const state = evaluate(song, entries, groups);
-    const isCovered = createCoverage(state.guesses, groups);
     const ended = state.won || gaveUp;
     document.body.dataset.gameState = state.won
       ? "won"
@@ -183,15 +199,28 @@ async function start() {
         ? "revealed"
         : "playing";
     const count = guessCount();
-    const unit = count === 1 ? "guess" : "guesses";
-    byId("count").textContent = count;
-    byId("count-unit").textContent = unit;
+    renderCount(count, entry);
     const upcoming = nextHint();
 
-    renderPuzzle({ artistFound: state.artistFound, ended, count, isCovered, highlightBefore });
+    // A miss only changes the puzzle if it unlocks a hint.
+    if (!entry || entry.hits || ended || HINTS.some(([, threshold]) => threshold === count)) {
+      renderPuzzle({
+        artistFound: state.artistFound,
+        ended,
+        count,
+        isCovered: createCoverage(state.guesses, groups),
+        highlightBefore: entry?.hits ? createCoverage(state.guesses.slice(0, -1), groups) : null,
+      });
+      clearTimeout(highlightTimer);
+      if (entry?.hits) {
+        highlightTimer = setTimeout(() => {
+          document.querySelectorAll(".newly-revealed").forEach((word) => word.classList.remove("newly-revealed"));
+        }, TIMING.highlight);
+      }
+    }
     renderHints(count, ended, upcoming);
     renderHistory(entries);
-    renderRecord(!ended && hit);
+    renderRecord(!ended && entry?.hits);
 
     byId("guess").disabled = byId("submit").disabled = ended;
     byId("give-up").disabled = ended;
@@ -215,7 +244,7 @@ async function start() {
 
   render();
   byId("feedback").textContent = storageAvailable
-    ? "Tap a blank to see its length."
+    ? ""
     : "Browser storage is unavailable. Progress won't be saved.";
   byId("guess-form").onsubmit = (event) => {
     event.preventDefault();
@@ -225,21 +254,14 @@ async function start() {
     const result = submit(song, entries, byId("guess").value, groups);
     if (result.error) {
       byId("feedback").textContent = result.error;
+      byId("guess").focus({ preventScroll: true });
       byId("guess").select();
       return;
     }
-    highlightBefore = createCoverage(entries.map((entry) => entry.text), groups);
     entries.push(result.entry);
     saveProgress();
     byId("guess").value = "";
-    const state = render(result.entry.hits > 0);
-    clearTimeout(highlightTimer);
-    highlightTimer = setTimeout(() => {
-      document
-        .querySelectorAll(".newly-revealed")
-        .forEach((word) => word.classList.remove("newly-revealed"));
-      highlightBefore = null;
-    }, TIMING.highlight);
+    const state = render(result.entry);
     byId("feedback").textContent =
       (state.won
         ? "That's the one. Nicely played!"
@@ -257,8 +279,6 @@ async function start() {
       return;
     }
     skippedGuesses += threshold - guessCount();
-    highlightBefore = null;
-    clearTimeout(highlightTimer);
     saveProgress();
     render();
     byId("feedback").textContent = `Score updated to ${guessCount()} guesses.` +
@@ -267,15 +287,13 @@ async function start() {
   };
   const giveUpDialog = byId("give-up-dialog");
   byId("give-up").onclick = () => giveUpDialog.showModal();
-  byId("cancel-give-up").onclick = () => giveUpDialog.close();
+  byId("close-give-up").onclick = byId("cancel-give-up").onclick = () => giveUpDialog.close();
   byId("confirm-give-up").onclick = () => {
     if (gaveUp || evaluate(song, entries, groups).won) {
       giveUpDialog.close();
       return;
     }
     gaveUp = true;
-    highlightBefore = null;
-    clearTimeout(highlightTimer);
     saveProgress();
     giveUpDialog.close();
     render();

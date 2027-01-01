@@ -3,6 +3,21 @@ import { createCoverage } from "../game.js";
 
 export function createHistory(lyricWords, groups) {
   const matches = byId("matches");
+  const historyList = byId("history");
+  const hitsOnly = byId("hits-only");
+  function filterHistory() {
+    const filtered = hitsOnly.getAttribute("aria-pressed") === "true";
+    const misses = historyList.querySelectorAll(".miss");
+    hitsOnly.hidden = !misses.length || misses.length === historyList.childElementCount;
+    for (const miss of misses) miss.hidden = filtered;
+    byId("history-count").textContent = historyList.childElementCount - (filtered ? misses.length : 0);
+    historyList.scrollTop = 0;
+  }
+  hitsOnly.onclick = () => {
+    hitsOnly.setAttribute("aria-pressed", String(hitsOnly.getAttribute("aria-pressed") !== "true"));
+    filterHistory();
+  };
+
   let activeGuess;
   let occurrences = [];
   let position = -1;
@@ -14,9 +29,9 @@ export function createHistory(lyricWords, groups) {
     occurrences = [];
     position = -1;
   }
-  function nextMatch() {
+  function moveMatch(step) {
     occurrences[position]?.classList.remove("current-match");
-    position = (position + 1) % occurrences.length;
+    position = (position + step + occurrences.length) % occurrences.length;
     const target = occurrences[position];
     target.classList.add("current-match");
     target.scrollIntoView({ block: "center", inline: "center" });
@@ -29,18 +44,28 @@ export function createHistory(lyricWords, groups) {
       occurrences = indexes.map((index) => tokens[index]);
       activeGuess = button;
       matches.hidden = false;
-      byId("match-next").hidden = occurrences.length === 1;
+      byId("match-prev").hidden = byId("match-next").hidden = occurrences.length === 1;
     }
-    nextMatch();
+    moveMatch(1);
     byId(occurrences.length > 1 ? "match-next" : "match-close").focus({ preventScroll: true });
   }
-  byId("match-next").onclick = nextMatch;
+  byId("match-prev").onclick = () => moveMatch(-1);
+  byId("match-next").onclick = () => moveMatch(1);
   byId("match-close").onclick = () => closeMatches(true);
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.isComposing || document.querySelector("dialog[open]")) return;
-    if (event.key === "Escape" && !matches.hidden) closeMatches(true);
-    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey ||
-      event.target.closest("input, textarea, select, [contenteditable]") || byId("guess").disabled) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Escape" && !matches.hidden) {
+      closeMatches(true);
+      return;
+    }
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (occurrences.length > 1 && ["ArrowLeft", "ArrowRight"].includes(event.key)) {
+      event.preventDefault();
+      moveMatch(event.key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
+    if (event.key !== "/" || byId("guess").disabled) return;
     event.preventDefault();
     closeMatches();
     byId("guess").focus();
@@ -49,8 +74,6 @@ export function createHistory(lyricWords, groups) {
   return function renderHistory(entries) {
     closeMatches();
     byId("history-heading").hidden = byId("history").hidden = !entries.length;
-    byId("history-count").textContent = entries.length;
-    const historyList = byId("history");
     if (historyList.childElementCount < entries.length) {
       const history = document.createDocumentFragment();
       for (let index = entries.length - 1; index >= historyList.childElementCount; index--) {
@@ -78,7 +101,7 @@ export function createHistory(lyricWords, groups) {
         history.append(li);
       }
       historyList.prepend(history);
-      historyList.scrollTop = 0;
+      filterHistory();
     }
   };
 }
