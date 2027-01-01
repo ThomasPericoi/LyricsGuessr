@@ -64,7 +64,7 @@ export function showResult({ song, timezone, gaveUp, count, randomMode, date, on
     randomMode ? { song: song.id } : { daily: date },
   );
   const shareSummary = () =>
-    `Lyrics Guessr - ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${count} guess${count <= 1 ? "" : "es"}.`;
+    `Lyrics Guessr · ${randomMode ? "Random" : date}\n${gaveUp ? "Not solved - gave up after" : "Found in"} ${count} guess${count <= 1 ? "" : "es"}.`;
   const shareText = () => `${shareSummary()}\n${shareURL.href}`;
   const share = byId("share");
   const shareArea = byId("share-output");
