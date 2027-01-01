@@ -76,18 +76,7 @@ async function start() {
   const params = new URLSearchParams(location.search);
   const randomMode = params.has("song") && !params.has("daily");
   const today = dateInZone(daily.timezone);
-  const dailyURL = () => {
-    const url = new URL(location.href);
-    url.search = new URLSearchParams({ daily: dateInZone(daily.timezone) });
-    url.hash = "";
-    return url;
-  };
   const dailyLink = byId("daily-link");
-  dailyLink.href = dailyURL().href;
-  // Refresh the date at click time, including tabs left open across midnight.
-  dailyLink.addEventListener("click", () => {
-    dailyLink.href = dailyURL().href;
-  });
   const date = params.get("daily") || today;
   if (!randomMode && !validDate(date)) {
     throw new Error("Invalid challenge date.");
@@ -120,10 +109,9 @@ async function start() {
   let highlightTimer;
 
   function track(action) {
-    const mode = randomMode ? "random" : "daily";
     try {
       globalThis.goatcounter?.count?.({
-        path: `${mode}-${action}`,
+        path: `${randomMode ? "random" : "daily"}-${action}`,
         title: `${randomMode ? "Random" : "Daily"} · ${action.replaceAll("-", " ")}`,
         event: true,
       });
@@ -140,14 +128,15 @@ async function start() {
 
   /*____________________________________ DAILY AND RANDOM MODES ____________________________________*/
 
-  if (!randomMode) {
-    const currentURL = new URL(location.href);
-    currentURL.search = new URLSearchParams({ daily: date });
-    history.replaceState(null, "", currentURL);
-  }
-
   function updateDailyLink() {
     const day = dateInZone(daily.timezone);
+    // Keep an open round addressable by date when midnight passes.
+    if (!randomMode) {
+      const url = new URL("./", location.href);
+      if (date !== day) url.searchParams.set("daily", date);
+      url.hash = location.hash;
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+    }
     byId("new-daily").hidden = randomMode || day === date;
     const track = songs.find((item) => item.id === dailySong(daily, day));
     const finished = !randomMode && date === day
@@ -166,10 +155,10 @@ async function start() {
     else updateDailyLink();
   });
   window.addEventListener("storage", updateDailyLink);
-  byId("daily-link").classList.toggle("active", !randomMode);
+  dailyLink.classList.toggle("active", !randomMode);
   byId("random").classList.toggle("active", randomMode);
   if (!randomMode) {
-    byId("daily-link").setAttribute("aria-current", "page");
+    dailyLink.setAttribute("aria-current", "page");
   }
   byId("random").setAttribute("aria-pressed", String(randomMode));
   const edition = randomMode

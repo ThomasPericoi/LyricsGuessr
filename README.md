@@ -157,6 +157,10 @@ For a different domain, update the canonical URL and social preview tags in
 Shared challenge links use the canonical URL. Remove or replace the GoatCounter
 script in `index.html` to avoid sending visits to the original site’s analytics.
 
+The current Daily lives at `/`. Shared links always include the challenge
+date (`/?daily=YYYY-MM-DD`) so they still open the same puzzle after midnight.
+GoatCounter automatically counts page views using the canonical URL (`/`).
+
 GoatCounter events use a `daily-` or `random-` prefix. `started` records the
 first valid guess, hint skip or confirmed surrender. `won`, `gave-up` and
 `hint-skipped` record those actions as they happen. `shared` records a
