@@ -28,8 +28,7 @@ import { createHistory } from "./components/history.js";
 import { createPuzzle } from "./components/puzzle.js";
 import { createRecord } from "./components/record.js";
 import { showResult } from "./components/result.js";
-
-globalThis.AsciiPrinter?.printRandom("music");
+import "./credits.js";
 
 /*____________________________________ CONFIG ____________________________________*/
 

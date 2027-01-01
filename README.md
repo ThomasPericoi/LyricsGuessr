@@ -99,6 +99,10 @@ index.html
 admin.html
 assets/css/styles.css
 assets/css/admin.css
+assets/fonts/
+  bricolage-grotesque/
+  dm-sans/
+  dynapuff/
 favicon.svg
 assets/js/
   app.js
@@ -107,6 +111,7 @@ assets/js/
   progress.js
   random.js
   dom.js
+  credits.js
   theme.js
   admin.js
   admin/
@@ -144,6 +149,7 @@ assets/medias/
 - [`assets/data/equivalences.json`](assets/data/equivalences.json) groups word forms that a single guess can reveal together.
 - [`assets/css/styles.css`](assets/css/styles.css) contains the game styles and shared components.
 - [`assets/css/admin.css`](assets/css/admin.css) contains styles specific to the catalogue and daily editors.
+- [`assets/fonts/`](assets/fonts/) contains local WOFF2 files for Bricolage Grotesque and DM Sans (variable) and DynaPuff (700, footer signature only), along with their licenses.
 - [`assets/medias/`](assets/medias/) contains the SVG icons and social preview image.
 
 ## Deployment

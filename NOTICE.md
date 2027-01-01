@@ -9,6 +9,15 @@ The original source code of Lyrics Guessr is licensed under the MIT License.
 See the LICENSE file for details. Third-party materials remain subject to
 their respective licenses and applicable rights.
 
+## FONTS
+
+The Latin WOFF2 files distributed by [Fontsource](https://fontsource.org/)
+are licensed under the SIL Open Font License 1.1.
+
+- [Bricolage Grotesque](assets/fonts/bricolage-grotesque/OFL.txt)
+- [DM Sans](assets/fonts/dm-sans/OFL.txt)
+- [DynaPuff](assets/fonts/dynapuff/OFL.txt)
+
 ## MUSIC, LYRICS, AND IMAGE RIGHTS
 
 Lyrics Guessr is an educational game designed to encourage the discovery of

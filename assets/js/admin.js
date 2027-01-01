@@ -13,8 +13,7 @@ import { byId, revealPage } from "./dom.js";
 import { normalize } from "./game.js";
 import { setupDailyEditor } from "./admin/daily.js";
 import { downloadJson, emojiError, missingInfo } from "./admin/shared.js";
-
-globalThis.AsciiPrinter?.printRandom("music");
+import "./credits.js";
 
 /*____________________________________ EDITOR STATE ____________________________________*/
 
