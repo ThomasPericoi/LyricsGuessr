@@ -1688,6 +1688,16 @@ footer .footer-credit {
 
 #daily-controls .fields {
   margin: 16px 0;
+
+  & > div {
+    min-width: 0;
+  }
+}
+
+#daily-date {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .editor textarea {

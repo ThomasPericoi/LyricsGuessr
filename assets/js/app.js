@@ -298,7 +298,7 @@ async function start() {
     saveProgress();
     render();
     feedback.textContent = "";
-    guess.focus({ preventScroll: true });
+    guess.blur();
   };
   const giveUpDialog = byId("give-up-dialog");
   byId("give-up").onclick = () => giveUpDialog.showModal();
