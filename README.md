@@ -5,6 +5,8 @@ uncover the lyrics, the artist and most importantly, the title. Find every word 
 
 **[Play Lyrics Guessr](https://lyrics-guessr.thomaspericoi.com/)**
 
+[![Lyrics Guessr logo between two vinyl records on a yellow background](assets/medias/social-preview.png)](https://lyrics-guessr.thomaspericoi.com/)
+
 ## How to play
 
 **Daily** gives everyone the same song. A new challenge starts at midnight
