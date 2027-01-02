@@ -2,9 +2,9 @@ import { byId, reducedMotion } from "../dom.js";
 import { words } from "../game.js";
 
 export const HINTS = [
-  ["titleWords", 10, "Exact title matches in the lyrics"],
+  ["titleWords", 10, "Exact title in the lyrics"],
   ["genre", 20, "Genre"],
-  ["artistType", 30, "Artist type and country of origin"],
+  ["artistType", 30, "Artist informations"],
   ["year", 40, "Release year"],
   ["emoji", 50, "Emoji #1"],
   ["initial", 60, "First letter of the title"],
