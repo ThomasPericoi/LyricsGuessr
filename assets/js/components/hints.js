@@ -75,7 +75,7 @@ export function createHints(song) {
     byId("hint-status").hidden = ended;
     if (newHints.length) {
       const labels = newHints.map(([, , label]) => label).join(", ");
-      status.replaceChildren(icon, ` unlocked: ${labels}.`);
+      status.replaceChildren("New ", icon, ` unlocked: ${labels}.`);
     } else if (upcoming) {
       status.replaceChildren("Next ", icon, ` in : ${remaining} guess${remaining === 1 ? "" : "es"}`);
     } else {
