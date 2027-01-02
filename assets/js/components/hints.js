@@ -77,7 +77,7 @@ export function createHints(song) {
       const labels = newHints.map(([, , label]) => label).join(", ");
       status.replaceChildren(icon, ` unlocked: ${labels}.`);
     } else if (upcoming) {
-      status.replaceChildren("Next ", icon, `: ${remaining} guess${remaining === 1 ? "" : "es"}`);
+      status.replaceChildren("Next ", icon, ` in : ${remaining} guess${remaining === 1 ? "" : "es"}`);
     } else {
       status.textContent = "All hints unlocked.";
     }

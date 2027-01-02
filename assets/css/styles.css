@@ -78,7 +78,7 @@
   --text-track: clamp(var(--text-heading), 6vw, 2.25rem);
   --text-score: clamp(2.375rem, 5vw, 3.25rem);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     --text-track: clamp(1.875rem, 4vw, 3.25rem);
   }
 }
@@ -179,7 +179,7 @@ button:disabled {
     gap: 5px;
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     font-size: var(--text-body);
   }
 
@@ -336,7 +336,7 @@ select {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     height: 100px;
     min-height: auto;
     padding: 0 6vw;
@@ -347,14 +347,25 @@ select {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.35em;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: var(--text-heading);
+  font-size: clamp(var(--text-title), 6.67vw, var(--text-heading));
   font-weight: 800;
   letter-spacing: -0.055em;
 
-  @media (min-width: 761px) {
+  & img {
+    width: 1.25em;
+    height: 1.25em;
+    transition: transform var(--motion-fast) ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.1);
+  }
+
+  @media (min-width: 768px) {
     font-size: var(--text-brand);
   }
 }
@@ -367,7 +378,7 @@ select {
   gap: 8px;
   flex-wrap: wrap;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     margin-top: 30px;
     gap: normal;
     flex-wrap: nowrap;
@@ -376,7 +387,7 @@ select {
   & nav {
     width: 100%;
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       width: auto;
     }
   }
@@ -386,7 +397,7 @@ select {
     flex: 1;
     justify-content: center;
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       flex: initial;
       justify-content: initial;
       padding-inline: 24px;
@@ -420,7 +431,7 @@ select {
     text-align: center;
     font: 700 var(--text-title)/1.2 var(--font-display);
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       margin-top: 0;
       order: initial;
     }
@@ -430,7 +441,7 @@ select {
     text-align: right;
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     grid-template-columns: minmax(max-content, 1fr) auto 1fr;
   }
 }
@@ -447,7 +458,7 @@ select {
     padding-inline: 10px 28px;
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     margin-top: 16px;
     grid-template-columns: repeat(2, minmax(0, 155px));
   }
@@ -491,7 +502,7 @@ select {
   font-size: var(--text-micro);
   line-height: 1.6;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     font-size: var(--text-small);
     line-height: normal;
   }
@@ -564,7 +575,7 @@ main {
     animation: fade-in var(--motion-page) var(--ease-out);
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     padding: 0 48px;
   }
 }
@@ -588,7 +599,7 @@ main {
   gap: 20px;
   align-items: start;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
     gap: 24px;
   }
@@ -607,7 +618,7 @@ main {
 .game {
   padding: 22px;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     padding: 30px;
   }
 }
@@ -615,14 +626,14 @@ main {
 .guess-panel {
   padding: 22px;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     padding: 26px;
   }
 
   & .history {
     max-height: 140px;
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       max-height: 300px;
     }
   }
@@ -635,14 +646,14 @@ main {
   gap: 12px;
   flex-wrap: wrap;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     flex-wrap: nowrap;
   }
 
   & .eyebrow {
     font-size: var(--text-micro);
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       font-size: var(--text-label);
     }
   }
@@ -690,7 +701,7 @@ main {
   align-self: start;
   overflow-y: visible;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     max-height: calc(100dvh - 32px);
     position: sticky;
     grid-column: 2;
@@ -703,7 +714,7 @@ main {
   grid-column: 1;
   grid-row: 2;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     grid-row: 1;
   }
 }
@@ -725,7 +736,7 @@ main {
   flex-direction: column;
   gap: 16px;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     padding: 48px 0;
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
@@ -737,7 +748,7 @@ main {
   & .word {
     max-width: 100%;
 
-    @media (min-width: 761px) {
+    @media (min-width: 768px) {
       max-width: initial;
     }
   }
@@ -760,7 +771,7 @@ main {
   line-height: 1.2;
   letter-spacing: normal;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     margin-bottom: 20px;
     letter-spacing: -1px;
   }
@@ -775,7 +786,7 @@ main {
   font-size: var(--text-base);
   line-height: 1.8;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     font-size: var(--text-lead);
   }
 }
@@ -795,7 +806,7 @@ main {
   border-radius: var(--radius-panel);
   background: var(--surface);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     width: auto;
     margin-right: 6px;
     padding: 18px 20px;
@@ -810,7 +821,7 @@ main {
   gap: 4px;
   overflow-wrap: anywhere;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     gap: 10px;
   }
 }
@@ -845,7 +856,7 @@ main {
   display: grid;
   gap: 4px;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     margin-top: 20px;
     gap: 8px;
   }
@@ -1000,7 +1011,7 @@ button.masked {
   overflow-x: auto;
   overflow-wrap: normal;
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     min-height: 230px;
     font-size: var(--text-lyrics);
   }
@@ -1038,7 +1049,7 @@ button.masked {
   border-radius: var(--radius-badge);
   background: var(--paper);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     min-height: 230px;
   }
 }
@@ -1127,7 +1138,7 @@ label[for="guess"] {
 #guess {
   font-size: var(--text-base);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     font-size: var(--text-body);
   }
 }
@@ -1500,7 +1511,7 @@ dialog ol {
     background: var(--paper);
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     width: 48px;
     height: 48px;
   }
@@ -1544,7 +1555,7 @@ footer {
   text-align: center;
   border-top: 1px solid var(--line);
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     width: calc(100% - 96px);
     margin: 54px auto 0;
     padding: 32px 24px 40px;
@@ -1557,11 +1568,11 @@ footer {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-signature);
-  font-size: var(--text-label);
+  font-size: calc(2.5rem / 3);
   font-weight: 700;
   text-decoration: none;
 
-  @media (min-width: 575px) {
+  @media (min-width: 768px) {
     font-size: var(--text-base);
   }
 
@@ -1572,15 +1583,10 @@ footer {
 }
 
 .signature-logo {
-  width: 2rem;
-  height: 2rem;
+  width: 3em;
+  height: 3em;
   flex: 0 0 auto;
   overflow: visible;
-
-  @media (min-width: 575px) {
-    width: 3rem;
-    height: 3rem;
-  }
 }
 
 .signature-logo-pupil {
@@ -1606,7 +1612,7 @@ footer .signature {
     white-space: nowrap;
   }
 
-  @media (min-width: 761px) {
+  @media (min-width: 768px) {
     text-align: right;
   }
 }
