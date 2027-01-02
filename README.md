@@ -26,6 +26,13 @@ Your browser saves Daily and Random progress separately, even when both modes
 pick the same song. When you finish, you can share your score and a link to
 the same challenge without revealing the answer.
 
+## Catalogue at a glance
+
+- **300 songs** in the [daily rotation](assets/data/daily.json), with **237 distinct artist credits**.
+- **8 decades** of music, from 1954 to 2025.
+- **4 difficulty levels** — Easy, Medium, Hard and Expert.
+- **993 [word equivalence groups](assets/data/equivalences.json)** covering **3,546 distinct word forms**.
+
 ## Run locally
 
 Lyrics Guessr is a static site built with HTML, CSS and vanilla JavaScript.
