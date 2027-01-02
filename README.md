@@ -115,6 +115,7 @@ assets/fonts/
 favicon.svg
 assets/js/
   app.js
+  analytics.js
   game.js
   catalogue.js
   progress.js
@@ -143,6 +144,7 @@ assets/medias/
   social-preview.png
 ```
 
+- [`assets/js/analytics.js`](assets/js/analytics.js) sends Daily and Random events to GoatCounter.
 - [`assets/js/app.js`](assets/js/app.js) manages the current challenge and coordinates guesses, hints, saved progress and navigation.
 - [`assets/js/game.js`](assets/js/game.js) matches words, evaluates guesses, checks for a win and selects the daily song.
 - [`assets/js/catalogue.js`](assets/js/catalogue.js) loads the JSON files, validates songs and schedules, and merges overlapping word groups.

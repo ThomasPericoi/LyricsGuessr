@@ -21,6 +21,7 @@ import {
   isFinished,
   saveProgress as persistProgress,
 } from "./progress.js";
+import { track } from "./analytics.js";
 import { byId, reducedMotion, revealPage } from "./dom.js";
 import { setupRandom } from "./random.js";
 import { HINTS, createHints } from "./components/hints.js";
@@ -74,6 +75,7 @@ async function start() {
   validateDaily(daily, songs);
   const params = new URLSearchParams(location.search);
   const randomMode = params.has("song") && !params.has("daily");
+  const mode = randomMode ? "random" : "daily";
   const today = dateInZone(daily.timezone);
   const dailyLink = byId("daily-link");
   const date = params.get("daily") || today;
@@ -107,18 +109,6 @@ async function start() {
   const nextHint = () => HINTS.find(([, threshold]) => threshold > guessCount())?.[1];
   let highlightTimer;
 
-  function track(action) {
-    try {
-      globalThis.goatcounter?.count?.({
-        path: `${randomMode ? "random" : "daily"}-${action}`,
-        title: `${randomMode ? "Random" : "Daily"} · ${action.replaceAll("-", " ")}`,
-        event: true,
-      });
-    } catch {
-      // Analytics must never interrupt a game.
-    }
-  }
-
   function saveProgress() {
     if (!persistProgress(key, { entries, gaveUp, skippedGuesses })) {
       storageAvailable = false;
@@ -137,10 +127,10 @@ async function start() {
       if (url.href !== location.href) history.replaceState(history.state, "", url);
     }
     byId("new-daily").hidden = randomMode || day === date;
-    const track = songs.find((item) => item.id === dailySong(daily, day));
+    const dailyTrack = songs.find((item) => item.id === dailySong(daily, day));
     const finished = !randomMode && date === day
       ? gaveUp || evaluate(song, entries, groups).won
-      : track && isFinished(dailyKey(day, track.id), track, groups);
+      : dailyTrack && isFinished(dailyKey(day, dailyTrack.id), dailyTrack, groups);
     const icon = finished ? "check" : "daily";
     dailyLink.querySelector("use").setAttribute("href", `assets/medias/icons.svg#${icon}`);
     dailyLink.setAttribute("aria-label", finished ? "Daily, completed" : "Daily");
@@ -237,7 +227,7 @@ async function start() {
     byId("victory").hidden = !ended;
     if (ended) {
       updateDailyLink();
-      showResult({ song, timezone: daily.timezone, gaveUp, count, randomMode, date, onShare: () => track("shared") });
+      showResult({ song, timezone: daily.timezone, gaveUp, count, randomMode, date, onShare: () => track(mode, "shared") });
     }
     return state;
   }
@@ -263,13 +253,13 @@ async function start() {
       guess.select();
       return;
     }
-    if (!guessCount()) track("started");
+    if (!guessCount()) track(mode, "started");
     entries.push(result.entry);
     saveProgress();
     guess.value = "";
     const state = render(result.entry);
     if (state.won) {
-      track("won");
+      track(mode, "won");
       byId("victory-heading").focus();
     } else {
       guess.focus({ preventScroll: true });
@@ -280,9 +270,9 @@ async function start() {
     if (threshold === undefined || gaveUp || evaluate(song, entries, groups).won) {
       return;
     }
-    if (!guessCount()) track("started");
+    if (!guessCount()) track(mode, "started");
     skippedGuesses += threshold - guessCount();
-    track("hint-skipped");
+    track(mode, "hint-skipped");
     saveProgress();
     render();
     feedback.textContent = "";
@@ -296,9 +286,9 @@ async function start() {
       giveUpDialog.close();
       return;
     }
-    if (!guessCount()) track("started");
+    if (!guessCount()) track(mode, "started");
     gaveUp = true;
-    track("gave-up");
+    track(mode, "gave-up");
     saveProgress();
     giveUpDialog.close();
     render();
